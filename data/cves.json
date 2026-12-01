@@ -1,12 +1,12 @@
 {
-  "last_updated": "2026-11-30T08:51:23.372365+00:00",
+  "last_updated": "2026-12-01T02:54:18.588460+00:00",
   "source": "OpenCVE API v2",
   "asset_count": 100,
   "vulnerable_asset_count": 100,
   "findings": [
     {
-      "cve_id": "CVE-2026-138391",
-      "asset_id": "CVE-2026-138391",
+      "cve_id": "CVE-2026-139895",
+      "asset_id": "CVE-2026-139895",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -19,13 +19,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability has been found in D-Link DI-8100 16.07.26A1. Affected by this issue is the function httpd_do_recv of the file /usr/sbin/jhttpd. The manipulation leads to heap-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.",
-      "last_modified": "2026-11-30T06:00:47Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138391"
+      "description": "A vulnerability was determined in itsourcecode Stock Management System 1.0. The impacted element is an unknown function of the file fetchOrderData.php. Executing a manipulation of the argument orderId can lead to sql injection. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized.",
+      "last_modified": "2026-12-01T01:30:30Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139895"
     },
     {
-      "cve_id": "CVE-2026-138390",
-      "asset_id": "CVE-2026-138390",
+      "cve_id": "CVE-2026-139750",
+      "asset_id": "CVE-2026-139750",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -38,13 +38,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw has been found in agent0ai agent-zero up to 2.16. Affected by this vulnerability is the function InfectionChecker.gate of the file plugins/_infection_check/helpers/checker.py. Executing a manipulation can lead to protection mechanism failure. The attack can be launched remotely. The exploit has been published and may be used. The pull request to fix this issue awaits acceptance.",
-      "last_modified": "2026-11-30T05:45:16Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138390"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nACPI: APEI: GHES: Validate CXL protocol error section length before RAS cap copy\n\ncxl_cper_setup_prot_err_work_data() locates the RAS Capability block at\nprot_err + sizeof(*prot_err) + dvsec_len and copies it, but dvsec_len is\nfirmware controlled and never validated, so it can point the copy outside\nthe section.\n\nExtend cxl_cper_sec_prot_err_valid() to check that the section can hold\nthe header, and that the header, DVSEC and RAS Capability block together\nfit the reported section length.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139750"
     },
     {
-      "cve_id": "CVE-2026-138389",
-      "asset_id": "CVE-2026-138389",
+      "cve_id": "CVE-2026-139752",
+      "asset_id": "CVE-2026-139752",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -57,13 +57,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was detected in agent0ai agent-zero up to 2.16. Affected is the function requires_auth of the file helpers/api.py of the component Authentication middleware. Performing a manipulation results in missing authentication. The attack can be initiated remotely. The exploit is now public and may be used. The pull request to fix this issue awaits acceptance.",
-      "last_modified": "2026-11-30T05:30:17Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138389"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nACPI: extlog: Avoid populating software AER metadata from raw hardware buffer\n\nextlog_print_pcie() casts pcie_err->aer_info straight to struct\naer_capability_regs *. That struct embeds struct pcie_tlp_log, whose\nsoftware-only header_len and flit fields sit at offset 84 - inside the\n96-byte aer_info buffer - so the cast fills them with raw firmware bytes.\npcie_print_tlp_log() uses both to bound a loop over dw[], and a large\nheader_len walks past the end of the array.\n\nCopy into a zeroed local struct, and only as far as aer_info maps onto it:\nthe leading registers and the four Header Log DWORDs. Place the TLP Prefix\nLog separately, from the offset the hardware keeps it at. The rest stays\nzero, which covers header_len and flit and keeps the Root Error registers\nout of the prefix log, where pcie_print_tlp_log() would print them as\nend-to-end prefixes.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139752"
     },
     {
-      "cve_id": "CVE-2026-138388",
-      "asset_id": "CVE-2026-138388",
+      "cve_id": "CVE-2026-139753",
+      "asset_id": "CVE-2026-139753",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -76,13 +76,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A security vulnerability has been detected in matt1398 claude-devtools up to 0.5.0. This impacts the function registerSshRoutes of the file src/main/http/ssh.ts of the component HTTP Sidecar Server. Such manipulation leads to missing authentication. The attack can only be performed from a local environment. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
-      "last_modified": "2026-11-30T05:15:18Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138388"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nACPI: extlog: Validate elog record length before walking sections\n\nextlog_print() copies a fixed ELOG_ENTRY_LEN (4096) bytes from the elog\nrecord into elog_buf, then walks the sections using the firmware-controlled\ndata_length. Nothing keeps data_length inside the buffer, so a malformed\nrecord walks the section pointer past elog_buf and reads adjacent memory.\nUnlike the GHES paths, extlog never calls cper_estatus_check().\n\nReject a record longer than ELOG_ENTRY_LEN and run cper_estatus_check()\nbefore walking the sections. The length test alone is not enough: a wrapped\nlength reads back short and passes it, which cper_estatus_check() catches\nvia the header check added earlier. Drop a malformed record with\nNOTIFY_DONE and without MCE_HANDLED_EXTLOG, since extlog did not consume\nit.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139753"
     },
     {
-      "cve_id": "CVE-2026-134923",
-      "asset_id": "CVE-2026-134923",
+      "cve_id": "CVE-2026-139754",
+      "asset_id": "CVE-2026-139754",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -95,13 +95,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Red Hat Product Security has come to the conclusion that this CVE is not needed.",
-      "last_modified": "2026-11-30T05:14:40Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134923"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nefi/cper: Reject an error status block length that wraps a u32\n\ncper_estatus_len() sums the firmware-controlled data_length (or\nraw_data_offset plus raw_data_length) into a u32. A data_length of\n0xffffffec wraps that sum to 0, and a length that reads back short defeats\nevery bound built on it: bert_print_all() passes its \"remain <\nestatus_len\" check, then advances \"estatus += estatus_len\" by zero and\nloops forever. GHES survives only because __ghes_check_estatus() rejects a\nlength below sizeof(*estatus) first.\n\nReject a length that cannot be expressed in a u32 in\ncper_estatus_check_header(), which both of today's callers reach: GHES via\n__ghes_check_estatus() and BERT via cper_estatus_check(). extlog reaches\nneither yet; a later patch routes it through cper_estatus_check(), whose\nELOG_ENTRY_LEN bound needs this to hold.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139754"
     },
     {
-      "cve_id": "CVE-2026-138387",
-      "asset_id": "CVE-2026-138387",
+      "cve_id": "CVE-2026-139758",
+      "asset_id": "CVE-2026-139758",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -114,13 +114,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A weakness has been identified in matt1398 claude-devtools up to 0.5.0. This affects the function HttpServer.start of the file src/main/services/infrastructure/HttpServer.ts of the component HTTP Server. This manipulation causes missing authentication. The attack can only be executed locally. The exploit has been made available to the public and could be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
-      "last_modified": "2026-11-30T05:00:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138387"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: drop encap offload frames with a tainted key\n\nWhen a key is tainted, which happens in some WoWLAN and extended\nkey ID scenarios, frames that would use it should be dropped.\nFix that for encapsulation offload frames.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139758"
     },
     {
-      "cve_id": "CVE-2026-138386",
-      "asset_id": "CVE-2026-138386",
+      "cve_id": "CVE-2026-139760",
+      "asset_id": "CVE-2026-139760",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -133,13 +133,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A security flaw has been discovered in Aider-AI Aider up to 0.86.2. The impacted element is the function confirm_ask of the file aider/io.py of the component Shell Command Confirmation Handler. The manipulation results in protection mechanism failure. The attack needs to be approached locally. The exploit has been released to the public and may be used for attacks. The pull request to fix this issue awaits acceptance.",
-      "last_modified": "2026-11-30T04:45:14Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138386"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: fix unauthorised port check for encap offload\n\nThe check in ieee80211_tx_dequeue() reads frame_control, addr1 and\naddr2 out of the skb, but for encapsulation offload that's just a\nrandom part of the ethernet addresses, so dropping depends on bits\nin the destination address. This is obviously wrong.\n\nRefactor the check and short-circuit for ethernet format frames,\nit only needs the port-control flag check since those are locally\ngenerated and not forwarded frames.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139760"
     },
     {
-      "cve_id": "CVE-2026-138385",
-      "asset_id": "CVE-2026-138385",
+      "cve_id": "CVE-2026-139762",
+      "asset_id": "CVE-2026-139762",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -152,13 +152,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was identified in matt1398 claude-devtools up to 0.5.0. The affected element is an unknown function of the file src/main/http/validation.ts of the component Fastify HTTP API. The manipulation of the argument projectPath leads to missing authentication. Local access is required to approach this attack. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
-      "last_modified": "2026-11-30T04:30:19Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138385"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: ath11k: fix NULL dereference in ahb remove when QMI init incomplete\n\nOn WCN6750, if QMI messages never arrive (for example when qrtr_smd\nis not ready), WLAN initialization stops before the device is fully\nregistered. In this case ATH11K_FLAG_QMI_FAIL is not set because no\nQMI event handler is executed.\n\nWhen the driver is removed, ath11k_ahb_remove() still calls\nath11k_core_deinit(), which eventually triggers\nath11k_ce_cleanup_pipes() on uninitialized CE pipes and results in a\nNULL pointer dereference in ath11k_hal_srng_access_begin():\n\n  ath11k_hal_srng_access_begin+0x14/0x68 [ath11k]\n  ath11k_ce_cleanup_pipes+0x184/0x190 [ath11k]\n  ath11k_pcic_stop+0x24/0x38 [ath11k]\n  ath11k_core_deinit+0xfc/0x1c0 [ath11k]\n  ath11k_ahb_remove+0x38/0xa0 [ath11k_ahb]\n\nFix this by invoking ath11k_ahb_remove_prepare() before the state\ncheck and skipping ath11k_core_deinit() if ATH11K_FLAG_REGISTERED\nis not set, core initialization did not complete and CE pipes may\nremain uninitialized, making ath11k_core_deinit() unsafe.\n\nTested-on: WCN6750 hw1.0 AHB WLAN.MSL.2.0.c2-00204-QCAMSLSWPLZ-1",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139762"
     },
     {
-      "cve_id": "CVE-2026-138600",
-      "asset_id": "CVE-2026-138600",
+      "cve_id": "CVE-2026-139764",
+      "asset_id": "CVE-2026-139764",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -171,13 +171,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "PteroCA pterodactyl-addon (aka the pteroca-com/pterodactyl-addon Composer package) before 0.1.4 allows a non-admin user to mint an API key for any account.",
-      "last_modified": "2026-11-30T04:30:04Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138600"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nf2fs: wait for inode record work before clearing ino bitmaps\n\nAPPEND/UPDATE inode state recording was moved to the inode eviction\nworkqueue. These entries were later converted to bitmap values stored in\nXArrays, but the workqueue drain was left behind in the list cleanup loop\nwhere it is now a no-op.\n\nDuring unmount, inode eviction work can therefore remain queued when\nf2fs_release_ino_entry() destroys the bitmap XArrays. A delayed worker can\nrepopulate them before the workqueue is finally destroyed, leaking newly\nallocated XArray nodes when the F2FS superblock is freed.\n\nWait for APPEND/UPDATE inode record work before destroying each bitmap\nXArray, restoring the required ordering.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139764"
     },
     {
-      "cve_id": "CVE-2026-138384",
-      "asset_id": "CVE-2026-138384",
+      "cve_id": "CVE-2026-139766",
+      "asset_id": "CVE-2026-139766",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -190,13 +190,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was determined in continuedev continue up to 1.5.47. Impacted is the function loadPermissionsYaml of the file permissionsYamlLoader.ts of the component Tool Permission Handler. Executing a manipulation can lead to improper authorization. The attack can be executed remotely. Attacks of this nature are highly complex. The exploitability is considered difficult. The exploit has been publicly disclosed and may be utilized. The pull request to fix this issue awaits acceptance.",
-      "last_modified": "2026-11-30T04:15:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138384"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nPCI: endpoint: pci-epf-vntb: Pass PF/VF number when BAR programming\n\nvntb_epf_mw_set_trans() programs the memory-window BAR through\npci_epc_set_bar() with hardcoded function numbers (0, 0), so the BAR\nlands on the wrong function whenever the vNTB EPF is bound to anything\nbut PF0. The other BAR programming sites in the vNTB driver already pass\nthe EPF's own numbers.\n\nPass the EPF's own func_no/vfunc_no here as well.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139766"
     },
     {
-      "cve_id": "CVE-2026-138367",
-      "asset_id": "CVE-2026-138367",
+      "cve_id": "CVE-2026-139767",
+      "asset_id": "CVE-2026-139767",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -209,13 +209,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was identified in D-Link R18 A1 1.20.B01. Affected is the function is_session_valid of the file /bin/httpd. The manipulation leads to improper verification of cryptographic signature. It is possible to initiate the attack remotely. The exploit is publicly available and might be used.",
-      "last_modified": "2026-11-30T04:00:18Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138367"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nremoteproc: imx_dsp: Acquire runtime PM before adding carveouts\n\nThe prepare callback publishes DSP carveouts before acquiring the\nruntime-PM reference that establishes required clocks and mailbox state.\nA PM failure therefore leaves the prepare transaction partially\npublished.\n\nAcquire runtime PM first and drop that reference if carveout\nconstruction fails, so a failed prepare does not add resources before\nits hardware prerequisite.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139767"
     },
     {
-      "cve_id": "CVE-2026-138366",
-      "asset_id": "CVE-2026-138366",
+      "cve_id": "CVE-2026-139769",
+      "asset_id": "CVE-2026-139769",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -228,13 +228,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was determined in D-Link R18 A1 1.20.B01. This impacts the function GetDeviceSettings_put of the component httpd. Executing a manipulation of the argument Target can lead to stack-based buffer overflow. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized.",
-      "last_modified": "2026-11-30T03:45:13Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138366"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndlm: fix NULL pointer dereference in dlm_dump_rsb_name()\n\nThe function dlm_dump_rsb_name() is called from receive_rcom_lookup()\nwhen a debug dump is requested via a special RCOM_LOOKUP message with\nrc_id == 0xFFFFFFFF.\n\nThe resource name passed to dlm_dump_rsb_name() comes from the received\nmessage. There is no guarantee that an RSB with this name exists in the\nlocal hash table.\n\ndlm_search_rsb_tree() returns 0 when the RSB is found and stores a valid\npointer in r. When the lookup fails, it returns -EBADR and leaves r\nNULL.\n\nThe current error handling is inverted:\n\n    if (!error)\n            goto out;\n\nAs a result, dlm_dump_rsb() is called only when the lookup fails and r\nis NULL, resulting in a NULL pointer dereference.\n\nFound by Linux Verification Center (linuxtesting.org) with SVACE.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139769"
     },
     {
-      "cve_id": "CVE-2026-136125",
-      "asset_id": "CVE-2026-136125",
+      "cve_id": "CVE-2026-139771",
+      "asset_id": "CVE-2026-139771",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -247,13 +247,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw was found in OpenShift's cluster-ingress-operator. The `openshift-ingress-operator-sail-library` ClusterRole, applied when the GatewayAPIWithoutOLM feature is enabled, granted the `escalate` and `bind` verbs on RBAC resources along with broad CRUD permissions on secrets, serviceaccounts, namespaces, clusterroles and clusterrolebindings cluster-wide. An attacker able to compromise the ingress-operator service account token could use these permissions to create a cluster-admin-equivalent ClusterRole and bind it to an arbitrary subject, escalating privileges across the cluster.",
-      "last_modified": "2026-11-30T03:41:16Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136125"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mm81x: free the firmware scratch buffer on parse failures\n\nmm81x_fw_load_fw() allocates fw_buf before it inspects the image, but\nreleases it only on the success path.  The two early returns taken for a\nmalformed image leave one firmware-sized allocation attached to the\ndevice, and mm81x_fw_flash() retries the load three times.\n\nRelease it on those paths too, the way mm81x_fw_load_bcf() already does.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139771"
     },
     {
-      "cve_id": "CVE-2026-138365",
-      "asset_id": "CVE-2026-138365",
+      "cve_id": "CVE-2026-139775",
+      "asset_id": "CVE-2026-139775",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -266,13 +266,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was found in D-Link R18 A1 1.20.B01. This affects the function is_session_valid of the file /bin/httpd. Performing a manipulation results in stack-based buffer overflow. The attack is possible to be carried out remotely. The exploit has been made public and could be used.",
-      "last_modified": "2026-11-30T03:30:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138365"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmicroblaze: prevent ptrace writes to MSR and pt_mode\n\narch_ptrace() accepts PTRACE_POKEUSR for every aligned offset below\nPT_SIZE. This includes the saved machine status register and pt_mode,\nwhich are kernel-owned execution state rather than general registers.\n\nOn return from an exception, rtbd copies MSR_UMS to the live MSR_UM bit.\nAn unprivileged same-UID tracer can therefore clear MSR_UMS in its\ntracee's saved register frame and make the tracee resume in supervisor\nmode. pt_mode also controls whether later entry paths classify the frame\nas kernel or user state.\n\nReject PTRACE_POKEUSR writes to both fields while retaining read access.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139775"
     },
     {
-      "cve_id": "CVE-2026-120362",
-      "asset_id": "CVE-2026-120362",
+      "cve_id": "CVE-2026-138898",
+      "asset_id": "CVE-2026-138898",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -285,13 +285,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains \"=?\".\n\nThe formatter treats any display name or group name containing \"=?\" as an RFC 2047 encoded word and writes it without quoting or escaping. A name such as \"=? <admin@example.com>, x\" is emitted as address-list syntax.\n\nAn attacker who controls a display name passed to format_email_addresses or format can add recipients to the formatted address list.",
-      "last_modified": "2026-11-30T03:17:28Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120362"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/madvise: skip zone device folios in cold/pageout PMD range\n\nmadvise_cold_or_pageout_pte_range() resolves the folio backing a PMD via\npmd_folio() and ages or reclaims it without checking for zone device\nmemory.\n\nThe surrounding guards do not cover every zone device case:\n\n  - can_madv_lru_vma() excludes VM_PFNMAP and VM_HUGETLB VMAs\n    (so device DAX is filtered)\n\n  - !pmd_present() branch above rejects device-private and\n    migration entries, which are non-present.\n\n  - A present zone device PMD - e.g. a device-coherent THP - is\n    not filtered by any of these, nor by pmd_folio() (unlike\n    vm_normal_page_pmd(), it performs no special/pfnmap check),\n    and would be aged or paged out here.\n\nSkip ZONE_DEVICE folios explicitly during MADV_COLD/PAGEOUT.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138898"
     },
     {
-      "cve_id": "CVE-2026-138364",
-      "asset_id": "CVE-2026-138364",
+      "cve_id": "CVE-2026-138909",
+      "asset_id": "CVE-2026-138909",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -304,13 +304,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability has been found in Open5GS up to 2.8.0. The impacted element is the function pcf_sess_add of the file src/pcf/context.c of the component PCF. Such manipulation of the argument pduSessionId leads to reachable assertion. The attack can be executed remotely. The exploit has been disclosed to the public and may be used. The name of the patch is 5c437e9c22cc09051998fe5154c5484ed3a08202. It is best practice to apply a patch to resolve this issue.",
-      "last_modified": "2026-11-30T03:15:17Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138364"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: rkvdec: do not destroy borrowed SRAM pool\n\nrkvdec_probe() obtains a provider-owned SRAM pool with\nof_gen_pool_get(), but its error path incorrectly destroys the borrowed\npool with gen_pool_destroy().\n\nof_gen_pool_get() returns a pool managed by the SRAM provider. The pool\nis not created or owned by the rkvdec driver and is destroyed by the\nprovider when its own managed resources are released.\n\nDestroying it when rkvdec_v4l2_init() fails can invalidate the pool\nwhile the provider and other consumers still reference it, and can also\nresult in the provider attempting to destroy it again later.\n\nRemove the incorrect gen_pool_destroy() call from the probe failure\npath.\n\nThis issue was found by manual code inspection.",
+      "last_modified": "2026-12-01T01:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138909"
     },
     {
-      "cve_id": "CVE-2025-33851",
-      "asset_id": "CVE-2025-33851",
+      "cve_id": "CVE-2026-137097",
+      "asset_id": "CVE-2026-137097",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -323,13 +323,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:59Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33851"
+      "description": "Net::WoRMS versions before 1.901 for Perl allow SQL injection via SOAP response fields in the SQL output of printRecord.\n\nNet::WoRMS is a tool for querying the World Register of Marine Species (WoRMS).\n\nThe SQL output format writes each record from the WoRMS SOAP service as an INSERT statement. String values escape ' as \\', which standard SQL does not treat as an escape, and backslashes are left as they are. The AphiaID and valid_AphiaID values are written unquoted with no numeric check. The default endpoint uses plain HTTP.\n\nAn attacker who controls the SOAP response, including anyone on the network path to the default endpoint, can run arbitrary SQL when the generated script is loaded into a database.",
+      "last_modified": "2026-12-01T01:17:10Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137097"
     },
     {
-      "cve_id": "CVE-2025-33852",
-      "asset_id": "CVE-2025-33852",
+      "cve_id": "CVE-2026-139894",
+      "asset_id": "CVE-2026-139894",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -342,13 +342,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:58Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33852"
+      "description": "A vulnerability was found in davila7 claude-code-templates up to 1.29.6. The affected element is an unknown function of the file cli-tool/src/claude-api-proxy.js of the component Claude API proxy. Performing a manipulation results in missing authentication. It is possible to initiate the attack remotely. Upgrading to version 1.29.7 and 1.31.0 is sufficient to fix this issue. The patch is named ed9fc5db53277a96b20ccf8a45dd74b9f405cd38. It is suggested to upgrade the affected component.",
+      "last_modified": "2026-12-01T01:15:30Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139894"
     },
     {
-      "cve_id": "CVE-2025-33853",
-      "asset_id": "CVE-2025-33853",
+      "cve_id": "CVE-2026-139687",
+      "asset_id": "CVE-2026-139687",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -361,13 +361,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:57Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33853"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncxl/hdm: Reject switch decoder interleave ways that overflow targets\n\nSwitch decoder enumeration validates that the interleave ways encoding\nis legal, but not that the resulting number of ways fits the available\ntargets. This can overrun the target array (target_list.target_id[])\nduring enumeration of 12 or 16 way interleaves.\n\nBound the target count where it is established rather than at each use.\nReject an HDM capability whose reported target count is zero or exceeds\nthe target list register capacity, and reject a zero target switch\ndecoder allocation in cxl_switch_decoder_init(). Enumeration is then\nleft with a single check: reject a decoder whose interleave ways exceed\nthe targets it has.\n\nAdd a clarifying comment that target_count is a direct count, not\n0-based like decoder_count.",
+      "last_modified": "2026-12-01T01:15:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139687"
     },
     {
-      "cve_id": "CVE-2025-33854",
-      "asset_id": "CVE-2025-33854",
+      "cve_id": "CVE-2026-139691",
+      "asset_id": "CVE-2026-139691",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -380,13 +380,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:57Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33854"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/rxe: Use validated num_sge in local buffer\n\nFor both SRQ and non-SRQ receive paths, the WQE is copied into a local\nbuffer to provide a kernel-owned, validated copy. While calculating the\nmemcpy size from the validated num_sge prevents overflow during the\ncopy, memcpy() itself still copies num_sge from shared memory.\n\nA concurrent userspace modification before or during memcpy() leaves\nan unvalidated num_sge in the local buffer, leading to potential\nout-of-bounds reads in rxe_resp_check_length() and copy_data() causing:\n\n  BUG: KASAN: slab-out-of-bounds in rxe_receiver+0x8109/0x9ec0 [rdma_rxe]\n  Read of size 4 at addr ffff88812c4867f8 by task kworker/u9:6/361\n  Workqueue: rxe_wq do_work [rdma_rxe]\n  Call Trace:\n   rxe_receiver+0x8109/0x9ec0 [rdma_rxe]\n   do_work+0x149/0x610 [rdma_rxe]\n   process_one_work+0x726/0x10a0\n\n  The buggy address belongs to the object at ffff88812c486000\n   which belongs to the cache kmalloc-part-13-2k of size 2048\n  The buggy address is located 0 bytes to the right of\n   allocated 2040-byte region [ffff88812c486000, ffff88812c4867f8)\n\nExplicitly assign the validated num_sge to the local buffer after the\ncopy to prevent this race.",
+      "last_modified": "2026-12-01T01:15:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139691"
     },
     {
-      "cve_id": "CVE-2025-33855",
-      "asset_id": "CVE-2025-33855",
+      "cve_id": "CVE-2026-139692",
+      "asset_id": "CVE-2026-139692",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -399,13 +399,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:56Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33855"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmemblock: reject non-page-aligned reserve_mem regions\n\nWhen map->start or map->size is not page aligned,\nreserved_mem_preserve() does not preserve the last one or two pages of\nthe region from map->start to map->start + map->size.\n\nAfter kexec the new kernel reserves only the preserved pages, so those\npages are released to the buddy allocator. But\nreserve_mem_find_by_name() still returns the whole region including\nthem, so they can be allocated while the subsystem is still using them.\n\nSo reject a reserve_mem= size or alignment that is not a multiple of\nPAGE_SIZE to keep both map->start and map->size page aligned.",
+      "last_modified": "2026-12-01T01:15:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139692"
     },
     {
-      "cve_id": "CVE-2025-33856",
-      "asset_id": "CVE-2025-33856",
+      "cve_id": "CVE-2026-139694",
+      "asset_id": "CVE-2026-139694",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -418,13 +418,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:56Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33856"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nf2fs: quota: fix stale lock holder on remount failure\n\nF2FS remount can fail while duplicating a journalled quota file name.\n\nf2fs_remount()\n- sbi->umount_lock_holder = current\n- kstrdup(F2FS_OPTION(sbi).s_qf_names[i])\n  : fails\n- free previously duplicated names\n- return -ENOMEM\n\nThe direct return leaves umount_lock_holder pointing at the failed\nremount context.  A later checkpoint may then wrongly treat another\ncontext as the s_umount lock holder.\n\nAdd a restore_holder cleanup path and use it before returning -ENOMEM.",
+      "last_modified": "2026-12-01T01:15:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139694"
     },
     {
-      "cve_id": "CVE-2025-33857",
-      "asset_id": "CVE-2025-33857",
+      "cve_id": "CVE-2026-139697",
+      "asset_id": "CVE-2026-139697",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -437,13 +437,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:55Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33857"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nACPI: fan: Fix memory leak due to leftover devm_kcalloc() argument\n\nAn ACPI device object's dev field in passed as the first argument to\ndevm_kcalloc() in acpi_fan_get_fps() which is incorrect and leads to\na memory leak on driver probe errors and removal because the driver\nis not bound to that ACPI device.\n\nAddress this by replacing that pointer with a pointer to the device the\ndriver is actually bound to.\n\nWhile at it, drop a redundant error message after a memory allocation\nfailure (that also gets printed relative to the ACPI device).",
+      "last_modified": "2026-12-01T01:15:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139697"
     },
     {
-      "cve_id": "CVE-2025-33858",
-      "asset_id": "CVE-2025-33858",
+      "cve_id": "CVE-2026-139700",
+      "asset_id": "CVE-2026-139700",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -456,13 +456,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:54Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33858"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Fix program BTF use-after-free in sleepable programs\n\nObject kfunc calls embed metadata owned by the program BTF. A sleepable\nprogram can remain active under Tasks Trace RCU after its last reference is\ndropped, while program teardown releases the BTF through ordinary RCU. The\ninvocation can then dereference freed metadata in bpf_obj_new().\n\nMove btf_put() into __bpf_prog_put_rcu(), the callback that frees the\nprogram. When teardown is deferred, that callback runs after the program's\nown grace period (Tasks Trace RCU for sleepable programs and ordinary RCU\notherwise), so the BTF outlives every active invocation. The non-deferred\npath invokes the callback synchronously, so load-error cleanup stays direct.",
+      "last_modified": "2026-12-01T01:15:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139700"
     },
     {
-      "cve_id": "CVE-2025-33859",
-      "asset_id": "CVE-2025-33859",
+      "cve_id": "CVE-2026-139704",
+      "asset_id": "CVE-2026-139704",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -475,13 +475,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:54Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33859"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngfs2: Fix journaled truncate range end offset\n\nThe third argument to truncate_pagecache_range() is the inclusive end\noffset, but gfs2_journaled_truncate_range() passes the length of each\nchunk. A hole punch at an offset larger than its length therefore\ncreates an inverted range.\n\nCommit 86066914edff (\"gfs2: Don't support fallocate on jdata files\")\ndisables fallocate for jdata files.  Otherwise, the following bug\ncould occur:\n\nThe MM truncation path then underflows the unsigned partial-folio\nlength and passes an oversized range to folio_zero_range(), triggering\na BUG. Pass the last byte of the chunk so page-cache invalidation\ncovers the intended range.",
+      "last_modified": "2026-12-01T01:15:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139704"
     },
     {
-      "cve_id": "CVE-2025-33860",
-      "asset_id": "CVE-2025-33860",
+      "cve_id": "CVE-2026-139708",
+      "asset_id": "CVE-2026-139708",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -494,13 +494,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:53Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33860"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: inside-secure - Zeroize temporary arrays on stack with sensitive data\n\nkey_tmp[] in safexcel_xcbcmac_setkey() and consts[] / _const[] in\nsafexcel_cmac_setkey() contain crypto key material that should not\nget exposed to the outside once the function is done. Scrub the\narrays with memzero_explicit() to avoid that the data could leak\nvia the stack.",
+      "last_modified": "2026-12-01T01:15:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139708"
     },
     {
-      "cve_id": "CVE-2025-33861",
-      "asset_id": "CVE-2025-33861",
+      "cve_id": "CVE-2026-139778",
+      "asset_id": "CVE-2026-139778",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -513,13 +513,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:52Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33861"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nregulator: fixed: reject incompatible platform devices\n\nThe fixed regulator driver expects non-DT platform devices to provide\ntheir configuration through platform_data as a struct fixed_voltage_config.\n\nAn explicitly bound driver can bypass the normal platform device/driver\nmatching and attach the fixed regulator driver to an unrelated platform\ndevice. This causes the driver's platform_data to be interpreted as a\nstruct fixed_voltage_config even though it contains data for a different\ndevice.\n\nReject non-DT platform devices whose name does not match the fixed\nregulator driver before accessing their platform data.",
+      "last_modified": "2026-12-01T01:15:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139778"
     },
     {
-      "cve_id": "CVE-2025-33862",
-      "asset_id": "CVE-2025-33862",
+      "cve_id": "CVE-2026-139780",
+      "asset_id": "CVE-2026-139780",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -532,13 +532,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:43Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33862"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Reject oversized stream read buffers\n\nBPF_PROG_STREAM_READ_BY_FD exposes stream_buf_len as a u32, but the\ninternal stream reader accepts an int. Values above INT_MAX therefore\nbecome negative before bpf_stream_read(), producing negative consumption\nlengths. The generic usercopy size check prevents the oversized copy, but\nemits a warning and reports EFAULT for an unchecked argument.\n\nChange bpf_prog_stream_read() to accept u32 and reject values that the\nsigned reader cannot represent.",
+      "last_modified": "2026-12-01T01:15:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139780"
     },
     {
-      "cve_id": "CVE-2025-33863",
-      "asset_id": "CVE-2025-33863",
+      "cve_id": "CVE-2026-138910",
+      "asset_id": "CVE-2026-138910",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -551,13 +551,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:42Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33863"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: mtk-jpeg: Fix runtime PM leak in mtk_jpegdec_worker()\n\npm_runtime_get_sync() leaves the device's runtime PM usage count\nincremented even when it fails.  mtk_jpegdec_worker() jumps to\ndec_end on that failure, which does not call pm_runtime_put(), so\nthe reference taken by the failed resume is leaked.\n\nUse pm_runtime_resume_and_get() instead, which drops the reference\nagain when resuming the device fails.",
+      "last_modified": "2026-12-01T01:15:21Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138910"
     },
     {
-      "cve_id": "CVE-2025-33864",
-      "asset_id": "CVE-2025-33864",
+      "cve_id": "CVE-2026-138911",
+      "asset_id": "CVE-2026-138911",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -570,13 +570,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:40Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33864"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: mediatek: vpu: free IRQ before destroying watchdog workqueue\n\nmtk_vpu_remove() destroys the watchdog workqueue while the interrupt\nhandler requested with devm_request_irq() is still registered: the\ndevres core frees the interrupt only after remove() has returned. If\nthe VPU watchdog fires in that window, vpu_irq_handler() queues\nvpu->wdt.ws on the already destroyed vpu->wdt.wq.\n\nFix this by calling devm_free_irq() before destroy_workqueue(), which\nreleases the interrupt and waits for a running handler, so no new work\ncan be queued while the workqueue is drained and freed.\n\nThis issue was found by an in-house static analysis tool.",
+      "last_modified": "2026-12-01T01:15:21Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138911"
     },
     {
-      "cve_id": "CVE-2025-33865",
-      "asset_id": "CVE-2025-33865",
+      "cve_id": "CVE-2026-138915",
+      "asset_id": "CVE-2026-138915",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -589,13 +589,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:38Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33865"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: chips-media: wave5: Balance runtime PM on encoder close errors\n\nwave5_vpu_enc_close() resumes the device before taking the hardware lock.\nIts three error paths call pm_runtime_resume_and_get() again instead of\ndropping that reference.  Each failure therefore increments the runtime PM\nusage count twice and can prevent the device from suspending afterward.\n\nReplace the extra resume calls with pm_runtime_put_sync() to balance the\nreference acquired on entry, matching the successful close path.  This\naligns wave5_vpu_enc_close() with wave5_vpu_dec_close(), which already\nreleases the reference on its error paths.",
+      "last_modified": "2026-12-01T01:15:21Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138915"
     },
     {
-      "cve_id": "CVE-2025-33866",
-      "asset_id": "CVE-2025-33866",
+      "cve_id": "CVE-2026-138916",
+      "asset_id": "CVE-2026-138916",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -608,13 +608,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:36Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33866"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: chips-media: wave5: Handle polling IRQ thread failure\n\nWhen falling back to polling mode, wave5_vpu_probe() does not check the\nreturn value of kthread_run().  On failure, dev->irq_thread holds an\nerror pointer instead of a valid task pointer.\n\nBoth the probe error path and the remove path only check\ndev->irq_thread against NULL before calling kthread_stop() on it, so an\nerror pointer passes the check and kthread_stop() crashes on it.\n\nCheck the kthread_run() result, clear dev->irq_thread and unwind the\nprobe on failure.",
+      "last_modified": "2026-12-01T01:15:21Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138916"
     },
     {
-      "cve_id": "CVE-2025-33867",
-      "asset_id": "CVE-2025-33867",
+      "cve_id": "CVE-2026-138917",
+      "asset_id": "CVE-2026-138917",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -627,13 +627,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:34Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33867"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: rockchip: rga: quiesce IRQ before releasing m2m state\n\nrga_remove() releases the m2m state before the IRQ is freed. The IRQ is\ndevm-managed and is only released once rga_remove() returns, so rga_isr()\ncan still run while the m2m device state is being torn down.\n\nStore the IRQ number in struct rockchip_rga, unregister the video device\nfirst, and free the IRQ before releasing the m2m state so the handler\ncannot run against the freed state.",
+      "last_modified": "2026-12-01T01:15:21Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138917"
     },
     {
-      "cve_id": "CVE-2025-33868",
-      "asset_id": "CVE-2025-33868",
+      "cve_id": "CVE-2026-138919",
+      "asset_id": "CVE-2026-138919",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -646,13 +646,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:33Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33868"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: Validate the host vCPU's VM before reading it under pKVM\n\nOn an MTE-capable host under pKVM, enter_exception64() reads the VM's\nMTE flag through vcpu->kvm, which for a host vCPU is a host-writable\npointer nothing validates. The host can point it at any address in the\nhyp linear map and read back bit 1 of that word through PSR_TCO in the\nvCPU's CPSR, or panic the hypervisor with an unmapped one.\n\nGet the VM through a get/put pair around the read: a loaded vCPU's is\nthe hyp VM, an unloaded host vCPU's is read once and pinned, and a\npointer the host never shared leaves TCO clear.",
+      "last_modified": "2026-12-01T01:15:21Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138919"
     },
     {
-      "cve_id": "CVE-2025-33869",
-      "asset_id": "CVE-2025-33869",
+      "cve_id": "CVE-2026-138920",
+      "asset_id": "CVE-2026-138920",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -665,13 +665,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:24Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33869"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nhwrng: ba431 - fix reported byte count\n\nUse the size of the buffer element instead of the pointer size to report\nthe number of bytes read. Since data is a u32 pointer and sizeof(data)\nis 8 bytes on 64-bit systems, using the pointer size reports twice the\nnumber of bytes actually read.",
+      "last_modified": "2026-12-01T01:15:21Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138920"
     },
     {
-      "cve_id": "CVE-2025-33870",
-      "asset_id": "CVE-2025-33870",
+      "cve_id": "CVE-2026-138922",
+      "asset_id": "CVE-2026-138922",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -684,13 +684,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:23Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33870"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: sa2ul - Fix HMAC key preparation\n\nsa_prepare_iopads() has multiple bugs, as discussed at\nhttps://lore.kernel.org/linux-crypto/20260831055141.1632832-1-s-vadapalli@ti.com/T/#u\n\n- Commit 3bf533787910 (\"crypto: sha256 - Use the partial block API\")\n  introduced a 1-byte buffer overflow in the SHA-256 case by making the\n  crypto_shash_export() write 1 more than sizeof(struct sha256_state).\n\n- It never worked for HMAC keys longer than 64 bytes in the first place.\n\nFix both of these bugs by just using the crypto library to prepare the\nkey, like what the chelsio and qat drivers do.  Also remove the\npointless use of an indirect call.",
+      "last_modified": "2026-12-01T01:15:21Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138922"
     },
     {
-      "cve_id": "CVE-2025-33871",
-      "asset_id": "CVE-2025-33871",
+      "cve_id": "CVE-2026-138781",
+      "asset_id": "CVE-2026-138781",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -703,13 +703,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33871"
+      "description": "A flaw was found in the file-psd plugin in GIMP. Incorrect bounds checks when loading PSD alpha channel metadata can cause an out-of-bounds read. Opening a crafted PSD file can crash the application and may allow arbitrary code execution.",
+      "last_modified": "2026-12-01T01:15:21Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138781"
     },
     {
-      "cve_id": "CVE-2025-33872",
-      "asset_id": "CVE-2025-33872",
+      "cve_id": "CVE-2026-8863",
+      "asset_id": "CVE-2026-8863",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -722,13 +722,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:21Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33872"
+      "description": "Multiple Microsoft-sigend UEFI SHIM bootloaders are vulnerable to SecureBoot bypass. An attacker with administrative privileges or the ability to modify the boot process could use one of the vulnerable shim bootloaders to bypass Secure Boot protections and execute arbitrary code before the operating system loads. Specific UEFI DBX update is required to block these vulnerable boot loaders.",
+      "last_modified": "2026-12-01T01:14:41Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8863"
     },
     {
-      "cve_id": "CVE-2025-33873",
-      "asset_id": "CVE-2025-33873",
+      "cve_id": "CVE-2026-89052",
+      "asset_id": "CVE-2026-89052",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -741,13 +741,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33873"
+      "description": "A hardcoded cryptographic key management vulnerability exists in Archer C6 due to the use of a universal cryptographic key shared across devices. An attacker who obtains an encrypted configuration file or other protected credential data can recover plaintext credentials.\u00a0\n\nSuccessful exploitation may allow unauthorized disclosure of sensitive information, including administrative credentials.",
+      "last_modified": "2026-12-01T01:08:20Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89052"
     },
     {
-      "cve_id": "CVE-2025-33874",
-      "asset_id": "CVE-2025-33874",
+      "cve_id": "CVE-2026-8142",
+      "asset_id": "CVE-2026-8142",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -760,13 +760,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:19Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33874"
+      "description": "VINCE versions 3.0.38 and earlier do not properly verify the From address authenticity due to encoding confusion and use the from address for automated actions such as Ticket creation or Ticket updates.",
+      "last_modified": "2026-12-01T01:01:46Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8142"
     },
     {
-      "cve_id": "CVE-2025-33875",
-      "asset_id": "CVE-2025-33875",
+      "cve_id": "CVE-2026-139893",
+      "asset_id": "CVE-2026-139893",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -779,13 +779,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:17Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33875"
+      "description": "A vulnerability has been found in 0xERR0R blocky up to 0.35.0. Impacted is the function configureDebugHandler of the file server/server_endpoints.go. Such manipulation leads to information disclosure. The attack may be performed from remote. Upgrading to version 0.36.0 is recommended to address this issue. The name of the patch is b20f4bc7e38625be94ee43e7de7b30f674961776. The affected component should be upgraded.",
+      "last_modified": "2026-12-01T01:00:28Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139893"
     },
     {
-      "cve_id": "CVE-2025-33876",
-      "asset_id": "CVE-2025-33876",
+      "cve_id": "CVE-2026-139623",
+      "asset_id": "CVE-2026-139623",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -798,13 +798,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:17Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33876"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Adjust pc-relative insn copied into its own patch\n\nbpf_do_misc_fixups() inits may_goto count by patching the first insn\nof a subprog with [ST, ST, first insn]. bpf_convert_ctx_accesses()\npatches insn that needs a barrier with [nospec, insn].\nbpf_adj_branches() doesn't adjust insns inside the patch, so when\nthe copy is a call, ld_imm64 of a func or a jump that points backward\nits target is off by the number of insns in front of it:\n\n  static int A(void)  { return 1; }\n  static int A2(void) { return 2; }\n  static int B(void)\n  {\n          int i, ret = A();\n\n          for (i = 0; i < 10 && can_loop; i++)\n                  ...\n          return ret;\n  }\n\nWhen A is placed in front of B and may_goto is timed 'call A' becomes\ncall of A + 2. B returns 2 when A + 2 is the start of A2. Otherwise\nthe prog is rejected with \"verifier bug: No program to jit at insn\".\n\nAdd bpf_adj_moved_insn() and use it for both copies.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139623"
     },
     {
-      "cve_id": "CVE-2025-33877",
-      "asset_id": "CVE-2025-33877",
+      "cve_id": "CVE-2026-139709",
+      "asset_id": "CVE-2026-139709",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -817,13 +817,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:16Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33877"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsit: charge ip_tunnel_prl_entry allocations to memcg\n\nipip6_tunnel_add_prl() allocates struct ip_tunnel_prl_entry for each\npotential router entry added via SIOCADDPRL.\nAn unprivileged user with CAP_NET_ADMIN in a user namespace can add\nan unbounded number of entries, consuming uncharged kernel memory.\n\nCommit 1b51d8271973 (\"memcg: ipv6/sit: account and don't WARN on\nip_tunnel_prl structs allocation\") added accounting to the temporary\nbuffer in ipip6_tunnel_get_prl(), but missed the entry allocations\nin ipip6_tunnel_add_prl().\n\nUse GFP_KERNEL_ACCOUNT when allocating struct ip_tunnel_prl_entry.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139709"
     },
     {
-      "cve_id": "CVE-2025-33878",
-      "asset_id": "CVE-2025-33878",
+      "cve_id": "CVE-2026-139710",
+      "asset_id": "CVE-2026-139710",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -836,13 +836,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:15Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33878"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsit: fix UAF in ipip6_tunnel_del_prl()\n\nWhen flushing all potential router list (PRL) entries,\nipip6_tunnel_del_prl() called call_rcu(&x->rcu_head, prl_list_destroy_rcu)\nbefore clearing t->prl.\n\nA concurrent reader in isatap_chksrc() could enter an RCU read-side\ncritical section after call_rcu() but before t->prl is set to NULL,\nallowing prl_list_destroy_rcu() to free nodes while the reader traverses\nthem.\n\nClear t->prl using RCU_INIT_POINTER() before invoking call_rcu().\nAlso use rcu_assign_pointer() when unlinking individual entries.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139710"
     },
     {
-      "cve_id": "CVE-2025-33879",
-      "asset_id": "CVE-2025-33879",
+      "cve_id": "CVE-2026-139713",
+      "asset_id": "CVE-2026-139713",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -855,13 +855,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:05Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33879"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: gadget: f_mass_storage: ignore class requests while inactive\n\nSET_CONFIGURATION is handled asynchronously by the mass-storage thread.\nA class request can arrive after the composite core selects the function\nbut before the thread installs common->fsg, or while the function is being\ndisabled.\n\nfsg_setup() already rejects this state with -EOPNOTSUPP, but checking it\nthrough fsg_is_set() also emits a warning. Check the active function\ndirectly so normal requests during a configuration transition are rejected\nwithout hiding fsg_is_set() warnings from other internal paths.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139713"
     },
     {
-      "cve_id": "CVE-2025-33880",
-      "asset_id": "CVE-2025-33880",
+      "cve_id": "CVE-2026-139715",
+      "asset_id": "CVE-2026-139715",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -874,13 +874,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:04Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33880"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfirmware: arm_scmi: Protect xfer->async_done with xfer->lock\n\nAsynchronous SCMI commands are completed by a delayed response. The RX\npath signals the response with complete(xfer->async_done). Unlike\nxfer->done, xfer->async_done is a pointer to a completion owned by\nwhoever is waiting for the delayed response, and it stays valid only for\nas long as that waiter is still waiting.  In do_xfer_with_response() it\nis a DECLARE_COMPLETION_ONSTACK() in the caller's stack frame.\n\nNothing serialises the RX path against a waiter that gives up on a\ntimeout. scmi_msg_response_validate() does read xfer->async_done\nunder xfer->lock, and documents that as a requirement, but the lock is\ndropped again before scmi_handle_response() dereferences the pointer,\nand neither the arming nor the disarming side takes it at all. So a\ndelayed response arriving just as the wait times out can be signalled\non a completion that is already gone:\n\n  waiter                                RX path (IRQ context)\n  ------                                ---------------------\n  do_xfer_with_response():\n    xfer->async_done = &async_response\n    do_xfer(xfer)\n    wait_for_completion_timeout(xfer->async_done, tmo)\n    /* returns 0, gives up */\n                                        /* response receive interrupt */\n                                        scmi_handle_response():\n                                          scmi_xfer_command_acquire()\n                                            lock xfer->lock\n                                            validate: async_done != NULL\n                                            unlock xfer->lock\n    xfer->async_done = NULL\n    return -ETIMEDOUT\n    /* async_response goes out of scope */\n                                          complete(xfer->async_done)\n\nThat last complete() has two possible bad outcomes: it either dereferences\nthe NULL just stored by the waiter or - if that store is not yet visible\non the RX CPU - it takes a lock and writes to a stack frame that the\nwaiter may already have returned from.\n\nFix this by making xfer->lock cover xfer->async_done end-to-end. Add\nhelpers to arm and disarm it under the lock, use them on both the regular\nand the raw paths, and have the RX path read and signal the completion\nunder that same lock. A waiter that is timing out then either completes\nits disarm before the RX path looks, in which case the delayed response is\ndropped, or blocks in the disarm until the RX path is done with the\ncompletion, in which case the completion is still alive.\n\nLog the dropped case, so every path where a delayed response that was\nmatched to a pending xfer and then discarded produces an error. (This is\nthe same treatment scmi_msg_response_validate() already gives a\ndelayed response that arrives after the waiter has disarmed the xfer)",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139715"
     },
     {
-      "cve_id": "CVE-2025-33881",
-      "asset_id": "CVE-2025-33881",
+      "cve_id": "CVE-2026-139716",
+      "asset_id": "CVE-2026-139716",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -893,13 +893,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33881"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb-storage: alauda: fix out-of-bounds zone index\n\nMEDIA_INFO(us).lba_to_pba and .pba_to_lba are arrays of num_zones\npointers, allocated by kcalloc() in alauda_init_media().\nalauda_ensure_map_for_zone() reads lba_to_pba[zone] and\npba_to_lba[zone], and when either is NULL alauda_read_map() writes a\npointer back to both. Two separate errors let zone reach num_zones, one\nelement past the end.\n\nmax_lba is capacity >> (blockshift + pageshift), which counts physical\nblocks, but zone is lba / uzonesize and uzonesize is 125/128 of\nzonesize. On a 16 MB card (alauda_card_ids id 0x73) num_zones is 1 and\nuzonesize is 1000, so lba 1000 to 1023 pass the bounds check and index\nelement 1 of a one-element array.\n\nalauda_read_data() also calls alauda_ensure_map_for_zone() before it\ncompares lba against max_lba, so any larger lba is used as an index\nbefore the check rejects it. alauda_write_data() already checks first.\n\nBound lba by num_zones * uzonesize on both paths and move the read\nside's call below the check. alauda_transport() reports\nnum_zones * uzonesize * blocksize for READ_CAPACITY, so the new bound is\nexactly the range the device advertises and no block becomes\nunreachable.\n\nsd never issues an lba past the reported capacity; an SG_IO READ_10 can.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139716"
     },
     {
-      "cve_id": "CVE-2025-33882",
-      "asset_id": "CVE-2025-33882",
+      "cve_id": "CVE-2026-139717",
+      "asset_id": "CVE-2026-139717",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -912,13 +912,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33882"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb-storage: alauda: check the return value of alauda_read_map()\n\nalauda_ensure_map_for_zone() ignores the value alauda_read_map()\nreturns. On failure lba_to_pba[zone] and pba_to_lba[zone] are left NULL,\nand both callers dereference them immediately:\n\n  pba = MEDIA_INFO(us).lba_to_pba[zone][lba_offset];\n\nalauda_read_map() returns USB_STOR_TRANSPORT_ERROR when either kcalloc()\nfails or an alauda_get_redu_data() transfer fails, so one failed bulk\ntransfer is enough to reach the NULL dereference.\n\nReturn that value from alauda_ensure_map_for_zone() and check it in\nalauda_read_data() and alauda_write_lba().",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139717"
     },
     {
-      "cve_id": "CVE-2025-33883",
-      "asset_id": "CVE-2025-33883",
+      "cve_id": "CVE-2026-139718",
+      "asset_id": "CVE-2026-139718",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -931,13 +931,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33883"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: image: microtek: stop SG processing after transfer errors\n\nWhen an SG URB completes with an error, mts_do_sg() calls\nmts_transfer_cleanup(), which completes the SCSI command through\nscsi_done(). However, the callback continues advancing the scatterlist\nand may submit another URB for a command that has already been\ncompleted.\n\nReturn immediately after the cleanup so that no further processing is\nperformed on the completed command.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139718"
     },
     {
-      "cve_id": "CVE-2025-33884",
-      "asset_id": "CVE-2025-33884",
+      "cve_id": "CVE-2026-139719",
+      "asset_id": "CVE-2026-139719",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -950,13 +950,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:01Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33884"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix NULL pointer dereference on PCI error recovery\n\nOn a frozen PCI channel the driver unmaps the register window and frees the\ninterrupts, but leaves the firmware event workqueue running. An event\nhandler that is already in flight can still reach the register window after\nit has been unmapped.\n\nStop event processing and drain the queue first, and start it again when\nthe channel resumes.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139719"
     },
     {
-      "cve_id": "CVE-2025-33885",
-      "asset_id": "CVE-2025-33885",
+      "cve_id": "CVE-2026-139720",
+      "asset_id": "CVE-2026-139720",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -969,13 +969,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:12:00Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33885"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix use-after-free of the firmware event workqueue\n\nThe enqueue path reads the workqueue pointer before taking the event lock,\nwhile the remove path clears that pointer and destroys the workqueue while\nholding it. The enqueue can therefore reach queue_work() after the\nworkqueue is gone.\n\nMove the check inside the lock.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139720"
     },
     {
-      "cve_id": "CVE-2025-33886",
-      "asset_id": "CVE-2025-33886",
+      "cve_id": "CVE-2026-139722",
+      "asset_id": "CVE-2026-139722",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -988,13 +988,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:59Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33886"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix out-of-bounds read in PCIe topology change events\n\nThe number of entries in a PCIe topology change event is used to walk the\nentry array without being compared against the amount of event data that\nwas received.\n\nBound the entry count to the received event data before use.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139722"
     },
     {
-      "cve_id": "CVE-2025-33887",
-      "asset_id": "CVE-2025-33887",
+      "cve_id": "CVE-2026-139724",
+      "asset_id": "CVE-2026-139724",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1007,13 +1007,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:58Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33887"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix out-of-bounds phy array access on link change\n\nThe phy number that comes with a link change is used to index the node's\nphy array without being compared against the number of phys allocated for\nthat node.\n\nCheck it first.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139724"
     },
     {
-      "cve_id": "CVE-2025-33888",
-      "asset_id": "CVE-2025-33888",
+      "cve_id": "CVE-2026-139725",
+      "asset_id": "CVE-2026-139725",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1026,13 +1026,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:58Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33888"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix out-of-bounds read of event data\n\nThe event data length from the reply is used as is, both when caching log\ndata and when sizing the buffer handed to the bottom half. A length larger\nthan the frame makes both of them read past the end of it.\n\nClamp the length to what the frame can hold.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139725"
     },
     {
-      "cve_id": "CVE-2025-33889",
-      "asset_id": "CVE-2025-33889",
+      "cve_id": "CVE-2026-139726",
+      "asset_id": "CVE-2026-139726",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1045,13 +1045,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:57Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33889"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix out-of-bounds read in SAS topology change events\n\nThe number of entries in a SAS topology change event is used to walk the\nentry array without being compared against the amount of event data that\nwas received, so the walk can run past the end of the buffer.\n\nWork out how many entries the payload can hold and skip the event if it\nclaims more.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139726"
     },
     {
-      "cve_id": "CVE-2025-33890",
-      "asset_id": "CVE-2025-33890",
+      "cve_id": "CVE-2026-139728",
+      "asset_id": "CVE-2026-139728",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1064,13 +1064,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:56Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33890"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix out-of-bounds bitmap access during device removal\n\nDevice handles reported by the controller are used to index the remove\npending bitmap and to build a task management request without being\ncompared against the maximum handle the controller reported.\n\nCheck the handle before using it.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139728"
     },
     {
-      "cve_id": "CVE-2025-33891",
-      "asset_id": "CVE-2025-33891",
+      "cve_id": "CVE-2026-139732",
+      "asset_id": "CVE-2026-139732",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1083,13 +1083,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:56Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33891"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix target device reference leak in BSG task management\n\nThe target device lookup takes a reference, but it is only dropped inside a\nbranch that also requires the SCSI target data to be set up.  When it is\nnot, the reference is leaked.\n\nDrop the reference whenever the lookup succeeded.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139732"
     },
     {
-      "cve_id": "CVE-2025-33892",
-      "asset_id": "CVE-2025-33892",
+      "cve_id": "CVE-2026-139733",
+      "asset_id": "CVE-2026-139733",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1102,13 +1102,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:55Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33892"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix I/O block counter leak on admin request post failure\n\nThe per device I/O block counter is raised before a task management request\nis posted and only lowered once the request completes. If the post itself\nfails the counter stays raised and I/O to that device remains blocked.\n\nLower it on the failure path as well.",
+      "last_modified": "2026-12-01T01:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139733"
     },
     {
-      "cve_id": "CVE-2025-33893",
-      "asset_id": "CVE-2025-33893",
+      "cve_id": "CVE-2026-138837",
+      "asset_id": "CVE-2026-138837",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1121,13 +1121,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:46Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33893"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm-snapshot: fix crash if dm_io_client_create fails\n\nIf dm_io_client_create() fails, it stores error into the ps->io_client\nvariable. The code would try to free it later with\ndm_io_client_destroy(ps->io_client), causing an invalid pointer\ndereference. Fix this by setting ps->io_client = NULL.",
+      "last_modified": "2026-12-01T01:00:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138837"
     },
     {
-      "cve_id": "CVE-2025-33894",
-      "asset_id": "CVE-2025-33894",
+      "cve_id": "CVE-2026-138855",
+      "asset_id": "CVE-2026-138855",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1140,13 +1140,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:45Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33894"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxen/pcifront: check that an AER callback exists before calling it\n\npcifront_common_process() handles an AER request from the backend by\ndispatching on aer_op.cmd to the bound driver's PCI error handler.  It\nonly checks that err_handler and err_handler->error_detected are present,\nthen for the mmio_enabled, slot_reset and resume commands it calls the\ncorresponding callback unconditionally.  Those three callbacks are\noptional -- the PCI core NULL-checks each of them individually before\nuse -- and many drivers (for example igb, igc, ice and ixgbevf) install\nerror_detected without all of them.\n\naer_op.cmd comes from the shared ring, so a malicious or buggy backend\ncan send XEN_PCI_OP_aer_mmio (or _slotreset/_resume) for a device whose\ndriver leaves that callback NULL and make the frontend call through a\nNULL pointer, crashing the guest.\n\nCheck each callback before calling it.  When mmio_enabled or slot_reset is\nabsent, return PCI_ERS_RESULT_RECOVERED so recovery proceeds, as the PCI\ncore does for a missing callback; returning PCI_ERS_RESULT_NONE would\ninstead make xen-pciback tear the guest domain down.",
+      "last_modified": "2026-12-01T01:00:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138855"
     },
     {
-      "cve_id": "CVE-2025-33895",
-      "asset_id": "CVE-2025-33895",
+      "cve_id": "CVE-2026-138861",
+      "asset_id": "CVE-2026-138861",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1159,13 +1159,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:45Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33895"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxen/gntdev: prevent private mappings from becoming writable\n\ngntdev_mmap() rejects writable private (non-shared) mappings of foreign\ngrant pages, because a private writable mapping takes the COW path on\npages that have no proper struct-page backing.  However, VM_MAYWRITE is\nleft set, so userspace can map the grant read-only and then upgrade the\nmapping to writable with mprotect(), hitting the same COW path the\ncheck was written to prevent.\n\nClear VM_MAYWRITE for private mappings, as i915 does for its read-only\nobjects and as fixed in drm/vc4 (CVE-2026-68445) and drm/panthor\n(CVE-2024-53071) and ptp: vmclock (commit\na5edadbae57e2298a56cf7a4e774a027905a331f).",
+      "last_modified": "2026-12-01T01:00:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138861"
     },
     {
-      "cve_id": "CVE-2025-33896",
-      "asset_id": "CVE-2025-33896",
+      "cve_id": "CVE-2026-138879",
+      "asset_id": "CVE-2026-138879",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1178,13 +1178,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:44Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33896"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: algif_skcipher - rewind rounded output bytes\n\naf_alg_get_rsgl() advances the receive iterator by the unrounded RX\nscatterlist length.  For a continuing skcipher request,\n_skcipher_recvmsg() then rounds its local length down to a whole chunksize\nwithout restoring the iterator.\n\nA later chunk starts after bytes which the provider never wrote, while the\nsyscall returns only the processed length.  When copy_splice_read()\nsupplies non-zeroed pages and publishes that return as a dense prefix, the\ngap exposes stale bytes from a previous page lifetime.\n\nWith unprivileged xts(aes), a 31-byte MSG_MORE request followed by one\nfinal byte advances a 47-byte destination while returning 32 bytes.  A\nhardened v7.2-rc5 image retained all 15 seeded stale bytes in 4,829 of\n4,829 records.  With init_on_alloc enabled, all 72,345 gap bytes observed\nwere zero.\n\nRewind the iterator by the tail excluded during rounding, before rejecting\na zero processed length.  The crypto request uses only the rounded length;\naf_alg_free_resources() releases the entire RX list before another receive\niteration.\n\nThe fixed target-like kernel returned byte-identical dense 48-byte output\nin 4,771 of 4,771 rounds.  The unmodified kernel returned the vulnerable\n32-byte short record in 2,409 of 2,409 rounds.",
+      "last_modified": "2026-12-01T01:00:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138879"
     },
     {
-      "cve_id": "CVE-2025-33897",
-      "asset_id": "CVE-2025-33897",
+      "cve_id": "CVE-2026-138886",
+      "asset_id": "CVE-2026-138886",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1197,13 +1197,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:43Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33897"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: fix memory leak in USB TX path\n\nWhen errors occur in mt76u_tx_queue_skb(), the skb is not properly\nfreed, leading to memory leaks. This happens when:\n- The queue is full\n- tx_prepare_skb() drops zero-length frames (such as WMM NULL frames)\n  to prevent hardware TX hangs\n- Buffer setup fails\n\nFix by properly releasing the skb with ieee80211_tx_status_ext() when\nthe queue is full or tx_prepare_skb() fails, and using\nmt76_tx_complete_skb() when mt76u_tx_setup_buffers() fails (since\ntx_prepare_skb() has already succeeded and may have allocated resources\nthat need cleanup)",
+      "last_modified": "2026-12-01T01:00:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138886"
     },
     {
-      "cve_id": "CVE-2025-33898",
-      "asset_id": "CVE-2025-33898",
+      "cve_id": "CVE-2024-7344",
+      "asset_id": "CVE-2024-7344",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1216,13 +1216,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:43Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33898"
+      "description": "Howyar UEFI Application \"Reloader\"  (32-bit and 64-bit)  is vulnerable to execution of unsigned software in a hardcoded path.",
+      "last_modified": "2026-12-01T00:59:08Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-7344"
     },
     {
-      "cve_id": "CVE-2025-33899",
-      "asset_id": "CVE-2025-33899",
+      "cve_id": "CVE-2024-3660",
+      "asset_id": "CVE-2024-3660",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1235,13 +1235,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:42Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33899"
+      "description": "A arbitrary code injection vulnerability in TensorFlow's Keras framework (<2.13) allows attackers to execute arbitrary code with the same permissions as the application using a model that allow arbitrary code irrespective of the application.",
+      "last_modified": "2026-12-01T00:58:21Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3660"
     },
     {
-      "cve_id": "CVE-2025-33900",
-      "asset_id": "CVE-2025-33900",
+      "cve_id": "CVE-2024-3566",
+      "asset_id": "CVE-2024-3566",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1254,13 +1254,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:42Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33900"
+      "description": "A command inject vulnerability allows an attacker to perform command injection on Windows applications that indirectly depend on the CreateProcess function when the specific conditions are satisfied.",
+      "last_modified": "2026-12-01T00:57:58Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3566"
     },
     {
-      "cve_id": "CVE-2025-33901",
-      "asset_id": "CVE-2025-33901",
+      "cve_id": "CVE-2024-2169",
+      "asset_id": "CVE-2024-2169",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1273,13 +1273,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:41Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33901"
+      "description": "Implementations of UDP application protocol are vulnerable to network loops.   An unauthenticated attacker can use maliciously-crafted packets against a vulnerable implementation that can lead to Denial of Service (DOS) and/or abuse of resources.",
+      "last_modified": "2026-12-01T00:55:27Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-2169"
     },
     {
-      "cve_id": "CVE-2025-33902",
-      "asset_id": "CVE-2025-33902",
+      "cve_id": "CVE-2022-4991",
+      "asset_id": "CVE-2022-4991",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1292,13 +1292,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:40Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33902"
+      "description": "Tychon includes an OpenSSL component that specifies an OPENSSLDIR variable as a subdirectory that may be controllable by an unprivileged user on Windows. Tychon contains a privileged service that uses this OpenSSL component. A user who can place a specially-crafted openssl.cnf file at an appropriate path may be able to achieve arbitrary code execution with SYSTEM privileges.",
+      "last_modified": "2026-12-01T00:53:10Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-4991"
     },
     {
-      "cve_id": "CVE-2025-33903",
-      "asset_id": "CVE-2025-33903",
+      "cve_id": "CVE-2018-25103",
+      "asset_id": "CVE-2018-25103",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1311,13 +1311,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:40Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33903"
+      "description": "There exists use-after-free vulnerabilities in lighttpd <= 1.4.50 request parsing which might read from invalid pointers to memory used in the same request, not from other requests.",
+      "last_modified": "2026-12-01T00:52:17Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2018-25103"
     },
     {
-      "cve_id": "CVE-2025-33904",
-      "asset_id": "CVE-2025-33904",
+      "cve_id": "CVE-2026-139892",
+      "asset_id": "CVE-2026-139892",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1330,13 +1330,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:39Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33904"
+      "description": "A flaw has been found in MervinPraison PraisonAI up to 4.7.24. This issue affects the function _load_rules of the file praisonaiagents/permissions/manager.py of the component Permission Manager. This manipulation causes improper authorization. The attack is restricted to local execution. Upgrading to version 4.7.25 is capable of addressing this issue. Patch name: 089c921a80fe6739b75b1c3d79ea610b92267e79. You should upgrade the affected component.",
+      "last_modified": "2026-12-01T00:45:45Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139892"
     },
     {
-      "cve_id": "CVE-2025-33905",
-      "asset_id": "CVE-2025-33905",
+      "cve_id": "CVE-2026-139632",
+      "asset_id": "CVE-2026-139632",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1349,13 +1349,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:38Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33905"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmfd: cs42l43: Move cancel_work_sync() into remove\n\nThe cs42l43 driver kicks off a work item waiting for the device\nto appear on the SoundWire bus, once the device appears the\nMFD children are added and the clean up is then done through\ndevres. As the work is synchronised in from the devres clean\nup this could lead to new devres items being added after the\nclean up has started, if the driver is removed before the work\nhas fully completed. The work should be synchronised before any\ndevres clean up is started.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139632"
     },
     {
-      "cve_id": "CVE-2025-33906",
-      "asset_id": "CVE-2025-33906",
+      "cve_id": "CVE-2026-139635",
+      "asset_id": "CVE-2026-139635",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1368,13 +1368,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:37Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33906"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Keep target extended until its last freplace link detaches\n\nThe is_extended / prog_array_member_cnt protocol introduced by commit\nd6083f040d5d (\"bpf: Prevent tailcall infinite loop caused by freplace\")\nkeeps a prog extended by a freplace program out of prog_array maps, and\nvice versa: once a tail call re-enters an extended subprogram, its\ntail_call_cnt resets on every execution and the loop never terminates.\n\nBut is_extended is a plain boolean, while one target prog can carry\nseveral freplace links at the same time, one on its entry and one on a\nglobal subprogram.  __bpf_trampoline_unlink_prog() cleared is_extended\nwhenever *any* freplace link detached, so detaching one of two links\nre-armed the unbounded loop through the remaining one.\n\nReplace the is_extended boolean with a count of the freplace links\nattached to each target prog, so the target stays extended until its\nlast link detaches.  Also rename bpf_freplace_check_tgt_prog() to\nbpf_freplace_link_tgt_prog(), as the helper has never been a pure\ncheck: it reserves the target prog on success.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139635"
     },
     {
-      "cve_id": "CVE-2025-33907",
-      "asset_id": "CVE-2025-33907",
+      "cve_id": "CVE-2026-139641",
+      "asset_id": "CVE-2026-139641",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1387,13 +1387,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:36Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33907"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: staging/ipu7: release ISYS firmware resources on remove\n\nisys_remove() tears down the registered ISYS devices but does not call\nipu7_fw_isys_release() after a successful probe. The probe error path\nalready uses this helper after ipu7_fw_isys_init() succeeds.\n\nWithout the matching release, resources initialized by\nipu7_fw_isys_init() remain allocated on normal device removal.\n\nCall ipu7_fw_isys_release() after unregistering the ISYS devices to match\nthe cleanup performed by the probe error path.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139641"
     },
     {
-      "cve_id": "CVE-2025-33908",
-      "asset_id": "CVE-2025-33908",
+      "cve_id": "CVE-2026-139644",
+      "asset_id": "CVE-2026-139644",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1406,13 +1406,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:27Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33908"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: ccp - kill v5 IRQ tasklet during teardown\n\nOn PCI devices using MSI-X, ccp5_irq_handler() schedules irq_tasklet.\nThe teardown paths release the IRQ but do not drain a tasklet that was\nalready queued, so it can access ccp after the device-managed allocation\nhas been released.\n\nKill the tasklet after releasing the IRQ in both the initialization\nerror path and ccp5_destroy().",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139644"
     },
     {
-      "cve_id": "CVE-2025-33909",
-      "asset_id": "CVE-2025-33909",
+      "cve_id": "CVE-2026-139646",
+      "asset_id": "CVE-2026-139646",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1425,13 +1425,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:27Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33909"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: ccp - fix SFS ioctl race against device teardown\n\nsfs_ioctl() reads psp_master->sfs_data and caches it in sfs_dev before\ntaking sfs_ioctl_mutex, while sfs_dev_destroy() frees sfs_dev->page\nand sfs_dev->command_buf with no locking at all and only clears\npsp->sfs_data afterwards. A call to sfs_ioctl() that reads sfs_data\njust before sfs_dev_destroy() runs will still acquire the mutex and\ngo on to use the now-freed command buffer in send_sfs_cmd().\n\nHave both functions take sfs_ioctl_mutex before touching\npsp->sfs_data, so a call that is already using sfs_dev completes\nbefore teardown can free it, and a call arriving after teardown sees\nsfs_data cleared and returns -ENODEV instead of racing it.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139646"
     },
     {
-      "cve_id": "CVE-2025-33910",
-      "asset_id": "CVE-2025-33910",
+      "cve_id": "CVE-2026-139648",
+      "asset_id": "CVE-2026-139648",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1444,13 +1444,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:26Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33910"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: asymmetric_keys/pkcs7 - Check all signers before waiving authattrs rejection\n\npkcs7_check_authattrs() only looks at the first SignerInfo when deciding\nwhether rejection of authenticated attributes may be waived.  For the\nremaining signers it checks only that authenticated attributes are either\npresent on all signers or absent from all of them.\n\nThis means an unmatched ML-DSA signer can be placed first, followed by a\ntrusted RSA, ECDSA, or ECRDSA signer.  Verification skips the unmatched\nsignature and accepts the later trusted signer.  The first signer still\nleaves the waiver enabled for the whole message, so the non-ML-DSA signer\ncan use an exception intended only for ML-DSA.\n\nCheck each SignerInfo's public-key algorithm before leaving the waiver\nenabled.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139648"
     },
     {
-      "cve_id": "CVE-2025-33911",
-      "asset_id": "CVE-2025-33911",
+      "cve_id": "CVE-2026-139651",
+      "asset_id": "CVE-2026-139651",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1463,13 +1463,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:26Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33911"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/cxgb4: Fix skb reference leak in rx_pkt()\n\nrx_pkt() takes an extra reference on the received skb so it can be\nhanded to the firmware completion path via req->cookie.  When the\nwork request skb allocation in send_fw_pass_open_req() fails the\nfunction returns without releasing that extra reference, leaking\none skb reference.\n\nFree the packet skb before returning when the allocation fails,\nmatching the cxgb4_ofld_send() failure path.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139651"
     },
     {
-      "cve_id": "CVE-2025-33912",
-      "asset_id": "CVE-2025-33912",
+      "cve_id": "CVE-2026-139653",
+      "asset_id": "CVE-2026-139653",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1482,13 +1482,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:25Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33912"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: rtl8xxxu: unwind incomplete receive startup\n\nrtl8xxxu_start() allocates and submits RX URBs one at a time. If a later\nallocation fails, the error path frees the TX pool but leaves earlier RX\nrequests active. A partial TX or RX allocation failure can also leave\nret at zero, so start reports success despite the incomplete setup.\n\nAllocate the RX pool before submitting any of it, and return ENOMEM\nwhenever a pool allocation fails. Pass start errors through\nrtl8xxxu_stop(), including interrupt URB submission failures, so the\nexisting stop path cancels work and releases both active requests and\npartially allocated pools.\n\nShare the submission loop with the RX worker. Both callers keep requests\nthat fail with ENOMEM/EAGAIN. For a fatal error during startup, free the\nrest of the unsubmitted batch and return the error so start can unwind.\nIn the worker, free only the failed request and continue with the rest\nof the batch.\n\nKeep the allocation loop in a small helper so the setup and error paths\nin start remain easy to follow.\n\nOn an RTL8192EU, I exercised every error exit in rtl8xxxu_start()\nexcept interrupt-URB allocation and submission failures, which this\nadapter does not use.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139653"
     },
     {
-      "cve_id": "CVE-2025-33913",
-      "asset_id": "CVE-2025-33913",
+      "cve_id": "CVE-2026-139657",
+      "asset_id": "CVE-2026-139657",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1501,13 +1501,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:24Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33913"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/gup: honour FOLL_PIN in NOMMU __get_user_pages_locked()\n\nThe !CONFIG_MMU implementation of __get_user_pages_locked() takes a bare\nget_page() reference for each page regardless of foll_flags:\n\tif (pages[i])\n\t\tget_page(pages[i]);\n\nThis is reached from pin_user_pages*() with FOLL_PIN set.\nunpin_user_page() is shared between MMU and NOMMU configurations and\nunconditionally calls gup_put_folio(..., FOLL_PIN), which subtracts\nGUP_PIN_COUNTING_BIAS (1024) from the folio refcount.\n\nThis means that pin adds 1, and then unpin will subtract 1024.\n\nIf a user maps a page (refcount 1), registers it 1023 times as an\nio_uring fixed buffer (1023 pin_user_pages calls -> refcount 1024), then\nunregisters: the first unpin_user_page subtracts 1024, refcount hits 0,\nthe page is freed and returned to the buddy allocator.  The remaining\n1022 unpins write into whatever was reallocated, and the user's VMA\nstill maps the freed page (NOMMU has no MMU to invalidate it).\nReallocating the page for an io_uring pbuf_ring then lets userspace\ncorrupt the new owner's data through the stale mapping.\n\nUse try_grab_folio() which adds GUP_PIN_COUNTING_BIAS for FOLL_PIN and 1\nfor FOLL_GET, mirroring the CONFIG_MMU path so pin and unpin are\nsymmetric. Keep supporting the traditional behavior where users specify\na pages array but don't set FOLL_GET.\n\nWhile at it, don't return NULL pointers in the page array,\nas this is really not expected for GUP users; instead, just fail and return\n-EFAULT.\n\n[ david: support traditional behavior with no FOLL_GET, extend\n  description ]",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139657"
     },
     {
-      "cve_id": "CVE-2025-33914",
-      "asset_id": "CVE-2025-33914",
+      "cve_id": "CVE-2026-138887",
+      "asset_id": "CVE-2026-138887",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1520,13 +1520,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:24Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33914"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: mt792x: fix UAF in SDIO TX path when out of memory\n\nUsing __skb_pad() instead of skb_pad() in mt76_skb_adjust_pad()\nto prevent double-free, as the caller handles cleanup.\n\nFree the MCU message skb in __mt76x02u_mcu_send_msg() as well, which\nrelied on skb_pad() to release it.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138887"
     },
     {
-      "cve_id": "CVE-2025-33915",
-      "asset_id": "CVE-2025-33915",
+      "cve_id": "CVE-2026-138889",
+      "asset_id": "CVE-2026-138889",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1539,13 +1539,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:23Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33915"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nocfs2: restrict OCFS2_INVALID_SLOT suballoc slot to system inodes\n\nPatch series \"ocfs2: validate suballoc slot and bit of metadata blocks\", v3.\n\nThe ocfs2 metadata validators trust the on-disk suballoc slot and bit\nwithout checking them against the slot range of the mounted filesystem and\nthe capacity of the block group bitmap.  A corrupted image can carry\nOCFS2_INVALID_SLOT or another out-of-range slot, or a suballoc bit beyond\nthe bitmap, and once the corresponding inode, extent block, xattr block,\ndir index root or refcount block gets freed, the bad value goes straight\ninto ocfs2_get_system_file_inode() or _ocfs2_free_suballoc_bits() and hits\na BUG_ON() or runs off the end of local_system_inodes[].\n\nThis series rejects such values at read time, in the existing validators,\nso corrupted objects fail with -EROFS (and a read-only remount) instead of\ncrashing:\n\n  patch 1 restricts OCFS2_INVALID_SLOT dinodes to system inodes,\n        completing fe7a283b3916 (\"ocfs2: add suballoc slot check in\n        ocfs2_validate_inode_block()\"), and turns the \"system file\n        state is ambiguous\" BUG_ON() in ocfs2_read_locked_inode() into\n        an ocfs2_error();\n  patch 2 rejects oversized dinode suballoc bits;\n  patch 3 validates the suballoc slot and bit of xattr and dir index\n        blocks;\n  patch 4 validates the suballoc slot and bit of extent and refcount\n        blocks.\n\nThe checks only enforce what the kernel and mkfs.ocfs2 already write: a\nvalid slot from meta_ac->ac_alloc_slot and a bit within the block group\nbitmap, with system inodes carrying OCFS2_INVALID_SLOT plus\nOCFS2_SYSTEM_FL and extent blocks using slot 0.  Nothing changes for\nhealthy filesystems.\n\nEach new check was exercised under QEMU by corrupting the field in\nquestion with an out-of-range value; with the series applied the access\nfails with -EROFS and the filesystem remounts read-only instead of hitting\nthe BUG_ON().\n\n\nThis patch (of 4):\n\nocfs2_validate_inode_block() currently permits i_suballoc_slot to be\nOCFS2_INVALID_SLOT for any dinode.  Only system inodes created by\nmkfs.ocfs2 are allocated from the global allocator and thus legitimately\ncarry this value; regular inodes are always allocated from a per-slot\nsuballocator and hence must have a valid slot.\n\nIf a corrupted regular inode with OCFS2_INVALID_SLOT is accepted,\nocfs2_remove_inode() will pass the slot to ocfs2_get_system_file_inode()\nand get_local_system_inode() will hit BUG_ON(slot == OCFS2_INVALID_SLOT)\nwhen the inode is deleted.  This can be triggered by an unprivileged user\nunlinking such a corrupted file.\n\nReject OCFS2_INVALID_SLOT for non-system dinodes during validation, while\nstill accepting it for system inodes.  Note that a crafted dinode carrying\nOCFS2_SYSTEM_FL passes the check above, yet a plain lookup of it still\nused to BUG() in ocfs2_read_locked_inode() (\"system file state is\nambiguous\").  Since i_flags comes from disk, handle that mismatch with\nocfs2_error() instead of BUG_ON() as well.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138889"
     },
     {
-      "cve_id": "CVE-2025-33916",
-      "asset_id": "CVE-2025-33916",
+      "cve_id": "CVE-2026-138906",
+      "asset_id": "CVE-2026-138906",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1558,13 +1558,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:23Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33916"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: verisilicon: rockchip: Fix leaks in init\n\nIf one of the dma_alloc_coherent in the init function fails then\nthe previously allocated ones leak.\n\nFix by freeing them in the error path.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138906"
     },
     {
-      "cve_id": "CVE-2025-33917",
-      "asset_id": "CVE-2025-33917",
+      "cve_id": "CVE-2026-138907",
+      "asset_id": "CVE-2026-138907",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1577,13 +1577,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33917"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: mediatek: jpeg: Avoid context access after job finish\n\nv4l2_m2m_job_finish() publishes job completion and wakes waiters\nbefore it returns. A concurrent file release can therefore finish\nv4l2_m2m_ctx_release() and free the context while the single-core IRQ\nhandler continues with its tail.\n\nBoth handlers only need the device for the matching runtime PM put.\nUse the IRQ-owned jpeg pointer instead of dereferencing ctx after\ncompletion has been published. This preserves the get/put pairing and\nremoves the post-completion context access.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138907"
     },
     {
-      "cve_id": "CVE-2025-33918",
-      "asset_id": "CVE-2025-33918",
+      "cve_id": "CVE-2026-138908",
+      "asset_id": "CVE-2026-138908",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1596,13 +1596,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:21Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33918"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: mediatek: vcodec: destroy core workqueue on remove\n\nThe decoder probe allocates core_workqueue for architectures with a\nLAT processor. The probe failure paths destroy the workqueues, but the\nremove() function only destroys decode_workqueue.\n\nAs a result, removing a decoder on LAT architectures leaves core_workqueue\nallocated after the device lifetime has ended.\n\nDestroy core_workqueue during remove for latency-based decoder\narchitectures, matching the cleanup performed by the probe failure\npaths.\n\nThis issue was found by manual code inspection.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138908"
     },
     {
-      "cve_id": "CVE-2025-33919",
-      "asset_id": "CVE-2025-33919",
+      "cve_id": "CVE-2026-138912",
+      "asset_id": "CVE-2026-138912",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1615,13 +1615,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:21Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33919"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: amphion: prevent unbind while video instances are open\n\nAn open video instance holds a plain pointer to its devm-allocated core.\nUnbinding the core or its parent through sysfs can release that memory\nwhile the instance remains open. A later ioctl or close then uses the\nstale pointer.\n\nThe video file operations pin the module, but sysfs unbind bypasses that\nprotection. Suppress manual bind and unbind for both platform drivers,\nand warn if core removal ever encounters a live instance.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138912"
     },
     {
-      "cve_id": "CVE-2025-33920",
-      "asset_id": "CVE-2025-33920",
+      "cve_id": "CVE-2026-138913",
+      "asset_id": "CVE-2026-138913",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1634,13 +1634,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33920"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: amphion: drain message work before releasing core state\n\nvpu_core_unregister() frees core->msg_buffer before cancelling the message\nworkers, although core->msg_fifo still uses the buffer as its backing\nstorage. A queued worker can read it after it has been freed.\n\nDrain the core and instance message work first, then release core->vpu\nand the FIFO buffer. This follows the ordering in vpu_core_suspend().",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138913"
     },
     {
-      "cve_id": "CVE-2025-33921",
-      "asset_id": "CVE-2025-33921",
+      "cve_id": "CVE-2026-138914",
+      "asset_id": "CVE-2026-138914",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1653,13 +1653,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33921"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: meson: vdec: size capture planes from the aligned canvas\n\nThe decoder writes a whole canvas of ALIGN(width, 32) x ALIGN(height, 32)\n(amvdec_set_canvases()) and reports bytesperline = ALIGN(width, 32), but\nget_output_size() derives sizeimage from the raw width x height.\n\nWhen the width is not a multiple of 32 the planes are too small for the\nadvertised stride: for 720x360 NV12M the luma plane is 262144 bytes while\n736 * 360 = 264960 are needed (282624 for the canvas the firmware fills).\nThe decoder writes past the buffer, and importing the capture dma-buf\ninto DRM fails: drmModeAddFB2() returns -EINVAL, so e.g. Kodi plays the\nsound over a black screen. 1280x720 and 1920x1080 are not affected.\n\nSize the planes from the aligned canvas the hardware actually uses.\n\nTested on an S905X (GXL p212) board with LibreELEC 12 (6.16.0-rc3):\n720x360 and 1920x1080 H.264 play through V4L2 m2m + DRM PRIME with no\nAddFB2 errors.",
+      "last_modified": "2026-12-01T00:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138914"
     },
     {
-      "cve_id": "CVE-2025-33922",
-      "asset_id": "CVE-2025-33922",
+      "cve_id": "CVE-2026-12345",
+      "asset_id": "CVE-2026-12345",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1672,13 +1672,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:19Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33922"
+      "description": "The cleanup of tempfile.TemporaryDirectory is vulnerable to a race condition. An attacker who can modify the tree during cleanup can replace a directory with a symbolic link, causing files outside of the temporary directory to be deleted or have their permissions and file flags reset, with the privileges of the process performing the cleanup. Note that platforms where shutil.rmtree.avoids_symlink_attacks is false, remain affected, and file flags may still be reset outside of the tree on all platforms.",
+      "last_modified": "2026-12-01T00:34:01Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12345"
     },
     {
-      "cve_id": "CVE-2025-33923",
-      "asset_id": "CVE-2025-33923",
+      "cve_id": "CVE-2026-139578",
+      "asset_id": "CVE-2026-139578",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1691,13 +1691,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:18Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33923"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/ionic: Fix XArray initialization to use XArray flags\n\nxa_init_flags() takes XArray flags (XA_FLAGS_*), not gfp flags, even\nthough the parameter is typed gfp_t. Passing GFP_ATOMIC leaves both\nlock-type bits clear, so xa_lock_type() resolves to XA_LOCK_NORMAL for\nqp_tbl and cq_tbl.\n\nBoth tables are used with the IRQ-safe accessors: xa_store_irq() with\nGFP_KERNEL from process context, and xa_lock_irqsave() from the event\nqueue path. When a store needs to grow the tree, __xas_nomem() drops\nthe lock using the recorded lock type before allocating:\n\n\tif (gfpflags_allow_blocking(gfp)) {\n\t\txas_unlock_type(xas, lock_type);\n\t\txas->xa_alloc = kmem_cache_alloc_lru(...);\n\t\txas_lock_type(xas, lock_type);\n\t}\n\nWith XA_LOCK_NORMAL that is a plain spin_unlock(), so the sleeping\nGFP_KERNEL allocation runs with interrupts still disabled by\nxa_store_irq(), and lockdep annotates the lock with the wrong class.\n\nGFP_ATOMIC also happens to set __GFP_HIGH (0x20), which collides with\nXA_FLAGS_ACCOUNT (32U) and silently enables memcg accounting of the\nXArray nodes.\n\nUse XA_FLAGS_LOCK_IRQ so the lock type matches how the tables are\nactually accessed.",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139578"
     },
     {
-      "cve_id": "CVE-2025-33924",
-      "asset_id": "CVE-2025-33924",
+      "cve_id": "CVE-2026-139579",
+      "asset_id": "CVE-2026-139579",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1710,13 +1710,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:18Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33924"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/rxe: Reject prefetch of a non-ODP MR\n\nrxe_ib_advise_mr_prefetch() and rxe_ib_prefetch_sg_list() look up the MR\nby lkey and hand it to rxe_odp_do_pagefault_and_lock() without checking\nthat it is an ODP MR. That path runs to_ib_umem_odp() on mr->umem, and\nfor a non-ODP MR mr->umem is a plain struct ib_umem from ib_umem_get(),\nso the container_of() in to_ib_umem_odp() lands past the end of the\nobject and ib_umem_odp_map_dma_and_lock() reads its ib_umem_odp fields\nout of bounds.\n\nlookup_mr() validates the lkey, PD, access and state but not the MR\ntype, and IB_UVERBS_ADVISE_MR_ADVICE_PREFETCH is accepted for any MR.\n\n BUG: KASAN: slab-out-of-bounds in ib_umem_odp_map_dma_and_lock+0x884/0x8a0\n Read of size 8 at addr ffff88810a3ebcf0 by task advi/921\n  ib_umem_odp_map_dma_and_lock+0x884/0x8a0\n  rxe_ib_advise_mr+0x543/0xad0\n  ib_uverbs_handler_UVERBS_METHOD_ADVISE_MR+0x446/0x530\n  ib_uverbs_cmd_verbs+0x2b3c/0x3b20\n  ib_uverbs_ioctl+0x1e3/0x310\n Allocated by task 921:\n  __ib_umem_get_va+0x13e/0xae0\n  rxe_mr_init_user+0x2ae/0xb00\n  rxe_reg_user_mr+0x337/0x510\n The buggy address belongs to the object at ffff88810a3ebc80\n  which belongs to the cache kmalloc-96 of size 96\n\nAsk lookup_mr() for IB_ACCESS_ON_DEMAND in both the synchronous and\nthe asynchronous prefetch arm. mr->access carries that flag only for\nan MR registered as ODP, so the existing\n(access & mr->access) != access test rejects a plain MR and the\nprefetch fails with -EINVAL.",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139579"
     },
     {
-      "cve_id": "CVE-2025-33925",
-      "asset_id": "CVE-2025-33925",
+      "cve_id": "CVE-2026-139582",
+      "asset_id": "CVE-2026-139582",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1729,13 +1729,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:09Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33925"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/nldev: Fix NULL deref in dumps of objects abandoned by DRIVER_FAILURE\n\nfill_res_cq_entry() dereferences cq->uobject->uevent.uobject.context->res.id\nunconditionally for user resources.\n\nThis is normally safe by ordering: destroy_hw() removes the resource\nfrom the restrack before uverbs_destroy_uobject() clears ->context,\nand the XA_ZERO_ENTRY marker set by rdma_restrack_begin_del() hides\nthe entry from concurrent netlink dumps.\n\nThe ordering breaks when a driver keeps failing to destroy an object\nduring ucontext teardown. uverbs_destroy_ufile_hw() then falls back to\n__uverbs_cleanup_ufile(RDMA_REMOVE_DRIVER_FAILURE), which\nabandons the object in place: the HW object and its restrack entry\nare intentionally leaked, while the uobject bookkeeping is torn down\nand ->context is explicitly set to NULL by uverbs_destroy_uobject().\nrdma_restrack_del() is never reached, so the orphaned entry stays in\nthe device restrack with a valid kref, reachable by any subsequent\nnetlink dump.\n\nObserved on 6.1.52 with MLNX_OFED 24.10, after an mlx5 FW failure\nleft a process unable to tear down its CQ (destroy_cq FW command\nfailing during FD close):\n\n  WARNING: ... uverbs_destroy_ufile_hw+0xe3/0x100\n  BUG: kernel NULL pointer dereference, address: 0000000000000058\n  RIP: 0010:fill_res_cq_entry+0x15e/0x180 [ib_core]\n   res_get_common_dumpit+0x304/0x530 [ib_core]\n   nldev_res_get_cq_dumpit+0x1a/0x20 [ib_core]\n\nThe faulting chain maps to the source (CR2 = 0x58):\n  cq->uobject            (struct ib_cq +0x08, res at +0x98)\n  uobject->context       (struct ib_uobject +0x10, NULL after abandon)\n  context->res.id        (struct ib_ucontext +0x58)\n\nThe recent restrack rework (8d186210677c and its series) moved the\nrestrack deletion to the start of the destroy flow and thus fences\nconcurrent dumps from an object being destroyed, but it does not\ncover this case: when destroy fails, rdma_restrack_abort_del()\nrestores the entry, and the RDMA_REMOVE_DRIVER_FAILURE sweep still\nnever removes it from the restrack.\n\nFrom the fallback until the device is unregistered, any \"rdma res\nshow cq\" deterministically takes the NULL pointer dereference; this\nis a long-lived state, NOT A RACE. The dump path holds neither the\nrestrack lock (dropped before the fill callback runs) nor\nufile->hw_destroy_rwsem, and rdma_restrack_get() only guarantees\nthat the res memory stays alive, not that ->context is still valid.\n\nFix the dump side: check the uobject context directly instead of the\nrdma_is_kernel_res() marker. A non-NULL uobject already implies a\nuser resource, so kernel resources keep being skipped, and the\nadditional ->context check skips the RES_CTXN attribute for\norphaned entries instead of crashing the dump. The orphaned resource\nitself remains visible in \"rdma res show\" (cqn/cqe/usecnt/pid),\nwhich is what an operator needs after the accompanying uverbs WARN\nto diagnose the driver destroy failure.\n\nfill_res_pd_entry() has the same pattern (pd->uobject->context->res.id)\nand is fixed the same way; a PD can even reach the fallback without\nits own driver callback failing, e.g. uverbs_free_pd() returns -EBUSY\nwhile another object that failed to destroy still holds the PD usecnt.",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139582"
     },
     {
-      "cve_id": "CVE-2025-33926",
-      "asset_id": "CVE-2025-33926",
+      "cve_id": "CVE-2026-139659",
+      "asset_id": "CVE-2026-139659",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1748,13 +1748,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:08Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33926"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ni3c: mipi-i3c-hci: Stop rings gracefully when suspending\n\nhci_dma_suspend() tore the rings down with a single write of zero to\nRH_RING_CONTROL, clearing the RS and ENABLE fields together and without\nwaiting for the ring to stop.  I3C HCI v1.1 section 6.1.2 separates those\nsteps: clear RS for all running Ring Bundles, and only then clear ENABLE\nfor all enabled Ring Bundles.\n\nThe ring registers were also written outside hci->lock, while the\ninterrupt handler, which takes that lock, could still be running on\nanother CPU.  i3c_hci_sync_irq_inactive() was called only afterwards.\n\nFinally, an IBI can still be sitting in the IBI Status Ring when suspend\nruns.  Clearing HC_CONTROL.BUS_ENABLE is deferred: per the description of\nthat field, if a disable request occurs while receiving an IBI, the\nactual disabling does not occur until reception of the IBI is complete.\n\nInstead, clear RS under hci->lock, wait for RING_STATUS_RUNNING to clear,\nand make the interrupt handler inactive.  Only then disable the ring\ninterrupt signals, drain anything left in the IBI ring, and clear ENABLE.",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139659"
     },
     {
-      "cve_id": "CVE-2025-33927",
-      "asset_id": "CVE-2025-33927",
+      "cve_id": "CVE-2026-139660",
+      "asset_id": "CVE-2026-139660",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1767,13 +1767,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:07Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33927"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nASoC: SDCA: Improve scanning the SWFT during FDL\n\nWalking through SWFT is now improved to verify if it is not reading\npast the end of the table.\n\nIntroduce file length checks that are done for SWFs from disk to files\nfrom SWFT too.",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139660"
     },
     {
-      "cve_id": "CVE-2025-33928",
-      "asset_id": "CVE-2025-33928",
+      "cve_id": "CVE-2026-139664",
+      "asset_id": "CVE-2026-139664",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1786,13 +1786,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:07Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33928"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/uverbs: Drop restrack ref on ib_init_ucontext() failure in GET_CONTEXT\n\nThe UVERBS_METHOD_GET_CONTEXT handler allocates the ucontext via\nib_alloc_ucontext(), which calls rdma_restrack_new() (initialising the\nkref to 1) and rdma_restrack_set_name(NULL), the latter attaching the\ncurrent task and taking a task_struct reference.  When ib_init_ucontext()\nsubsequently fails, the error path only does:\n\n\tkfree(attrs->context);\n\tattrs->context = NULL;\n\nwithout first calling rdma_restrack_put() on &attrs->context->res.  The\nkref therefore never reaches zero, restrack_release() is never invoked,\nand put_task_struct() is never called, so the task_struct reference taken\nduring set_name is leaked permanently.\n\nA local user with access to an RDMA device can repeat this path (e.g. by\nhitting an RDMA cgroup limit or supplying invalid ucaps) and leak one\ntask_struct reference per attempt, eventually preventing those processes\nfrom being reaped or exhausting memory.\n\nThe legacy ib_uverbs_get_context() path already handles this correctly\nat its err_ucontext label, where rdma_restrack_put() precedes kfree().\nMirror that ordering here.",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139664"
     },
     {
-      "cve_id": "CVE-2025-33929",
-      "asset_id": "CVE-2025-33929",
+      "cve_id": "CVE-2026-139667",
+      "asset_id": "CVE-2026-139667",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1805,13 +1805,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:06Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33929"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: atmel-sha - reject initialization without a device\n\nA transform may be initialized for the first time after the last\ndevice has been removed from the driver list. Return -ENODEV when the\nlookup is empty, before the debug message reads dd->dev.\n\nDetected by static analysis and reviewed with AI-assisted source auditing.",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139667"
     },
     {
-      "cve_id": "CVE-2025-33930",
-      "asset_id": "CVE-2025-33930",
+      "cve_id": "CVE-2026-139669",
+      "asset_id": "CVE-2026-139669",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1824,13 +1824,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:06Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33930"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncxl/region: Unregister the pmem region when the bridge is unbound\n\nRemoving cxl_acpi unbinds the nvdimm bridge before the regions it\nserves. A region probe can therefore register its cxl_pmem_region and\nonly then find the bridge unbound, which leaves the new device with\nnothing to remove it.\n\nThe orphan outlives the teardown and pins its region and its memdevs, so\na later cxl_acpi bind renumbers the root port, ports, endpoints,\ndecoders and the memdev.\n\nUnregister the cxl_pmem_region when the bridge is unbound.\n\nFound by code inspection. Racing a cxl_region bind against a cxl_acpi\nunbind leaked a pmem_region device on 12 of 12 attempts, and none with\nthis patch.",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139669"
     },
     {
-      "cve_id": "CVE-2025-33931",
-      "asset_id": "CVE-2025-33931",
+      "cve_id": "CVE-2026-139670",
+      "asset_id": "CVE-2026-139670",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1843,13 +1843,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:05Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33931"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncxl/port: Fix uninitialized coordinates reported for RCDs\n\ncxl_endpoint_get_perf_coordinates() returns success for a Restricted CXL\nDevice without calculating coordinates, so the caller's output array is\nleft uninitialized. Callers treat it as valid and can expose the stack\nresidue as access coordinates.\n\nInitialize the coordinates to zero before returning for an RCD. Zeroing in\nthe helper rather than at the caller keeps the @coord output contract the\nexported function documents.\n\nReported by the Sashiko review bot.",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139670"
     },
     {
-      "cve_id": "CVE-2025-33932",
-      "asset_id": "CVE-2025-33932",
+      "cve_id": "CVE-2026-139672",
+      "asset_id": "CVE-2026-139672",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1862,13 +1862,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:04Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33932"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: ivsc: Fix csi_dev use-after-free in mei_ace_setup_dev_link()\n\ndevice_link_add() only takes a reference to the supplier when the\nlink is created successfully.  When it fails it returns NULL without\ntaking one, so the put_device(csi_dev) before the error check can\ndrop the last reference to csi_dev and dev_name(csi_dev) then\ndereferences a freed device.\n\nMove the put_device() below the error check and release the\nreference through the existing err_put label on the failure path so\nthat csi_dev is no longer touched after it has been put.",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139672"
     },
     {
-      "cve_id": "CVE-2025-33933",
-      "asset_id": "CVE-2025-33933",
+      "cve_id": "CVE-2026-139674",
+      "asset_id": "CVE-2026-139674",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1881,13 +1881,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:04Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33933"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amd/pm: bound SCLK FCW range entries to the table size\n\natomctrl_get_smc_sclk_range_table() copies ucSclkEntryNum entries from\nthe VBIOS SMU_Info table into pp_atom_ctrl_sclk_range_table. Both the\nsource (asSclkFcwRangeEntry[]) and destination (table->entry[]) arrays\nare fixed at MAX_SCLK_RANGE (8) entries, but ucSclkEntryNum is an\nunchecked u8 read straight from the VBIOS, so it can be up to 255. The\ndestination is stack-allocated in both callers\n(polaris10_get_sclk_range_table(), vegam_get_sclk_range_table()), so a\ncount above 8 overflows a stack buffer, not just a heap read.\n\nReject counts above MAX_SCLK_RANGE rather than clamping to it. Only\none version of this VBIOS struct (ATOM_SMU_INFO_V2_1) has ever\nexisted, so a count above 8 corresponds to no legitimate table format\nand means either a corrupted or a tampered VBIOS.",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139674"
     },
     {
-      "cve_id": "CVE-2025-33934",
-      "asset_id": "CVE-2025-33934",
+      "cve_id": "CVE-2026-139677",
+      "asset_id": "CVE-2026-139677",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1900,9 +1900,9 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Rejected via bulk action",
-      "last_modified": "2026-11-30T03:11:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33934"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nkernfs: don't hold kernfs_rwsem across dir_emit()\n\nkernfs_fop_readdir() holds kernfs_rwsem for reading across the whole\nlisting, dir_emit() included.  dir_emit() copies to userspace, so it can\nfault into reclaim while holding the lock that every create, remove and\nrename in the hierarchy needs.  sysfs and cgroupfs have one per machine.\n\nUnder memory pressure the monitoring daemons fault on their own\ngetdents(2) buffer with it held:\n\n        below: page allocation stall for 120 secs: order:0,\n        mode:0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_ZERO|__GFP_COMP)\n        nodemask=(null),cpuset=hostcritical.slice,mems_allowed=0\n        Call Trace:\n         <TASK>\n         dump_stack_lvl+0x5d/0x80\n         __alloc_frozen_pages_noprof+0x5f4d/0x6300\n         ? memcg_list_lru_alloc+0x73/0x320\n         ? ima_file_check+0xd0/0x7d0\n         vma_alloc_folio_noprof+0x145/0x560\n         handle_mm_fault+0x17c9/0x2720\n         ? find_vma+0x27/0x30\n         do_user_addr_fault+0x39f/0x6e0\n         exc_page_fault+0x8f/0x110\n         asm_exc_page_fault+0x22/0x30\n        RIP: 0010:filldir64+0xd7/0x1a0\n        [Code:/RSP:/RAX:..R15: register block elided]\n         kernfs_fop_readdir+0x2de/0x420\n         iterate_dir+0x8c/0x1f0\n         __se_sys_getdents64+0x61/0xe0\n         ? copy_page_from_iter+0x860/0x860\n         do_syscall_64+0x6a/0x250\n         entry_SYSCALL_64_after_hwframe+0x4b/0x53\n         </TASK>\n\nCommit 9aab10a0249e (\"kernfs: Don't re-lock kernfs_root::kernfs_rwsem in\nkernfs_fop_readdir().\") took the lock drop out because dir_emit() was\nhanded kernfs_node::name, which a rename can free.  The previous patch\nemits a copy instead, so drop the lock around dir_emit().\n\nA listing is no longer atomic within one getdents(2) call, which for\nmost sysfs and cgroup directories is all of it.  POSIX leaves that\nunspecified for an entry added or removed since opendir(3).",
+      "last_modified": "2026-12-01T00:30:22Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139677"
     }
   ]
 }
