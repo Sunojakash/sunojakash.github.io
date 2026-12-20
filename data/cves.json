@@ -1,12 +1,12 @@
 {
-  "last_updated": "2026-12-20T05:29:39.674341+00:00",
+  "last_updated": "2026-12-20T12:44:56.435154+00:00",
   "source": "OpenCVE API v2",
   "asset_count": 100,
   "vulnerable_asset_count": 100,
   "findings": [
     {
-      "cve_id": "CVE-2026-155973",
-      "asset_id": "CVE-2026-155973",
+      "cve_id": "CVE-2026-156190",
+      "asset_id": "CVE-2026-156190",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -19,13 +19,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A security flaw has been discovered in DevaslanPHP help-desk up to 1.4.8. This vulnerability affects unknown code of the component Administration Livewire Components. The manipulation results in missing authorization. It is possible to launch the attack remotely. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "last_modified": "2026-12-20T04:30:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155973"
+      "description": "A vulnerability was determined in Symetrix Edge Audio DSP 1.26. This affects an unknown part of the component arc_mix_cgi. Executing a manipulation can lead to os command injection. The attack can be launched remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "last_modified": "2026-12-20T11:30:10Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156190"
     },
     {
-      "cve_id": "CVE-2026-139328",
-      "asset_id": "CVE-2026-139328",
+      "cve_id": "CVE-2026-100060",
+      "asset_id": "CVE-2026-100060",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -38,13 +38,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsched_ext: Fix a bypassed task stalling on a cpu its scheduler has no caps on\n\nA bypassing sub-scheduler's tasks are run by its nearest ancestor that isn't\nbypassing. The ancestor puts them on the local DSQ under its own caps.\nWhether such a task may stay on the cpu and whether a cap revoke reenqueues\nit are still checked against the caps of the task's own scheduler.\n\nThe bypass load balancer moves tasks between cpus without looking at caps,\nso a bypassed task can run on a cpu where its own scheduler holds none. Once\nits slice runs out, it can't stay. It goes to the ancestor's bypass DSQ\nwithout a kick, and the cpu can go idle with it queued until something else\nreschedules the cpu.\n\nMake both checks against the caps of the scheduler running the task. When\nbypass lifts, the running task keeps its slice without a cap check, so evict\nit then if it can't stay on the cpu.",
-      "last_modified": "2026-12-20T04:30:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139328"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nspi: amd: fix len==0 underflow and FIFO overflow\n\namd_spi_fifo_xfer() unconditionally decrements xfer->len when a tx_buf\nis present. The SPI core does not reject zero-length transfers, so a\ntransfer submitted through the SPI_IOC_MESSAGE ioctl with len == 0 and\na tx_buf makes the u32 len wrap to 0xFFFFFFFF, and the following\nper-byte loop writes far past the FIFO window.\n\nThe driver also never checks the cumulative FIFO offset against\nAMD_SPI_FIFO_SIZE. The core splits each transfer down to the\ncontroller's max transfer size but does not bound the total message\nlength, so a message of several transfers whose total exceeds the FIFO\noverflows it with out-of-bounds MMIO writes (tx) and reads (rx).\n\nSkip zero-length transfers and reject any transfer that would run past\nthe end of the FIFO window.\n\nTested with a user-space replica of the fifo_xfer length arithmetic\n(ASAN build): a zero-length transfer with tx_buf makes len-- wrap to\n0xffffffff, and skipping zero-length transfers avoids the wrap. No AMD\nSPI hardware was available, so the FIFO bound check was verified by\ninspection against AMD_SPI_FIFO_SIZE.",
+      "last_modified": "2026-12-20T11:30:06Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100060"
     },
     {
-      "cve_id": "CVE-2026-139543",
-      "asset_id": "CVE-2026-139543",
+      "cve_id": "CVE-2026-155998",
+      "asset_id": "CVE-2026-155998",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -57,13 +57,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: scsi_debug: Avoid 32-bit overflow in WRITE SCATTERED offsets\n\nresp_write_scat() computes the length of an LBA range in bytes as a 32-bit\nproduct, num_by = num * lb_size, and adds it to sg_off, the 32-bit offset\nof the next range in the data-out buffer. The product wraps for a range of\n4 GiB or more, which check_device_access_params() allows once the store is\nthat large, and sg_off wraps once the ranges add up to 4 GiB, which neither\ntheir number nor their overlap prevents.  The ranges that follow are then\nwritten from the wrong offset in the buffer.\n\nMake num_by and sg_off 64-bit, and pass do_device_access() sg_off capped at\nthe length of the buffer. An offset at the end of the buffer copies\nnothing, and sg_copy_buffer(), which takes it as an off_t, is never given\none larger than the buffer that it copies.",
-      "last_modified": "2026-12-20T04:30:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139543"
+      "description": "A vulnerability was identified in ExpressLRS ExpressLRS-Configurator up to 1.8.3. The impacted element is the function clearFirmwareFiles of the file src/api/src/graphql/resolvers/Firmware.resolver.ts of the component GraphQL API. Such manipulation leads to missing authentication. The attack can be executed remotely. The exploit is publicly available and might be used. Upgrading to version 1.8.4 is sufficient to resolve this issue. The name of the patch is caad381869df74dff005cf8b933dce93e59d9c08. You should upgrade the affected component.",
+      "last_modified": "2026-12-20T11:15:11Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155998"
     },
     {
-      "cve_id": "CVE-2026-155972",
-      "asset_id": "CVE-2026-155972",
+      "cve_id": "CVE-2026-155997",
+      "asset_id": "CVE-2026-155997",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -76,13 +76,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was identified in Uasoft Badaso up to 2.9.13. This affects an unknown part of the file src/Routes/api.php of the component Table API. The manipulation of the argument table leads to missing authorization. It is possible to initiate the attack remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "last_modified": "2026-12-20T04:15:10Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155972"
+      "description": "A vulnerability was determined in ExpressLRS ExpressLRS-Configurator up to 1.8.3. The affected element is the function clearPlatformioCoreDir of the file src/api/src/graphql/resolvers/Firmware.resolver.ts of the component Local GraphQL API server. This manipulation causes missing authentication. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized. Upgrading to version 1.8.4 is sufficient to fix this issue. Patch name: caad381869df74dff005cf8b933dce93e59d9c08. It is advisable to upgrade the affected component.",
+      "last_modified": "2026-12-20T11:00:14Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155997"
     },
     {
-      "cve_id": "CVE-2026-139429",
-      "asset_id": "CVE-2026-139429",
+      "cve_id": "CVE-2026-99906",
+      "asset_id": "CVE-2026-99906",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -95,13 +95,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmtd: rawnand: pl353: fix clk reference leak in pl35x_nfc_setup_interface()\n\npl35x_nfc_setup_interface() obtains a reference to the SMC \"memclk\" with\nof_clk_get_by_name() and only uses it to read the clock rate. The\nreference is never released: the function has many early return paths\nand no clk_put() call anywhere, so the clock reference is leaked.\n\nThe hook is invoked repeatedly by the NAND core (nand_reset(),\nnand_setup_interface() and the NAND_DATA_IFACE_CHECK_ONLY mode probing\nloops), so the reference count keeps growing.\n\nRelease the clock reference with clk_put() as soon as its rate has been\nread.",
-      "last_modified": "2026-12-20T04:00:17Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139429"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: Sanitise ID_AA64MMFR3_EL1.S1P[IO]E\n\nKVM uses the VM's ID registers as the source of truth for what the\nguest has, but userspace can expose S1PIE or S1POE without the features\nthey imply. As per the architecture, both imply TCR2 and ATS1A, and\nS1POE also implies HPDS. With TCR2 hidden, the world switch skips\nPIR_EL1, PIRE0_EL1 and POR_EL1 while KVM doesn't trap them, so the guest\naccesses registers that are neither trapped nor switched. Under VHE,\nthat leaks values between guests. On nVHE and hVHE, pKVM included, the\nhost kernel resumes with the guest's PIR_EL1 and PIRE0_EL1.\n\nOn first run, clear S1PIE and S1POE from the VM's ID registers when the\nfeatures they imply are missing, before anything derives state from\nthem. The guest and userspace then see neither feature, and the guest's\naccesses to their registers UNDEF.",
+      "last_modified": "2026-12-20T11:00:07Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99906"
     },
     {
-      "cve_id": "CVE-2026-155971",
-      "asset_id": "CVE-2026-155971",
+      "cve_id": "CVE-2026-138925",
+      "asset_id": "CVE-2026-138925",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -114,13 +114,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was determined in EIPStackGroup OpENer 2.1.0/2.2.0/2.2.1/2.3. Affected by this issue is the function CloseClass3ConnectionBasedOnSession/CloseSessionBySessionHandle/RemoveSocketTimerFromList of the file source/src/enet_encap/encap.c. Executing a manipulation can lead to infinite loop. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "last_modified": "2026-12-20T04:00:14Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155971"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm-writecache: fix REQ_FUA processing\n\nREQ_FUA did not flush metadata in SSD mode, this commit fixes it.",
+      "last_modified": "2026-12-20T11:00:07Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138925"
     },
     {
-      "cve_id": "CVE-2026-155966",
-      "asset_id": "CVE-2026-155966",
+      "cve_id": "CVE-2026-155996",
+      "asset_id": "CVE-2026-155996",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -133,13 +133,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A security vulnerability has been detected in DrayTek Vigor2960 up to 1.5.1.6. The impacted element is the function set_ap_map_config of the file mainfunction.cgi. The manipulation of the argument map_number/previous_number leads to os command injection. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used. Upgrading to version 1.5.1.7 is sufficient to resolve this issue. It is suggested to upgrade the affected component. The vendor explains: \"1.5.1.6 isn't the latest version of 2960, the latest version fixes many security issues.\"",
-      "last_modified": "2026-12-20T03:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155966"
+      "description": "A vulnerability was found in ExpressLRS ExpressLRS-Configurator 1.8.3. Impacted is the function connectToSerialDevice of the file src/api/src/graphql/resolvers/SerialMonitor.resolver.ts of the component Serial Monitor API. The manipulation of the argument port results in missing authentication. The attack may be launched remotely. The exploit has been made public and could be used. Upgrading to version 1.8.4 is recommended to address this issue. The patch is identified as caad381869df74dff005cf8b933dce93e59d9c08. Upgrading the affected component is advised.",
+      "last_modified": "2026-12-20T10:45:11Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155996"
     },
     {
-      "cve_id": "CVE-2026-139666",
-      "asset_id": "CVE-2026-139666",
+      "cve_id": "CVE-2026-99929",
+      "asset_id": "CVE-2026-99929",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -152,13 +152,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninterconnect: exynos: Remove the PM QoS request on unbind\n\nThe Exynos interconnect provider adds a minimum-frequency PM QoS request\nto its parent devfreq device. The request is embedded in the provider's\ndevice-managed private data.\n\nThe probe error path removes the request, but the remove callback does\nnot. Unbinding the provider while the parent device remains registered\ntherefore frees the private data with the request still on the parent's\nQoS list. The child's device cleanup does not remove requests registered\nagainst its parent.\n\nRemove the request after deregistering the provider, before the private\ndata is released.\n\nThis issue was identified during our ongoing static-analysis research while\nreviewing kernel code.",
-      "last_modified": "2026-12-20T03:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139666"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/hugetlb: unmap the page where the other VMA maps it\n\nIf the owner of a MAP_PRIVATE hugetlb mapping fails to allocate a page\nfor CoW, unmap_ref_private() unmaps the old page from all other private\nVMAs that have no reservation of their own.  It finds them by the offset\nin the file, but then zaps each of them at the address of the faulting\nVMA.  Nothing says that another VMA maps the offset at that address: a\nchild can have moved its copy of the VMA with mremap(), and a second\nmapping of the file is wherever mmap() has put it.\n\nSo __unmap_hugepage_range() walks the page tables of the other mm at an\naddress outside of iter_vma, where i_mmap_rwsem of this file protects\nnothing and where anything can be mapped, and the page stays mapped where\nit really is.\n\nAll of the following was seen on v7.3-rc6+ (g6c377d19d4a5) in KVM guests,\nas a user without any privilege.  It takes a pool of 2 MiB pages with no\nfree page that is not reserved, so that the allocation fails: the user\ncan take or reserve what is free itself.\n\n - The child moves its VMA away.  The page is never unmapped, the\n   mapcount stays 2, and the owner goes round retry_avoidcopy in\n   hugetlb_wp() until the child is gone or a page becomes free.  SIGKILL\n   to the owner does not end it.  5 of 5 runs.\n\n - The owner's mm has a second private mapping of the offset, made with\n   MAP_NORESERVE.  The owner zaps its own entry and reads zeroes where\n   its data was.  5 of 5 runs.\n\n - The child moves its VMA away and maps a 1 GiB hugetlb page at the old\n   address, so this one takes a pool with a 1 GiB page as well.\n   huge_pte_offset() for the 2 MiB size steps through the PUD\n   leaf, so the \"PMD table\" is the 1 GiB page itself and its \"page table\n   lock\" is folio->private of that page, which holds 2.  Kernels with\n   lock debugging oops in __unmap_hugepage_range(), 7 of 7 runs.  Others\n   spin on that word for ever with preemption disabled, 5 of 5 runs:\n\n     watchdog: BUG: soft lockup - CPU#0 stuck for 26s! [u_det3:130]\n     RIP: 0010:queued_spin_lock_slowpath+0x8a/0x290\n     RAX: 0000000000000002 RBX: ffffea0001000028\n     Call Trace:\n      __unmap_hugepage_range+0x154/0x6d0\n      unmap_hugepage_range+0xc1/0x140\n      hugetlb_wp+0x55c/0x700\n      hugetlb_fault+0x5f3/0x8f0\n\n   RCU stalls follow, and killing all tasks of the user changes nothing.\n   Four such owners, whose children share a single 1 GiB page, took down\n   the whole guest with its four CPUs, 2 of 2 runs: one reported soft\n   lockups on all four, the other gave no sign of life any more.\n\n   i_mmap_rwsem stays write locked.  With a MAP_PRIVATE mapping of a\n   hugetlbfs file that belongs to another user, and that the attacker\n   can only read, the next mmap() of that file by its owner sleeps\n   uninterruptibly in __mmap_region(), 4 of 4 runs.\n\nCompute the address from the offset for each VMA.  The tree walk returns\nonly VMAs that cover pgoff, and vm_start, vm_end and vm_pgoff of a hugetlb\nVMA are aligned to the huge page size, as pgoff is, so the whole range\nlies inside iter_vma.  Its page tables can not go away there, since the\nVMA is unlinked from the file under i_mmap_rwsem first.\n\nWith the right address the page is unmapped from all VMAs but the\nowner's, so the retry in hugetlb_wp() finds a mapcount of 1 and reuses the\npage.\n\nA child that has moved its copy of the VMA now loses the page, and gets\nSIGBUS when it faults on a missing page of that VMA.  That is what the\ncomment above the function has always promised to those who do not own\nthe reservation, and what already happens to a child that has left the\nVMA in place.\n\nThe address has been wrong from the start, and the second case needs\nonly mmap() and fork().  mremap() of hugetlb VMAs, which the other cases\nuse, came with commit 550a7d60bd5e (\"mm, hugepages: add mremap() support\nfor hugepage backed vma\") in v5.16.\n\nOriginal fix generated by an LLM and sent in private by Jos\n---truncated---",
+      "last_modified": "2026-12-20T10:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99929"
     },
     {
-      "cve_id": "CVE-2026-156266",
-      "asset_id": "CVE-2026-156266",
+      "cve_id": "CVE-2026-138868",
+      "asset_id": "CVE-2026-138868",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -171,13 +171,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Distribution before 3.1.5 sends headers such as Authorization to cross-origin redirect targets. This occurs in notifications/http.go.",
-      "last_modified": "2026-12-20T03:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156266"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/hugetlb: charge folios to the target mm's memcg\n\nHugeTLB folios are currently charged to the memcg of the allocating task. \nThis gives the wrong result when a userfaultfd handler populates a HugeTLB\nVMA that belongs to another process.  The UFFDIO_COPY ioctl operates on\nthe userfaultfd context's mm, but get_mem_cgroup_from_current() charges\nthe folio to the handler's memcg instead.\n\nThis can be reproduced by placing the faulting process and its userfaultfd\nhandler in different memory cgroups.  Have the target process register a\nHugeTLB mapping with userfaultfd, trigger a missing fault, and let the\nhandler resolve it with UFFDIO_COPY.  The hugepage usage is then reported\nin the handler's memory.current instead of the target's.\n\nThe generic userfaultfd population path avoids this problem by charging\nfolios to dst_vma->vm_mm.\n\nPass the target mm through hugetlb_alloc_folio() and charge the folio by\nusing get_mem_cgroup_from_mm().  This preserves the existing charge timing\nand error handling while making HugeTLB userfaultfd population consistent\nwith the generic path.",
+      "last_modified": "2026-12-20T10:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138868"
     },
     {
-      "cve_id": "CVE-2026-155967",
-      "asset_id": "CVE-2026-155967",
+      "cve_id": "CVE-2026-115238",
+      "asset_id": "CVE-2026-115238",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -190,13 +190,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was detected in DrayTek Vigor2960 1.5.1.6. This affects the function delete_map_profile of the file mainfunction.cgi of the component AP Map Deletion Handler. The manipulation of the argument map_number/previous_number results in os command injection. The attack may be launched remotely. The exploit is now public and may be used. Upgrading to version 1.5.1.7 mitigates this issue. Upgrading the affected component is recommended. The vendor explains: \"1.5.1.6 isn't the latest version of 2960, the latest version fixes many security issues.\"",
-      "last_modified": "2026-12-20T03:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155967"
+      "description": "The WP Roster WordPress plugin before 2.35 does not perform any authentication, capability, or ownership check in a function that updates WordPress user accounts, allowing unauthenticated attackers to overwrite any user's email address, including an administrator's, and, via the standard password-reset flow, take over the account and gain full control of the site.",
+      "last_modified": "2026-12-20T10:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115238"
     },
     {
-      "cve_id": "CVE-2026-155970",
-      "asset_id": "CVE-2026-155970",
+      "cve_id": "CVE-2026-152506",
+      "asset_id": "CVE-2026-152506",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -209,13 +209,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was found in MitraStar GPT-2741GNAC ES_g8.10_110WVI0b47. Affected by this vulnerability is an unknown functionality of the file mhs_diagnose.cgi of the component minihttpd_root. Performing a manipulation of the argument diagAddr results in os command injection. The attack is possible to be carried out remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "last_modified": "2026-12-20T03:15:11Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155970"
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Ashan Perera EventON eventon-lite allows Code Injection.This issue affects EventON: from n/a before 2.6.2.",
+      "last_modified": "2026-12-20T10:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152506"
     },
     {
-      "cve_id": "CVE-2026-139546",
-      "asset_id": "CVE-2026-139546",
+      "cve_id": "CVE-2026-150906",
+      "asset_id": "CVE-2026-150906",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -228,13 +228,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niommu/arm-smmu-v3: Ensure L2 tables are visible before L1 ptrs\n\nCommit 6fabce53f6b9 (\"iommu/arm-smmu-v3: Add a missing dma_wmb() for hitless STE update\")\nadds a dma_wmb() to arm_smmu_write_entry() to make sure stream tables\nand context descriptors are observed first.\n\nHowever, STE L1 table descriptors are configured directly\nvia WRITE_ONCE(), where before that they were zeroed with memset()\ninside dma_direct_alloc() then written to abort in via memset() also\nin arm_smmu_init_initial_stes() without a barrier in both cases which\nmeans that the SMMUv3 can observe the allocated table before the\nwritten descriptors causing it to fetch random data.\n\nSimilarly in arm_smmu_write_cd_l1_desc() where the L1 CD is written\nafter dma_alloc_coherent() with no barriers.\n\nAdd dma_wmb() in both cases.",
-      "last_modified": "2026-12-20T03:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139546"
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in Vidish Category Discount Woocommerce woo-product-category-discount allows Cross Site Request Forgery.This issue affects Category Discount Woocommerce: from n/a before 5.20.",
+      "last_modified": "2026-12-20T10:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150906"
     },
     {
-      "cve_id": "CVE-2026-139493",
-      "asset_id": "CVE-2026-139493",
+      "cve_id": "CVE-2026-152395",
+      "asset_id": "CVE-2026-152395",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -247,13 +247,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: fix wcid->pktid corruption in mt76_wcid_cleanup()\n\nmt76_wcid_cleanup() releases dev->status_lock before calling\nidr_destroy(&wcid->pktid) to tear down the pktid idr. Meanwhile,\nmt76_tx_status_skb_add() from tx.c can concurrently insert into\nthat same idr during tx completion handling:\n\n\tspin_lock_bh(&dev->status_lock);\n\n\tpid = idr_alloc(&wcid->pktid, skb, MT_PACKET_ID_FIRST,\n\t\t\tMT_PACKET_ID_MASK, GFP_ATOMIC);\n\nSince idr_destroy() runs outside the lock, it can execute concurrently\nwith idr_alloc() on the same idr, corrupting its internal data\nstructures. Because idr nodes are freed through the generic slab\nallocator, this corruption can resurface later as an unrelated-looking\ncrash anywhere in the kernel that happens to reuse the same freed\nmemory.\n\nFix this by calling idr_destroy() before releasing dev->status_lock,\nso that the table teardown and any concurrent insertion are mutually\nexclusive.",
-      "last_modified": "2026-12-20T03:00:15Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139493"
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in ThemeGrill Magazine Blocks magazine-blocks allows Cross Site Request Forgery.This issue affects Magazine Blocks: from n/a before 1.8.13.",
+      "last_modified": "2026-12-20T10:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152395"
     },
     {
-      "cve_id": "CVE-2026-155969",
-      "asset_id": "CVE-2026-155969",
+      "cve_id": "CVE-2026-155995",
+      "asset_id": "CVE-2026-155995",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -266,13 +266,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability has been found in DrayTek Vigor2960 1.5.1.6. Affected is the function setSWMOption of the file /cgi-bin/mainfunction.cgi of the component Switch Management. Such manipulation of the argument mac_addr leads to command injection. The attack can be executed remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 1.5.1.7 is able to address this issue. Upgrading the affected component is advised. The vendor explains: \"1.5.1.6 isn't the latest version of 2960, the latest version fixes many security issues.\"",
-      "last_modified": "2026-12-20T03:00:14Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155969"
+      "description": "A vulnerability has been found in ExpressLRS ExpressLRS-Configurator up to 1.8.3. This issue affects the function availableMulticastDnsDevicesList of the file src/api/src/graphql/resolvers/MulticastDnsMonitor.resolver.ts of the component Multicast DNS Device-List Api. The manipulation leads to information disclosure. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 1.8.4 is capable of addressing this issue. The identifier of the patch is caad381869df74dff005cf8b933dce93e59d9c08. It is recommended to upgrade the affected component.",
+      "last_modified": "2026-12-20T10:30:13Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155995"
     },
     {
-      "cve_id": "CVE-2026-155968",
-      "asset_id": "CVE-2026-155968",
+      "cve_id": "CVE-2026-99959",
+      "asset_id": "CVE-2026-99959",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -285,13 +285,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw has been found in DrayTek Vigor2960 1.5.1.6. This impacts the function delete_wlan_profile of the file mainfunction.cgi. This manipulation of the argument profile_number/previous_number causes os command injection. Remote exploitation of the attack is possible. The exploit has been published and may be used. Upgrading to version 1.5.1.7 will fix this issue. It is recommended to upgrade the affected component. The vendor explains: \"1.5.1.6 isn't the latest version of 2960, the latest version fixes many security issues.\"",
-      "last_modified": "2026-12-20T02:45:10Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155968"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmshv_vtl: reject poll files with multiple waitqueues\n\nMSHV_SET_POLL_FILE invokes a file descriptor poll callback with a poll\ntable backed by a single embedded wait entry. A poll callback may,\nhowever, register the table with more than one waitqueue. pipe_poll()\ndoes this naturally for an O_RDWR FIFO.\n\nThe second registration currently warns but then inserts the same list\nnode into another list. The new insertion overwrites the entry links while\nthe first waitqueue still points at it, corrupting the first waitqueue and\ncausing an invalid callback traversal when that queue wakes.\n\nReject a second distinct waitqueue, remove the first registration through\nthe common removal helper, and return -EINVAL from the ioctl. Repeated\nregistration of the same waitqueue is treated as a no-op. A rejected\nreplacement leaves the CPU slot unregistered, consistent with the existing\nremove-before-register ordering. Single-waitqueue users such as the OpenHCL\nio_uring poll file keep their existing behavior.\n\nAn LLM assisted the source audit, fix development, and validation of this\nissue.",
+      "last_modified": "2026-12-20T10:30:06Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99959"
     },
     {
-      "cve_id": "CVE-2026-93685",
-      "asset_id": "CVE-2026-93685",
+      "cve_id": "CVE-2026-100013",
+      "asset_id": "CVE-2026-100013",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -304,13 +304,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw was found in the multicluster-observability-addon. A remote attacker can access a debug endpoint without authentication, due to a misconfiguration in the underlying addon-framework library. This allows for the disclosure of sensitive operational information, such as goroutine, heap, and command-line details, after completing a basic encrypted connection. This vulnerability does not enable direct remote code execution.",
-      "last_modified": "2026-12-20T01:56:14Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93685"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: write MFT records through containing I/O units\n\nUse the configured MFT I/O unit for direct writes, mirror updates, and\ngeneric folio writeback. On native 4Kn devices, multiple MFT records can\nshare a device block, so submit complete containing units while preserving\nunselected neighboring records.\n\nTrack selected records separately from records owned by direct inode\nwriteback, and retain the existing runlist and cluster-boundary checks.\nForce direct MFT writes to complete synchronously when the I/O unit is\nlarger than an individual record. the following patch restores\ncaller-controlled completion.",
+      "last_modified": "2026-12-20T10:30:06Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100013"
     },
     {
-      "cve_id": "CVE-2026-154579",
-      "asset_id": "CVE-2026-154579",
+      "cve_id": "CVE-2026-155994",
+      "asset_id": "CVE-2026-155994",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -323,13 +323,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw was found in Red Hat Advanced Cluster Management for Kubernetes (RHACM) in the multiclusterhub-operator. During the window between operator installation and the first creation of the MulticlusterHub custom resource (CR), a user with namespace edit permissions can create the MulticlusterHub CR in a namespace they control, causing the operator to create its privileged resources in that namespace. This allows privilege escalation on affected clusters. Clusters with an existing MulticlusterHub CR are not affected, as the operator rejects creation of additional instances.",
-      "last_modified": "2026-12-20T01:55:57Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154579"
+      "description": "A flaw has been found in ExpressLRS ExpressLRS-Configurator up to 1.8.3. This vulnerability affects the function buildFlashFirmware of the file platformio.ini of the component Build Flash Firmware. Executing a manipulation can lead to code injection. The attack can be launched remotely. The exploit has been published and may be used. Upgrading to version 1.8.4 is able to resolve this issue. This patch is called caad381869df74dff005cf8b933dce93e59d9c08. Upgrading the affected component is recommended.",
+      "last_modified": "2026-12-20T10:15:11Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155994"
     },
     {
-      "cve_id": "CVE-2026-139688",
-      "asset_id": "CVE-2026-139688",
+      "cve_id": "CVE-2026-99962",
+      "asset_id": "CVE-2026-99962",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -342,13 +342,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: rtw88: sdio: zero the padding added to a TX transfer\n\nrtw_sdio_write_port() rounds the transfer up with sdio_align_size() and\nthen hands that length to sdio_memcpy_toio() while the skb still only\nholds skb->len bytes. The difference, between one and 511 bytes, is read\nfrom beyond the end of the frame and transmitted. Whether it stays\ninside the skb's allocation depends on how much tailroom the skb happens\nto have, so this is at best sending uninitialised memory over the air.\n\nPad the skb up to the transfer size first. __skb_pad() zeroes the added\nbytes, reallocates a cloned skb rather than writing into a buffer a\nclone still shares, and leaves skb->len alone, so nothing else in the\ntransmit path has to change.\n\nIt must not free the skb on failure: rtw_sdio_write_data() frees the skb\nitself and rtw_sdio_process_tx_queue() requeues it, so both callers\nstill own it and would double free.\n\nFound while reworking this path for the RTL8723BS. Measured on RTL8723BS\nhardware, padding the transfer costs about 2% observable over transfer:\nuplink is 19.5 to 19.8 Mbit/s padded against 20.9 to 21.1 Mbit/s unpadded\nin an interleaved A/B, with scans, reconnection and a UDP flood clean in\nboth. The other SDIO parts sharing this path are untested; I have only the\nRTL8723BS.",
-      "last_modified": "2026-12-20T01:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139688"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwriteback: clear old wb dirty state after inode switches\n\nSwitching an inode to another wb updates the target wb's dirty-I/O state,\nbut no longer checks whether the source wb's dirty-I/O lists became empty.\nThe check was lost when inode_io_list_del_locked(inode, old_wb) was\nremoved to support tracking clean attached inodes.\n\nIf the last dirty inode is moved, WB_has_dirty_io remains set on the old\nwb and its bandwidth contribution remains in bdi->tot_write_bandwidth.\nThis can keep an empty wb scheduled for periodic writeback and overstate\nthe total bandwidth used to distribute writeback work.\n\nCall wb_io_lists_depopulated() on the old wb after the batch of inode\nswitches, while its list_lock is still held. This clears the flag and\nremoves the bandwidth contribution if its dirty-I/O lists are empty.",
+      "last_modified": "2026-12-20T10:15:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-99962"
     },
     {
-      "cve_id": "CVE-2026-155965",
-      "asset_id": "CVE-2026-155965",
+      "cve_id": "CVE-2026-152457",
+      "asset_id": "CVE-2026-152457",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -361,13 +361,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A weakness has been identified in DataLinkDC dinky up to 1.2.5. The affected element is the function buildSort of the file ProTableUtil.java of the component Dinky-Admin. Executing a manipulation of the argument sorter can lead to sql injection. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks. This patch is called bac1b87697c86abfcb449e9c98828f588f86ffb1. Applying a patch is advised to resolve this issue.",
-      "last_modified": "2026-12-20T01:30:13Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155965"
+      "description": "Deserialization of Untrusted Data vulnerability in WebberZone WZ Followed Posts - Display what visitors are reading where-did-they-go-from-here allows Object Injection.This issue affects WZ Followed Posts - Display what visitors are reading: from n/a before 3.4.6.",
+      "last_modified": "2026-12-20T10:00:15Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152457"
     },
     {
-      "cve_id": "CVE-2026-155964",
-      "asset_id": "CVE-2026-155964",
+      "cve_id": "CVE-2026-152460",
+      "asset_id": "CVE-2026-152460",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -380,13 +380,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A security flaw has been discovered in DataLinkDC dinky up to 1.2.5. Impacted is the function templateParse of the file dinky-function/src/main/java/org/dinky/function/util/UDFUtil.java of the component dinky-admin. Performing a manipulation of the argument templateCode results in code injection. The attack can be initiated remotely. The exploit has been released to the public and may be used for attacks. The patch is named 92d6d5278666c25095b8469fe047be193f248acd. It is recommended to apply a patch to fix this issue.",
-      "last_modified": "2026-12-20T01:15:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155964"
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jeff Starr User Submitted Posts user-submitted-posts allows Stored XSS.This issue affects User Submitted Posts: from n/a before 20261217.",
+      "last_modified": "2026-12-20T10:00:15Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152460"
     },
     {
-      "cve_id": "CVE-2026-156263",
-      "asset_id": "CVE-2026-156263",
+      "cve_id": "CVE-2026-152444",
+      "asset_id": "CVE-2026-152444",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -399,13 +399,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "DigitalOcean do-agent before 3.18.18 does not keep root-executed files owned by root.",
-      "last_modified": "2026-12-20T01:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156263"
+      "description": "Missing Authorization vulnerability in PublishPress PublishPress Permissions press-permit-core allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects PublishPress Permissions: from n/a before 5.1.3.",
+      "last_modified": "2026-12-20T10:00:15Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152444"
     },
     {
-      "cve_id": "CVE-2026-113882",
-      "asset_id": "CVE-2026-113882",
+      "cve_id": "CVE-2026-152429",
+      "asset_id": "CVE-2026-152429",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -418,13 +418,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing a maliciously crafted image may lead to unexpected app termination.",
-      "last_modified": "2026-12-20T01:00:07Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113882"
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Liquid Web, LLC Orderable orderable allows Stored XSS.This issue affects Orderable: from n/a before 1.21.3.",
+      "last_modified": "2026-12-20T10:00:15Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152429"
     },
     {
-      "cve_id": "CVE-2026-154295",
-      "asset_id": "CVE-2026-154295",
+      "cve_id": "CVE-2026-152430",
+      "asset_id": "CVE-2026-152430",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -437,13 +437,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Renegotiation continuity relies on the subject-name hash only. The TLS 1.2 secure-renegotiation check compares a hash of the subject DN rather than the certificate or key, so a peer can switch to a different key for the same DN mid-session without triggering SCR_DIFFERENT_CERT_E. This is in the same invariant family as CVE-2026-93302 and has been present since 2014.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154295"
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in mihdan Mihdan: No External Links mihdan-no-external-links allows Stored XSS.This issue affects Mihdan: No External Links: from n/a before 6.0.0.",
+      "last_modified": "2026-12-20T10:00:15Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152430"
     },
     {
-      "cve_id": "CVE-2026-155377",
-      "asset_id": "CVE-2026-155377",
+      "cve_id": "CVE-2026-152464",
+      "asset_id": "CVE-2026-152464",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -456,13 +456,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw existed in the linuxkm (wolfSSL Linux kernel module) km_pkcs1_sign() and km_pkcs1pad_sign() implementations that could result in a kernel stack buffer overflow. The linuxkm pkcs1 sign implementations checked the input digest length was bounded by the RSA key size, but not that it matched exactly the specific digest size. If an attacker passed an oversized digest length via the Linux keyctl facility, then linuxkm pkcs1 sign would overwrite a 64-byte stack buffer in wc_EncodeSignature(). Only affects builds with --enable-linuxkm-lkcapi-register=all or --enable-linuxkm-lkcapi-register=rsa. Both the linuxkm pkcs1 implementations and wc_EncodeSignature() were hardened in the fix. The linuxkm code path affected is in wolfSSL versions 5.8.0 through 5.9.4.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155377"
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in Iqonic Design KiviCare kivicare-clinic-management-system allows Cross Site Request Forgery.This issue affects KiviCare: from n/a before 4.5.7.",
+      "last_modified": "2026-12-20T10:00:14Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152464"
     },
     {
-      "cve_id": "CVE-2026-154341",
-      "asset_id": "CVE-2026-154341",
+      "cve_id": "CVE-2026-152454",
+      "asset_id": "CVE-2026-152454",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -475,13 +475,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "When processing a cert chain with alt cert chain enabled, ASN_NO_SIGNER_E and ASN_SELF_SIGNED_E were properly ignored but cleared any previous verification errors stored on the ssl object. This caused applications using the OpenSSL pattern of checking the ssl object for errors after verification with SSL_get_verify_result() to get an incorrect X509_V_OK. This affects wolfSSL with --enable-opensslextra + --enable-altcertchains (e.g. nginx and Apple native trust store configurations). Affected wolfSSL versions are 4.1.0 through 5.9.4.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154341"
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in 10Web Form Maker by 10Web form-maker allows Reflected XSS.This issue affects Form Maker by 10Web: from n/a before 1.15.54.",
+      "last_modified": "2026-12-20T10:00:14Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152454"
     },
     {
-      "cve_id": "CVE-2026-118098",
-      "asset_id": "CVE-2026-118098",
+      "cve_id": "CVE-2026-152428",
+      "asset_id": "CVE-2026-152428",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -494,13 +494,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "wolfCrypt's portable software AES implementation uses T-table (and S-box) lookups whose memory access pattern depends on secret key and state bytes. On targets where memory access timing is data-dependent - microcontrollers with a flash accelerator or line/row latch, or any cached memory - the final-round lookups leak enough timing information to recover the AES key by cache-collision correlation (Bonneau-Mironov). The weakness is in the AES block primitive, so it underlies every software-AES mode (ECB, CBC, CTR, GCM, CCM, GCM-SIV); practical exploitability is highest for direct/low-level AES usage (ECB/CBC, or an application that exposes an encryption or decryption oracle) where an attacker observes per-operation timing and the AES input/output. Exploitation over TLS is substantially harder: a TLS record batches many AES blocks so per-block timing is not individually observable, GCM/CCM (CTR-based) only exposes the AES output where plaintext is known, and the per-session ephemeral key confines an attacker to a single session's traces. Attacks have been demonstrated with physical/local access and through a local network switch; no internet-remote recovery has been demonstrated. Hardware-AES backends, builds using WOLFSSL_AES_TOUCH_LINES (constant-time masked cache-line scan), and bit-sliced AES are not affected.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118098"
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in MailerPress Team MailerPress mailerpress allows Cross Site Request Forgery.This issue affects MailerPress: from n/a before 2.2.4.",
+      "last_modified": "2026-12-20T10:00:14Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152428"
     },
     {
-      "cve_id": "CVE-2026-154324",
-      "asset_id": "CVE-2026-154324",
+      "cve_id": "CVE-2026-152449",
+      "asset_id": "CVE-2026-152449",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -513,13 +513,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "When wolfSSL is built with --enable-pkcs7 and an application verifies a detached PKCS#7/CMS signature through wc_PKCS7_VerifySignedData() or wc_PKCS7_VerifySignedData_ex(), the functions can return success without verifying any signature. The compatibility function wolfSSL_PKCS7_verify() is not affected, nor are applications that call wc_PKCS7_AllowDegenerate(pkcs7, 0) before verifying or that require pkcs7->verifyCert to be non-NULL after a successful return. As a workaround, call wc_PKCS7_AllowDegenerate(pkcs7, 0) before verifying and, as an additional check, confirm that pkcs7->verifyCert is non-NULL after a successful return. Affected wolfSSL versions are 5.9.4 and earlier.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154324"
+      "description": "Missing Authorization vulnerability in PublishPress PublishPress Permissions press-permit-core allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects PublishPress Permissions: from n/a before 5.1.3.",
+      "last_modified": "2026-12-20T10:00:14Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152449"
     },
     {
-      "cve_id": "CVE-2026-151701",
-      "asset_id": "CVE-2026-151701",
+      "cve_id": "CVE-2026-155993",
+      "asset_id": "CVE-2026-155993",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -532,13 +532,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "PKCS#7/CMS SignedData verification (wc_PKCS7_VerifySignedData()/_ex(), --enable-pkcs7) silently ignored caller-supplied content (pkcs7->content/contentSz) when the bundle carried embedded eContent, verifying the signature against the embedded content and returning success for content the caller never supplied. Verification now fails and returns SIG_VERIFY_E on mismatch. wolfSSL versions 5.7.0 through 5.9.4 are affected.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151701"
+      "description": "A vulnerability was detected in ExpressLRS ExpressLRS-Configurator up to 1.8.3. This affects the function build of the file src/api/src/library/Platformio/index.ts of the component API Server. Performing a manipulation of the argument Target results in os command injection. The attack can be initiated remotely. The exploit is now public and may be used. Upgrading to version 1.8.4 is able to mitigate this issue. The patch is named 3d8bd5f487be662949dabba4bf19a5ef28c872da. It is suggested to upgrade the affected component.",
+      "last_modified": "2026-12-20T10:00:13Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155993"
     },
     {
-      "cve_id": "CVE-2026-154343",
-      "asset_id": "CVE-2026-154343",
+      "cve_id": "CVE-2026-100003",
+      "asset_id": "CVE-2026-100003",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -551,13 +551,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Incomplete reset of session-ticket resumption state on reused server connections enables forged resumption with attacker-known keys. If a malicious client knows that a server uses wolfSSL_clear() and requires client authentication, it can keep sending ClientHello requests and eventually be let in because it connected to a wolfSSL object that has the resuming flag set. Zephyr TLS sockets are believed to be affected by this. Affected wolfSSL versions are 5.9.4 and earlier.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154343"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: do not map an unmappable runlist fragment as a hole\n\nWhen the extent mft record holding part of a file's runlist cannot be\nread, ntfs_attr_vcn_to_rl() ignores the failed ntfs_map_runlist_nolock()\nretry and returns with *lcn == LCN_RL_NOT_MAPPED.  The iomap read path\nonly rejects lcn < LCN_ENOENT, so it maps the range as a hole and read()\nreturns zeros with no error.  The first read already does this:\nntfs_attr_map_whole_runlist() keeps the fragments it could read,\nreadahead drops its error, and the next lookup finds the unmapped tail.\n\nOn a file whose runlist is split between its base record (vcn 0-214) and\none extent record (vcn 215-1499), breaking only the extent record's FILE\nmagic makes the kernel log \"Failed to map extent mft record\", yet read()\nreturns 1285 clusters of zeros for vcn 215-1499.  A damaged attribute\nlist entry, which makes the retry fail with -ENOENT, gives the same\nzeros.\n\nReturn -ENOMEM if the retry ran out of memory and -EIO otherwise.  Both\ncallers already handle an ERR_PTR; other negative lcns, including\nLCN_ENOENT, are returned as before, and so is LCN_RL_NOT_MAPPED at or\nbeyond allocated_size, where nothing is mapped: the runlist ends there\nwith LCN_RL_NOT_MAPPED when only the last extent is mapped, as after a\nwrite into it, and with clusters smaller than a page every read of a\nfile's last folio looks up such vcns.\n\nReads of vcn 215-1499 now fail with -EIO.  An intact volume exercised\nwith buffered, mmap and O_DIRECT I/O, fallocate, truncate, sparse and\ncompressed files behaves as before.",
+      "last_modified": "2026-12-20T10:00:08Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100003"
     },
     {
-      "cve_id": "CVE-2026-153398",
-      "asset_id": "CVE-2026-153398",
+      "cve_id": "CVE-2026-155992",
+      "asset_id": "CVE-2026-155992",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -570,13 +570,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In wolfSSL 3.12.0 through 5.9.4, when built with STM32 CubeMX HAL hardware cryptographic offload (WOLFSSL_STM32_CUBEMX), wolfCrypt passes 32-bit byte lengths directly into ST's uint16_t Size HAL CRYP parameters without chunking across single-shot AES-CBC, AES-GCM, multi-block AES-ECB, DES, and 3DES calls. Any single-shot input of 65,536 bytes or more silently wraps modulo 65,536 while wolfCrypt still returns 0, leaving bytes past sz % 65536 unencrypted in-place or unprocessed out-of-place. In AES-GCM, ST's HAL also computes the authentication tag over only the truncated byte count, allowing an attacker who intercepts a valid ciphertext and tag on a single-shot caller such as CMS AuthEnvelopedData or HPKE to append multiples of 65,536 bytes while wc_AesGcmDecrypt() still returns 0. Software builds, WOLFSSL_STM32_BARE, Standard Peripheral Library builds, FIPS-validated modules, TLS and DTLS (16 KiB records), standard Secure Boot, and streaming APIs are unaffected.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153398"
+      "description": "A security vulnerability has been detected in Linksys MR6350 1.1.3.216943. Affected by this issue is some unknown functionality of the file usr/sbin/smcdb_auth of the component Credential Registration. Such manipulation of the argument ARG_LOGIN leads to sql injection. It is possible to launch the attack remotely. The exploit has been disclosed publicly and may be used.",
+      "last_modified": "2026-12-20T09:45:09Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155992"
     },
     {
-      "cve_id": "CVE-2026-154342",
-      "asset_id": "CVE-2026-154342",
+      "cve_id": "CVE-2026-115239",
+      "asset_id": "CVE-2026-115239",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -589,13 +589,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Client-certificate authentication bypass on session resumption: peerAuthGood is granted from ticket possession alone. The session in the cache is not tied to a specific WOLFSSL_CTX object, meaning there isn't any guarantee that the same rules are being applied. It is believed that lighttpd, nginx, stunnel and haproxy are affected by this. Affected wolfSSL versions are 5.9.4 and earlier.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154342"
+      "description": "The WP Roster WordPress plugin before 2.35 does not perform capability, nonce, or ownership checks on one of its member-update actions, allowing unauthenticated attackers to modify any user's profile and write arbitrary user metadata on any account, including overwriting an administrator's stored capabilities to strip their access and lock them out.",
+      "last_modified": "2026-12-20T09:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115239"
     },
     {
-      "cve_id": "CVE-2026-154296",
-      "asset_id": "CVE-2026-154296",
+      "cve_id": "CVE-2026-152507",
+      "asset_id": "CVE-2026-152507",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -608,13 +608,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "wolfSSL_X509_check_email() ignores email SANs. The OpenSSL compatibility API checks only the subject DN's emailAddress, never the rfc822Name SANs, diverging from OpenSSL and RFC 5280/6125, while its siblings check_host()/check_ip_asc() in the same file are SAN-aware. This is in the same invariant family as CVE-2026-89134 and has been present since wolfSSL version 4.8.0.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154296"
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Mamunur Rashid ShopBuilder \u2013 Elementor WooCommerce Builder Addons shopbuilder allows Stored XSS.This issue affects ShopBuilder \u2013 Elementor WooCommerce Builder Addons: from n/a before 3.5.0.",
+      "last_modified": "2026-12-20T09:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152507"
     },
     {
-      "cve_id": "CVE-2026-154291",
-      "asset_id": "CVE-2026-154291",
+      "cve_id": "CVE-2026-152509",
+      "asset_id": "CVE-2026-152509",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -627,13 +627,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "When verifying a PKCS7 bundle and using NOVERIFY + NOINTERN, wolfSSL will accept a bundle that is signed by an untrusted signer, whereas OpenSSL rejects it. Affected wolfSSL versions are 5.9.4 and earlier.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154291"
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WP Smart Widgets Better Post & Filter Widgets for Elementor better-post-filter-widgets-for-elementor allows Code Injection.This issue affects Better Post & Filter Widgets for Elementor: from n/a before 1.9.5.",
+      "last_modified": "2026-12-20T09:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152509"
     },
     {
-      "cve_id": "CVE-2026-121726",
-      "asset_id": "CVE-2026-121726",
+      "cve_id": "CVE-2026-155991",
+      "asset_id": "CVE-2026-155991",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -646,13 +646,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In wolfSSL versions 5.6.4 through 5.9.4, PKCS7 SignedData verification of legacy PKCS#7 ANY-typed eContent (a non-OCTET STRING element, as RFC 2315 permits and Authenticode uses) computes the content digest over only the first ASN.1 element's value, but returns the entire eContent region to the caller as verified content.\n\nAn attacker who holds any validly signed message carrying a messageDigest signed attribute can, without any key material, retag the eContent to a SEQUENCE spanning only the original value and append arbitrary trailing bytes.\n\nThe signer's messageDigest still matches the first element, so verification returns success while pkcs7->content and pkcs7->contentSz include the appended, never-signed bytes. This affects the wolfCrypt entry points wc_PKCS7_VerifySignedData() and wc_PKCS7_VerifySignedData_ex() (inline-content case only; the detached, caller-supplied-hash case returns no content and is unaffected), as well as the OpenSSL-compatibility layer that wraps them: wolfSSL_PKCS7_verify(), which writes the content to its output BIO, and wolfSSL_d2i_PKCS7() / _ex() / _bio(), which verify during parse. The S/MIME reader wolfSSL_SMIME_read_PKCS7() feeds the same verification path for opaque application/pkcs7-mime (signed-data) messages, whose content is embedded; the detached multipart/signed form is unaffected because its content is the separate MIME body rather than the embedded eContent.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121726"
+      "description": "A weakness has been identified in Linksys MR6350 up to 1.1.3.216943. Affected by this vulnerability is the function verify_linksys_header of the file /usr/sbin/fwcc of the component Firmware Update. This manipulation causes improper verification of cryptographic signature. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks.",
+      "last_modified": "2026-12-20T09:30:11Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155991"
     },
     {
-      "cve_id": "CVE-2026-124215",
-      "asset_id": "CVE-2026-124215",
+      "cve_id": "CVE-2026-100052",
+      "asset_id": "CVE-2026-100052",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -665,13 +665,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In wolfSSL 5.9.0 through 5.9.4 built with Intel QuickAssist support (--enable-asynccrypt --with-intelqa), wc_DhAgree() offloaded to QAT skipped the peer public value checks that the software path makes, so peer values of 0, 1, p-1 and p were accepted and could give a zero or one shared secret. When the shared secret was all zeros, IntelQaDhAgreeCallback() also read one byte past the output buffer while trimming leading zeros. No out-of-bounds write and no large copy occur. In TLS the issue is reachable only by a malicious TLS 1.2 server sending non-prime DH parameters to a client that has turned off the default DH parameter check, or by an application that calls wc_DhAgree() directly with untrusted values on a QAT device. Builds without Intel QuickAssist are not affected.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124215"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: skbuff: don't BUG() on a bad csum_start in skb_copy_and_csum_dev()\n\nskb_copy_and_csum_dev() copies everything up to the checksum start out\nof the linear area, and BUG()s if the checksum start is past the end of\nthe linear area.  It misses the other direction: a CHECKSUM_PARTIAL skb\nthat has been pulled past its csum_start gives a negative offset, which\ngets past the check and becomes a ~4GB copy.  It also trusts\ncsum_offset when it stores the folded checksum.  So far\nskb_copy_and_csum_bits() BUG()ing on a short skb has covered for that,\nbut once it returns instead, a bad csum_offset would write past the end\nof the caller's buffer.\n\nThe function returns void and its callers are drivers copying a frame\ninto a bounce buffer just before handing it to the hardware.  There's\nnothing for them to back out of, so check both ends of csum_start and\nthat the checksum field fits in the frame, and if not, copy the whole\nframe with skb_copy_bits() without filling in the checksum, with a\nDEBUG_NET_WARN_ON_ONCE() for debug kernels.  The frame\ngoes out with a bad checksum and is dropped by the receiver.  If even\nthat copy fails, zero the buffer so the driver doesn't send stale bytes.",
+      "last_modified": "2026-12-20T09:30:06Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100052"
     },
     {
-      "cve_id": "CVE-2026-110038",
-      "asset_id": "CVE-2026-110038",
+      "cve_id": "CVE-2026-138994",
+      "asset_id": "CVE-2026-138994",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -684,13 +684,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "The OCSP responder certificate's signature previously was not properly checked. The OCSP responder feature is off by default. wolfSSL versions before 5.9.4 are affected.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110038"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: serial_ir: Fix race condition where timer can be re-armed\n\nEnsure the timer cannot be re-armed.",
+      "last_modified": "2026-12-20T09:30:06Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138994"
     },
     {
-      "cve_id": "CVE-2026-154344",
-      "asset_id": "CVE-2026-154344",
+      "cve_id": "CVE-2026-155990",
+      "asset_id": "CVE-2026-155990",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -703,13 +703,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "When built with both the fixed-point ECC cache (FP_ECC) and with custom curves (WOLFSSL_CUSTOM_CURVES) enabled, wolfSSL previously looked up cached ECC points by their coordinates alone, without checking which curve they belonged to. Neither of these build options is on by default. By not checking the curve, a public key with explicitly specified curve parameters could therefore leave a cache entry that was later reused for a different curve sharing the same point, causing incorrect ECC results and potentially allowing signature or certificate verification to be bypassed. Affects wolfSSL versions 5.9.4 and earlier.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154344"
+      "description": "A security flaw has been discovered in Linksys MR6350 1.1.3.216943. Affected is the function BTRequestGetSmartConnectStatus of the component JNAP btsmartconnect. The manipulation of the argument pin results in os command injection. The attack may be performed from remote. The exploit has been released to the public and may be used for attacks.",
+      "last_modified": "2026-12-20T09:15:09Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155990"
     },
     {
-      "cve_id": "CVE-2026-151872",
-      "asset_id": "CVE-2026-151872",
+      "cve_id": "CVE-2026-152426",
+      "asset_id": "CVE-2026-152426",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -722,13 +722,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A TLS 1.2 or DTLS 1.2 client that has negotiated an anonymous (DH_anon) cipher suite accepts a server Certificate message, although a conforming server never sends one for such suites. The certificate is validated against the trust store and host name and reported to the application as the verified peer certificate, even though no party has proved possession of its private key. An on-path attacker can present the target server's public certificate chain and cause an application that authenticates the server by inspecting the peer certificate after the handshake to treat the attacker's connection as authenticated. Only builds with anonymous cipher suites compiled in (HAVE_ANON) and permitted at run time are affected. TLS 1.3 is not affected.",
-      "last_modified": "2026-12-20T00:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151872"
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in bPlugins Lottie Player block - Implement Lottie animations. embed-lottie-player allows Stored XSS.This issue affects Lottie Player block - Implement Lottie animations.: from n/a before 1.5.0.",
+      "last_modified": "2026-12-20T09:09:36Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152426"
     },
     {
-      "cve_id": "CVE-2026-122046",
-      "asset_id": "CVE-2026-122046",
+      "cve_id": "CVE-2026-152425",
+      "asset_id": "CVE-2026-152425",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -741,13 +741,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "On ARMv7-M cores without the DSP extension, such as Arm Cortex-M3, the ML-KEM ciphertext compression in wolfCrypt (macros TO_COMP_WORD_10 and TO_COMP_WORD_11 in wolfcrypt/src/wc_mlkem_poly.c, used by mlkem_vec_compress_10_c and mlkem_vec_compress_11_c) is compiled to a UMULL instruction whose latency depends on its operand: it completes one cycle faster when the coefficient being compressed is zero. During wc_MlKemKey_Decapsulate, the re-encryption step compresses a vector that depends on the private key and on the attacker-supplied ciphertext, so the decapsulation time reveals how many of its coefficients are zero. An attacker who can submit chosen ciphertexts to a long-lived ML-KEM decapsulation key and measure the response time (for example, host software driving a key-holding co-processor) obtains a plaintext-checking oracle and can recover the full private key.\n\n\n\nUse with ephemeral keys, such as the ML-KEM key exchange in TLS 1.3, is not practically exploitable because each key is used for a single decapsulation. Cores with the DSP extension (Cortex-M4, Cortex-M7, Cortex-M33) are not affected.\n\n\n\nAffected wolfSSL versions are 5.8.0 through 5.9.4.",
-      "last_modified": "2026-12-20T00:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122046"
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Pixelite Login With Ajax login-with-ajax allows Reflected XSS.This issue affects Login With Ajax: from n/a before 4.6.3.",
+      "last_modified": "2026-12-20T09:09:35Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152425"
     },
     {
-      "cve_id": "CVE-2026-155963",
-      "asset_id": "CVE-2026-155963",
+      "cve_id": "CVE-2026-152399",
+      "asset_id": "CVE-2026-152399",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -760,13 +760,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was identified in DataLinkDC dinky up to 1.2.5. This issue affects the function onOpen of the file SqlGateway.java of the component WebSocket Endpoint. Such manipulation of the argument initSql leads to code injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used. The name of the patch is a5190cb0644b3f372679e48cd45bc09c22a57781. It is best practice to apply a patch to resolve this issue.",
-      "last_modified": "2026-12-20T00:15:16Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155963"
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ThemeGrill BlockArt Blocks blockart-blocks allows Stored XSS.This issue affects BlockArt Blocks: from n/a before 2.4.7.",
+      "last_modified": "2026-12-20T09:09:35Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152399"
     },
     {
-      "cve_id": "CVE-2026-155962",
-      "asset_id": "CVE-2026-155962",
+      "cve_id": "CVE-2026-152427",
+      "asset_id": "CVE-2026-152427",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -779,13 +779,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was determined in IrfanView up to 4.76. This vulnerability affects unknown code of the file i_view64.exe of the component TXT File List Import. This manipulation causes stack-based buffer overflow. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized. This will be fixed in the next official version that will get released in spring 2027.",
-      "last_modified": "2026-12-20T00:00:11Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155962"
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in WPManageNinja Best Payments Plugin for WP wp-payment-form allows Cross Site Request Forgery.This issue affects Best Payments Plugin for WP: from n/a before 4.6.30.",
+      "last_modified": "2026-12-20T09:09:35Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152427"
     },
     {
-      "cve_id": "CVE-2026-125019",
-      "asset_id": "CVE-2026-125019",
+      "cve_id": "CVE-2026-155989",
+      "asset_id": "CVE-2026-155989",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -798,13 +798,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Improper privilege management in the Admins API of Kong Gateway Enterprise and Kong AI Gateway allows a delegated, non-super-admin administrator with write access to the /admins endpoints to obtain full Admin API access when RBAC is enforced.",
-      "last_modified": "2026-12-19T23:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125019"
+      "description": "A vulnerability was identified in Linksys MR6350 1.1.3.216612/1.1.3.216943. This impacts an unknown function of the file /usr/sbin/sct_server. The manipulation leads to os command injection. The attack is possible to be carried out remotely. The exploit is publicly available and might be used.",
+      "last_modified": "2026-12-20T09:00:14Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155989"
     },
     {
-      "cve_id": "CVE-2026-125083",
-      "asset_id": "CVE-2026-125083",
+      "cve_id": "CVE-2026-155988",
+      "asset_id": "CVE-2026-155988",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -817,13 +817,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "The vault-auth plugin in Kong Gateway Enterprise and Kong AI Gateway does not escape the access token in the HashiCorp Vault KV request URL, allowing a Consumer to read older secret versions and authenticate with rotated, revoked or reassigned credentials.",
-      "last_modified": "2026-12-19T23:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125083"
+      "description": "A vulnerability was determined in Linksys MR6350 1.1.3.216612/1.1.3.216943. This affects an unknown function of the file /usr/sbin/offline-notifier.cron. Executing a manipulation can lead to os command injection. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized.",
+      "last_modified": "2026-12-20T08:45:10Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155988"
     },
     {
-      "cve_id": "CVE-2026-125088",
-      "asset_id": "CVE-2026-125088",
+      "cve_id": "CVE-2026-121490",
+      "asset_id": "CVE-2026-121490",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -836,13 +836,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Incorrect authorization in the Admins API of Kong Gateway Enterprise and Kong AI Gateway allows a workspace-scoped administrator to modify administrator accounts outside its workspace via wildcard scoping, obtaining access to configuration in every workspace.",
-      "last_modified": "2026-12-19T23:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125088"
+      "description": "The Ninja Job Board WordPress plugin before 2.0.0 does not sanitise and escape job application field values before storing them and displaying them in the admin dashboard, allowing unauthenticated users to perform Stored Cross-Site Scripting attacks against administrators.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121490"
     },
     {
-      "cve_id": "CVE-2026-128967",
-      "asset_id": "CVE-2026-128967",
+      "cve_id": "CVE-2026-155977",
+      "asset_id": "CVE-2026-155977",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -855,13 +855,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "The ldap-auth and ldap-auth-advanced plugins in Kong Gateway Enterprise and Kong AI Gateway key their credential cache without the TLS settings, allowing a man-in-the-middle attacker to have credentials validated against a spoofed LDAP server despite certificate verification being enabled.",
-      "last_modified": "2026-12-19T23:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128967"
+      "description": "A flaw has been found in Dokany up to 2.3.1.1000. The impacted element is the function DokanCompleteQueryVolumeInformation of the file sys/volume.c of the component Volume Information Handler. Executing a manipulation can lead to out-of-bounds write. The attack can only be executed locally. This patch is called c1c140a3f1a68144307be67035b6d8167b2be9ee. It is advisable to implement a patch to correct this issue. The vendor was contacted early about this disclosure.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155977"
     },
     {
-      "cve_id": "CVE-2026-92440",
-      "asset_id": "CVE-2026-92440",
+      "cve_id": "CVE-2026-105393",
+      "asset_id": "CVE-2026-105393",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -874,13 +874,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Incorrect route priority calculation in Kong Gateway Enterprise and Kong AI Gateway, when route_match_calculation is original (the default) with the traditional_compatible or expressions router, can select an unintended Route so that route-scoped authentication and authorization plugins do not run. Setting route_match_calculation to strict resolves the issue.",
-      "last_modified": "2026-12-19T23:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-92440"
+      "description": "The Asset CleanUp: Page Speed Booster WordPress plugin before 1.4.0.7 does not escape a user-supplied asset handle before reflecting it into an admin-bar menu that is rendered as raw HTML, allowing unauthenticated attackers to run arbitrary web scripts in the session of a high privilege user, such as an administrator, who is tricked into opening a crafted link.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105393"
     },
     {
-      "cve_id": "CVE-2026-150192",
-      "asset_id": "CVE-2026-150192",
+      "cve_id": "CVE-2026-106467",
+      "asset_id": "CVE-2026-106467",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -893,13 +893,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Affected versions: wolfSSL 5.9.4 and wolfSSL 5.9.2. These are the current stable release and the previous stable release. The fix is not in a released version. The TLS 1.2 form has been present since wolfSSL 4.6.0.\n\nwolfSSL_clear() resets the peer ephemeral-key flags and leaves the previous peer certificate public key in its slot. The next handshake on that same WOLFSSL object can accept a peer that does not hold the key for the certificate it presents.",
-      "last_modified": "2026-12-19T23:45:02Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150192"
+      "description": "The Code Snippets WordPress plugin before 4.2.0 does not check whether the author of a post is allowed to manage snippets before rendering a snippet's source code through its shortcodes, allowing users with a role as low as Contributor to read the code of any snippet, including inactive ones and, on multisite, network-wide ones.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106467"
     },
     {
-      "cve_id": "CVE-2026-125089",
-      "asset_id": "CVE-2026-125089",
+      "cve_id": "CVE-2026-112245",
+      "asset_id": "CVE-2026-112245",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -912,13 +912,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "The graphql-proxy-cache-advanced plugin in Kong Gateway Enterprise and Kong AI Gateway can serve a cached response to a GraphQL mutation without forwarding it to the upstream, so the write is not executed and the caller may receive a response generated for a different request.",
-      "last_modified": "2026-12-19T23:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125089"
+      "description": "The All-in-One WP Migration and Backup WordPress plugin before 7.114 does not properly handle serialized data during its backup import process, allowing a value crafted by a Subscriber-level user to be deserialized into a PHP object when an administrator later exports and then imports or restores a backup. Depending on the other software installed on the site, this PHP Object Injection can lead to further impact.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112245"
     },
     {
-      "cve_id": "CVE-2026-125092",
-      "asset_id": "CVE-2026-125092",
+      "cve_id": "CVE-2026-112246",
+      "asset_id": "CVE-2026-112246",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -931,13 +931,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Kong Gateway Enterprise and Kong AI Gateway match Routes using the raw request target including a URI fragment, allowing a crafted request to be matched to a Route whose plugins allow it while the upstream serves a different, protected path.",
-      "last_modified": "2026-12-19T23:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125092"
+      "description": "The All-in-One WP Migration and Backup WordPress plugin before 7.114 does not properly handle serialized data during its backup import process, allowing a value crafted by a Subscriber-level user to be deserialized into a PHP object when an administrator later exports and then imports or restores a backup. Depending on the other software installed on the site, this PHP Object Injection can lead to further impact.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112246"
     },
     {
-      "cve_id": "CVE-2026-130398",
-      "asset_id": "CVE-2026-130398",
+      "cve_id": "CVE-2026-113484",
+      "asset_id": "CVE-2026-113484",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -950,13 +950,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "The smartphone application \"MynaApp (formerly Mynaportal App)\" provided by Digital Agency contains a vulnerability due to permissive list of allowed inputs. By clicking a malicious link, a user may be redirected to an arbitrary website, where they may fall victim to a phishing attack or have their My Number Card information stolen.",
-      "last_modified": "2026-12-19T23:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130398"
+      "description": "The Media Library Assistant WordPress plugin before 3.46 does not restrict the post selection performed by one of its gallery shortcodes to content the current user may read, nor apply a capability check before running the underlying query, allowing users with the Contributor role and above to read the title, excerpt, slug and content of other users' non-public posts.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113484"
     },
     {
-      "cve_id": "CVE-2026-109100",
-      "asset_id": "CVE-2026-109100",
+      "cve_id": "CVE-2026-114428",
+      "asset_id": "CVE-2026-114428",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -969,13 +969,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A post-authentication buffer overflow vulnerability in the system name setting CGI program of Zyxel GS1200-5v3 switch firmware versions through 1.00(ACPS.4)C0 could allow a LAN-based authenticated attacker with administrator privileges to trigger a denial-of-service (DoS) condition on an affected device.",
-      "last_modified": "2026-12-19T23:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109100"
+      "description": "The InstaWP Connect  WordPress plugin before 0.1.0.89 does not perform an authorization check before serving its bundled database manager interface and leaks the site's database credentials to unauthenticated users, making it possible under certain conditions to access the site database and fully compromise the site.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114428"
     },
     {
-      "cve_id": "CVE-2026-109104",
-      "asset_id": "CVE-2026-109104",
+      "cve_id": "CVE-2026-115344",
+      "asset_id": "CVE-2026-115344",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -988,13 +988,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A post-authentication out-of-bounds write vulnerability in the ZON function of Zyxel GS1200-5v3 switch firmware versions through 1.00(ACPS.4)C0 could allow a LAN-based authenticated attacker with administrator privileges to overwrite the ZDP protocol context\u2019s callback table.",
-      "last_modified": "2026-12-19T23:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109104"
+      "description": "The JetBackup  WordPress plugin before 3.1.25.1.5 does not prevent serialized input from being decoded into live HTML during a cross-domain backup restore, allowing an unauthenticated user to store a crafted value that becomes an executing cross-site scripting payload when the site is later restored onto a different domain.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115344"
     },
     {
-      "cve_id": "CVE-2026-130399",
-      "asset_id": "CVE-2026-130399",
+      "cve_id": "CVE-2026-135448",
+      "asset_id": "CVE-2026-135448",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1007,13 +1007,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "The Android application \"MynaApp (formerly Mynaportal App)\" provided by Digital Agency contains a vulnerability due to permissive list of allowed inputs. By clicking a malicious link, a user may be redirected to an arbitrary website, where they may fall victim to a phishing attack or have their My Number Card information stolen. This CVE was assigned as an additional fix for CVE-2026-130398.",
-      "last_modified": "2026-12-19T23:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130399"
+      "description": "The AJAX Auth  WordPress plugin before 4.6.2 does not require the pending second factor to be completed before letting the account holder register a new passkey during a two-factor login, allowing an attacker who knows a user's password to add their own passkey to that account and then log in with it, bypassing the user's existing second factor (up to administrator account takeover), when passkeys are enabled as a two-factor method, which is not the default.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135448"
     },
     {
-      "cve_id": "CVE-2026-130400",
-      "asset_id": "CVE-2026-130400",
+      "cve_id": "CVE-2026-136709",
+      "asset_id": "CVE-2026-136709",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1026,13 +1026,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "The iOS application \"MynaApp (formerly Mynaportal App)\" provided by Digital Agency contains an improper restriction vulnerability due to permissive list of allowed inputs. By clicking a malicious link, a user may be redirected to an arbitrary website, where they may fall victim to a phishing attack or have their My Number Card information stolen.",
-      "last_modified": "2026-12-19T23:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130400"
+      "description": "The Ajax Load More  WordPress plugin before 8.0.3 does not restrict the saving of repeater templates, which are written as PHP files to a publicly reachable directory, to users who are allowed to edit code, and does not honour its own option for disabling template editing when saving, allowing an administrator of a single subsite on a multisite network to execute arbitrary code on the server and take over the whole network.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136709"
     },
     {
-      "cve_id": "CVE-2026-109103",
-      "asset_id": "CVE-2026-109103",
+      "cve_id": "CVE-2026-136710",
+      "asset_id": "CVE-2026-136710",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1045,13 +1045,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A post-authentication buffer overflow vulnerability in the password modification CGI program of Zyxel GS1200-5v3 switch firmware versions through 1.00(ACPS.4)C0 could allow an authenticated attacker on the LAN with administrator privileges to overwrite a return address and enable the debug function.",
-      "last_modified": "2026-12-19T23:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109103"
+      "description": "The Ajax Load More  WordPress plugin before 8.0.3 does not validate the  repeater directory stored in its settings before using it to build the path of a template export, allowing high privilege users such as admin to read arbitrary files on the server, including outside the web root, even when they should not be able to, for example a subsite administrator in a multisite network.",
+      "last_modified": "2026-12-20T08:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136710"
     },
     {
-      "cve_id": "CVE-2026-119010",
-      "asset_id": "CVE-2026-119010",
+      "cve_id": "CVE-2026-155987",
+      "asset_id": "CVE-2026-155987",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1064,13 +1064,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Race condition vulnerability in the DSoftBus module.\u00a0Impact: Successful exploitation of this vulnerability will affect availability.",
-      "last_modified": "2026-12-19T23:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119010"
+      "description": "A vulnerability was found in elunez eladmin up to 2.7. The impacted element is the function queryAll of the file ServerDeployDto.java of the component Maintenance Module. Performing a manipulation results in information disclosure. Remote exploitation of the attack is possible. The exploit has been made public and could be used. Upgrading to version 2.8 is sufficient to resolve this issue. The patch is named cb5377c40616347f390f56b47f514ebbf4948845. Upgrading the affected component is recommended.",
+      "last_modified": "2026-12-20T08:30:16Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155987"
     },
     {
-      "cve_id": "CVE-2026-119008",
-      "asset_id": "CVE-2026-119008",
+      "cve_id": "CVE-2026-139025",
+      "asset_id": "CVE-2026-139025",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1083,13 +1083,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Vulnerability of improper data management in the location service module.\u00a0Impact: Successful exploitation of this vulnerability may affect service confidentiality.",
-      "last_modified": "2026-12-19T23:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119008"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: vivid: cancel svid ctrl work on release\n\nvivid_dev_release() cancels update_hdmi_ctrl_work but not its sibling\nupdate_svid_ctrl_work, which vivid_vid_cap_s_ctrl() queues on\nupdate_svid_ctrls_workqueue when a VIVID_CID_SVID_IS_CONNECTED_TO_OUTPUT\ncontrol is changed. The two work items were added together, but only\none of them is cancelled on release.\n\nIf the svid work is still pending or running when the last v4l2_device\nreference is dropped, update_svid_ctrls_work_handler() runs after\nkfree(dev): the handler iterates the global vivid_devs[] array and\ncalls v4l2_ctrl_modify_range() on every vivid_dev instance, including\nthis one after it has been freed.\n\nAdd the missing cancel_work_sync() next to the hdmi sibling, before\nvivid_free_controls() releases the control handlers the work uses.\n\nThis issue was found by an in-house static analysis tool.",
+      "last_modified": "2026-12-20T08:30:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139025"
     },
     {
-      "cve_id": "CVE-2026-109101",
-      "asset_id": "CVE-2026-109101",
+      "cve_id": "CVE-2026-114412",
+      "asset_id": "CVE-2026-114412",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1102,13 +1102,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A post-authentication buffer overflow vulnerability in the configuration-restoration CGI program of Zyxel GS1200-5v3 switch firmware versions through 1.00(ACPS.4)C0 could allow an authenticated attacker on the LAN with administrator privileges to overwrite a return address and enable the debug function.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109101"
+      "description": "The ShortPixel Image Optimizer  WordPress plugin before 6.6.2 does not resolve or properly validate a user-supplied folder path before adding it to its Custom Media scanner, allowing users with Editor-level access and above to register a path that traverses outside the site's permitted directories, causing the ShortPixel Image Optimizer  WordPress plugin before 6.6.2 to enumerate and disclose the absolute paths and image file names of directories outside the web root, including other sites' uploads on multisite.",
+      "last_modified": "2026-12-20T08:30:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114412"
     },
     {
-      "cve_id": "CVE-2026-109102",
-      "asset_id": "CVE-2026-109102",
+      "cve_id": "CVE-2026-155986",
+      "asset_id": "CVE-2026-155986",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1121,13 +1121,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A buffer overflow vulnerability in the logon CGI program of Zyxel GS1200-5v3 switch firmware versions through 1.00(ACPS.4)C0 could allow an unauthenticated attacker on the LAN to overwrite a return address and enable the debug function.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109102"
+      "description": "A vulnerability has been found in asrtech-bd PaymentHub-Gateway-For-WHMCS 1.1.0. The affected element is an unknown function of the file modules/gateways/callback/paymenthub.php of the component Webhook Callback Handler. Such manipulation of the argument webhookSecret leads to improper verification of cryptographic signature. The attack may be launched remotely. The project was informed of the problem early through an issue report but has not responded yet.",
+      "last_modified": "2026-12-20T08:15:10Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155986"
     },
     {
-      "cve_id": "CVE-2026-119001",
-      "asset_id": "CVE-2026-119001",
+      "cve_id": "CVE-2026-110028",
+      "asset_id": "CVE-2026-110028",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1140,13 +1140,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "OOB write vulnerability in the image processing module.\u00a0Impact: Successful exploitation of this vulnerability may affect availability.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119001"
+      "description": "The Kama Click Counter WordPress plugin before 4.2.0 does not validate the destination of a user-supplied redirect, allowing unauthenticated attackers to craft links that redirect visitors to arbitrary external websites for phishing or malware distribution.",
+      "last_modified": "2026-12-20T08:15:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110028"
     },
     {
-      "cve_id": "CVE-2026-119000",
-      "asset_id": "CVE-2026-119000",
+      "cve_id": "CVE-2026-121487",
+      "asset_id": "CVE-2026-121487",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1159,13 +1159,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "DoS vulnerability in the image codec module.\u00a0Impact: Successful exploitation of this vulnerability may affect availability.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119000"
+      "description": "The Ninja Job Board WordPress plugin before 2.0.0 does not have CSRF checks in its administrative actions, which could allow attackers to make logged in admins permanently delete, overwrite or publish arbitrary posts and pages, as well as change Ninja Job Board WordPress plugin before 2.0.0 forms, applications and settings, via a CSRF attack.",
+      "last_modified": "2026-12-20T08:15:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121487"
     },
     {
-      "cve_id": "CVE-2026-119002",
-      "asset_id": "CVE-2026-119002",
+      "cve_id": "CVE-2026-124640",
+      "asset_id": "CVE-2026-124640",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1178,13 +1178,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "OOB read vulnerability in the image processing module.\u00a0Impact: Successful exploitation of this vulnerability may affect service confidentiality.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119002"
+      "description": "The Backup and Staging by WP Time Capsule WordPress plugin before 1.22.30 does not escape the database connection details it writes into a PHP configuration file generated by a restore helper it copies into the web root during a restore, and that helper requires no authentication, allowing unauthenticated attackers who can make the site connect to a database server they control to execute arbitrary code on sites where a restore has been performed.",
+      "last_modified": "2026-12-20T08:15:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124640"
     },
     {
-      "cve_id": "CVE-2026-119003",
-      "asset_id": "CVE-2026-119003",
+      "cve_id": "CVE-2026-126620",
+      "asset_id": "CVE-2026-126620",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1197,13 +1197,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "OOB read vulnerability in the image processing module.\u00a0Impact: Successful exploitation of this vulnerability may affect service confidentiality.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119003"
+      "description": "The Duplicate Post WordPress plugin before 1.5.9 does not properly escape the title of an original post when showing a reference to it on its duplicates, allowing users with the Contributor role and above to perform Stored Cross-Site Scripting attacks against administrators who duplicate their post.",
+      "last_modified": "2026-12-20T08:15:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126620"
     },
     {
-      "cve_id": "CVE-2026-119006",
-      "asset_id": "CVE-2026-119006",
+      "cve_id": "CVE-2026-105395",
+      "asset_id": "CVE-2026-105395",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1216,13 +1216,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Permission control vulnerability in the network management module.\u00a0Impact: Successful exploitation of this vulnerability may affect availability.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119006"
+      "description": "The Asset CleanUp: Page Speed Booster WordPress plugin before 1.4.0.7 does not prevent user-submitted content from containing an internal marker string that it later searches for and strips from the whole rendered page, allowing unauthenticated users to remove legitimate page content for all visitors.",
+      "last_modified": "2026-12-20T08:15:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105395"
     },
     {
-      "cve_id": "CVE-2026-119007",
-      "asset_id": "CVE-2026-119007",
+      "cve_id": "CVE-2026-152500",
+      "asset_id": "CVE-2026-152500",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1235,13 +1235,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Race condition vulnerability in the location service module.\u00a0Impact: Successful exploitation of this vulnerability will affect availability.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119007"
+      "description": "Insertion of Sensitive Information into Externally-Accessible File or Directory vulnerability in Pepro Dev. Group PeproDev Ultimate Invoice pepro-ultimate-invoice allows Retrieve Embedded Sensitive Data.This issue affects PeproDev Ultimate Invoice: from n/a before 3.2.56.",
+      "last_modified": "2026-12-20T08:01:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152500"
     },
     {
-      "cve_id": "CVE-2026-119011",
-      "asset_id": "CVE-2026-119011",
+      "cve_id": "CVE-2026-152494",
+      "asset_id": "CVE-2026-152494",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1254,13 +1254,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "DoS vulnerability in the DSoftBus module.\u00a0Impact: Successful exploitation of this vulnerability will affect availability.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119011"
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WP Smart Widgets Better Post & Filter Widgets for Elementor better-post-filter-widgets-for-elementor allows Code Injection.This issue affects Better Post & Filter Widgets for Elementor: from n/a before 1.9.5.",
+      "last_modified": "2026-12-20T08:00:38Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152494"
     },
     {
-      "cve_id": "CVE-2026-119012",
-      "asset_id": "CVE-2026-119012",
+      "cve_id": "CVE-2026-155985",
+      "asset_id": "CVE-2026-155985",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1273,13 +1273,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Vulnerability of improper authentication in the DSoftBus module.\u00a0Impact: Successful exploitation of this vulnerability will affect availability.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119012"
+      "description": "A vulnerability was detected in Siping Jiuzhou Yitong Technology CmsEasy 7.7.7/7.7.8.0. This issue affects the function listscreening_action of the file lib/default/archive_act.php of the component Archive List Screening Handler. The manipulation of the argument Category results in sql injection. The attack can be launched remotely. The patch is identified as 859df648bcb8c406aeaf1f5f8e30fb05c5d6a89e. It is advisable to implement a patch to correct this issue. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "last_modified": "2026-12-20T08:00:14Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155985"
     },
     {
-      "cve_id": "CVE-2026-81077",
-      "asset_id": "CVE-2026-81077",
+      "cve_id": "CVE-2026-139236",
+      "asset_id": "CVE-2026-139236",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1292,13 +1292,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Incorrect Authorization vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Unauthorized access.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81077"
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nibmveth: wait for in-flight transmits in ibmveth_close()\n\nibmveth_close() frees the TX buffers after netif_tx_stop_all_queues(),\nwhich does not wait for an ibmveth_start_xmit() already running on\nanother CPU. That transmit can copy into a freed buffer and hand PHYP\na stale DMA address.\n\nMTU, csum/TSO and buffer pool changes call ibmveth_close() directly\nwhile traffic flows. ifdown and the reset work go through dev_close(),\nwhich waits for running transmits only when the qdisc has an enqueue\nfunction, so with noqueue they race the same way.\n\nUse netif_tx_disable(), which waits for running transmits.\n\nFound in review of the ibmveth multi-queue RX series and confirmed by\ncode inspection; the race was not reproduced. Tested on a POWER10 LPAR\nwith MTU changes during a ping flood, with no warnings. No kernel\nselftests cover ibmveth.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139236"
     },
     {
-      "cve_id": "CVE-2026-145400",
-      "asset_id": "CVE-2026-145400",
+      "cve_id": "CVE-2027-20593",
+      "asset_id": "CVE-2027-20593",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1311,13 +1311,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing a maliciously crafted media file may lead to disclosure of process memory.",
-      "last_modified": "2026-12-19T23:00:12Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145400"
+      "description": "In wlan, there is a possible permission bypass due to a missing permission check. This could lead to remote (proximal/adjacent) escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00560215; Issue ID: MSV-14607.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2027-20593"
     },
     {
-      "cve_id": "CVE-2026-118998",
-      "asset_id": "CVE-2026-118998",
+      "cve_id": "CVE-2026-105201",
+      "asset_id": "CVE-2026-105201",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1330,13 +1330,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Permission control vulnerability in the Gallery module.\u00a0Impact: Successful exploitation of this vulnerability may affect service confidentiality.",
-      "last_modified": "2026-12-19T22:45:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118998"
+      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0 does not sanitise or escape a transaction field submitted through its accounting REST API before storing it and rendering it back in the accounting views, allowing users with the ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0's Accounting Manager role to inject arbitrary web scripts that execute when any user, including an administrator, opens the affected transaction.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105201"
     },
     {
-      "cve_id": "CVE-2026-118999",
-      "asset_id": "CVE-2026-118999",
+      "cve_id": "CVE-2026-107236",
+      "asset_id": "CVE-2026-107236",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1349,13 +1349,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Permission control vulnerability in the theme setting module.\u00a0Impact: Successful exploitation of this vulnerability may affect service confidentiality.",
-      "last_modified": "2026-12-19T22:45:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118999"
+      "description": "The Backup and Staging by WP Time Capsule WordPress plugin before 1.22.30 does not prevent unauthenticated access to a restore helper it copies into the web root during a restore, and it builds a PHP configuration file from unsanitised request input which it then includes, allowing unauthenticated attackers to execute arbitrary code on sites where a restore has been performed.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107236"
     },
     {
-      "cve_id": "CVE-2026-119005",
-      "asset_id": "CVE-2026-119005",
+      "cve_id": "CVE-2026-107499",
+      "asset_id": "CVE-2026-107499",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1368,13 +1368,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Permission control vulnerability in the Settings module.\u00a0Impact: Successful exploitation of this vulnerability may affect availability.",
-      "last_modified": "2026-12-19T22:45:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119005"
+      "description": "The Drag and Drop Multiple File Upload for Contact Form 7 WordPress plugin before 1.4.2 does not adequately restrict the file types that can be uploaded through one of its upload modes, relying on an incomplete blacklist of file extensions, which makes it possible for unauthenticated attackers to upload a file that the browser renders as active content from the site's own origin, leading to Stored Cross-Site Scripting that executes in the session of a logged-in user, such as an administrator, who opens it.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107499"
     },
     {
-      "cve_id": "CVE-2026-119009",
-      "asset_id": "CVE-2026-119009",
+      "cve_id": "CVE-2026-107741",
+      "asset_id": "CVE-2026-107741",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1387,13 +1387,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "OOB read vulnerability in the file preview module.\u00a0Impact: Successful exploitation of this vulnerability may affect service confidentiality.",
-      "last_modified": "2026-12-19T22:45:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119009"
+      "description": "The Search & Replace WordPress plugin before 3.2.5 does not verify the origin of the database backup files it serves for download and names them identically for every site of a multisite network, allowing an administrator of one subsite to download another site's database backup, including the password hashes of all network users.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107741"
     },
     {
-      "cve_id": "CVE-2026-125615",
-      "asset_id": "CVE-2026-125615",
+      "cve_id": "CVE-2026-110027",
+      "asset_id": "CVE-2026-110027",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1406,13 +1406,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Movable Type and PowerCMS contain an OS command injection vulnerability. If a remote unauthenticated attacker sends a specially crafted request to mt-wizard.cgi, an arbitrary OS command may be executed.",
-      "last_modified": "2026-12-19T22:45:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
+      "description": "The Testimonial Slider WordPress plugin before 1.3.4 does not validate a nonce when importing its settings and does not sanitise or escape the imported values, which could allow attackers to make a logged-in administrator import crafted settings through a forged request, leading to Stored XSS that executes in the administrator's session and for site visitors.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110027"
     },
     {
-      "cve_id": "CVE-2026-145398",
-      "asset_id": "CVE-2026-145398",
+      "cve_id": "CVE-2026-111969",
+      "asset_id": "CVE-2026-111969",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1425,13 +1425,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing maliciously crafted web content may result in the disclosure of process memory.",
-      "last_modified": "2026-12-19T22:45:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145398"
+      "description": "The Pricing Table WordPress Plugin  WordPress plugin before 4.1.4 does not sanitise and escape some of its data before outputting it back in a page, which could allow users with the Contributor role and above to perform Stored Cross-Site Scripting attacks even when the unfiltered_html capability is disallowed (for example in multisite setups).",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111969"
     },
     {
-      "cve_id": "CVE-2026-150191",
-      "asset_id": "CVE-2026-150191",
+      "cve_id": "CVE-2026-111970",
+      "asset_id": "CVE-2026-111970",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1444,13 +1444,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "`wolfSSL_X509_verify_cert()` loads each candidate issuer as a temporary CA and then checks the link against every CA still loaded. A stale temporary CA lets a forged leaf verify under a real intermediate and a trusted root. This is `OPENSSL_EXTRA` only (--enable-opensslextra, --enable-opensslall, or --enable-all) and only if making calls directly to `wolfSSL_X509_verify_cert()`. The native TLS/DTLS handshake path is not affected.",
-      "last_modified": "2026-12-19T22:45:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150191"
+      "description": "The Pricing Table WordPress Plugin  WordPress plugin before 4.1.4 does not sanitise and escape some of its pricing table block attributes before outputting them, which could allow users with a role as low as contributor to perform Stored Cross-Site Scripting attacks against high-privilege users such as admins.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111970"
     },
     {
-      "cve_id": "CVE-2026-81071",
-      "asset_id": "CVE-2026-81071",
+      "cve_id": "CVE-2026-112220",
+      "asset_id": "CVE-2026-112220",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1463,13 +1463,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Missing Authorization vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Unauthorized access.",
-      "last_modified": "2026-12-19T22:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81071"
+      "description": "The Elementor Agent Ready Website Builder WordPress plugin before 4.4.1 does not properly sanitize attacker-controlled data carried in a specially crafted link that can be placed in a comment before passing it to a client-side markup-insertion routine, allowing unauthenticated users to store a payload that executes arbitrary JavaScript in the browser of any visitor who views the page and clicks the link once the comment is publicly visible.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112220"
     },
     {
-      "cve_id": "CVE-2026-81075",
-      "asset_id": "CVE-2026-81075",
+      "cve_id": "CVE-2026-112229",
+      "asset_id": "CVE-2026-112229",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1482,13 +1482,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Server-Side Request Forgery (SSRF) vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Server-side request forgery.",
-      "last_modified": "2026-12-19T22:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81075"
+      "description": "The Popup Builder  WordPress plugin before 4.4.7 does not escape a user-supplied value before reflecting it into an HTML attribute in the popup editor, and its own output filter permits event-handler attributes, allowing unauthenticated attackers to execute arbitrary JavaScript in the session of a logged-in user who is tricked into opening a crafted link, leading to full site takeover when that user is an administrator.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112229"
     },
     {
-      "cve_id": "CVE-2026-81076",
-      "asset_id": "CVE-2026-81076",
+      "cve_id": "CVE-2026-137637",
+      "asset_id": "CVE-2026-137637",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1501,13 +1501,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Missing Authentication for Critical Function vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Remote execution.",
-      "last_modified": "2026-12-19T22:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81076"
+      "description": "The Redux Framework WordPress plugin before 4.5.20 does not restrict how a post meta entry used by its metaboxes extension is unserialized, which could allow users with the Contributor role and above to inject arbitrary PHP objects on sites where Redux metaboxes are declared. No POP chain is present in the Redux Framework WordPress plugin before 4.5.20 itself, so impact depends on gadget classes provided by other installed software.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137637"
     },
     {
-      "cve_id": "CVE-2026-81079",
-      "asset_id": "CVE-2026-81079",
+      "cve_id": "CVE-2026-137775",
+      "asset_id": "CVE-2026-137775",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1520,13 +1520,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of CRLF Sequences in HTTP Headers ('HTTP Request/Response Splitting') vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Unauthorized access.",
-      "last_modified": "2026-12-19T22:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81079"
+      "description": "The Device Detector WordPress plugin before 4.7.1 does not properly escape a parameter before using it in an SQL statement, leading to an SQL injection exploitable by high privilege users such as admin.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137775"
     },
     {
-      "cve_id": "CVE-2026-156001",
-      "asset_id": "CVE-2026-156001",
+      "cve_id": "CVE-2026-137776",
+      "asset_id": "CVE-2026-137776",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1539,13 +1539,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Source review identified limited cross-namespace access and resource-integrity concerns in Secure Sign Operator. Tenant-controlled component references can copy trust and identity configuration from other namespaces into tenant-readable objects, or cause writes to shared Trillian databases. Additional paths can delete named cluster RBAC objects or create monitoring resources beyond the tenant's direct authority.",
-      "last_modified": "2026-12-19T22:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156001"
+      "description": "The Yoco Payments WordPress plugin before 3.10.1 does not perform any authorization check before returning the contents of its payment gateway log files, allowing unauthenticated users who obtain a log file's name to read the debug data it contains.",
+      "last_modified": "2026-12-20T08:00:05Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137776"
     },
     {
-      "cve_id": "CVE-2026-156000",
-      "asset_id": "CVE-2026-156000",
+      "cve_id": "CVE-2026-114430",
+      "asset_id": "CVE-2026-114430",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1558,13 +1558,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Source review identified potential privileged configuration injection in Policy Controller Operator. A PolicyController specification is passed into a Helm installation that can influence images, RBAC and admission-webhook configuration. A user able to edit an accepted resource may cause actions beyond their own authority, but the reviewed installation has a fail-closed webhook restricting resource creation to a fixed namespace.",
-      "last_modified": "2026-12-19T22:30:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156000"
+      "description": "The Enable Media Replace WordPress plugin before 5.0.1 does not confine the destination directory when replacing a media file to the current site's upload directory, validating the chosen path with a string-prefix comparison instead of a directory-boundary check, so on a multisite network an authenticated user with upload access on one subsite can write files into another subsite's upload directory. On single-site it requires a pre-existing sibling directory alongside the uploads directory.",
+      "last_modified": "2026-12-20T08:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114430"
     },
     {
-      "cve_id": "CVE-2026-148956",
-      "asset_id": "CVE-2026-148956",
+      "cve_id": "CVE-2026-115240",
+      "asset_id": "CVE-2026-115240",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1577,13 +1577,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
-      "last_modified": "2026-12-19T22:18:58Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148956"
+      "description": "The WP Roster WordPress plugin before 2.35 does not perform any capability or nonce checks on an unauthenticated action, allowing unauthenticated users to create a new low-privileged WordPress account (bypassing the site's registration setting) and write arbitrary metadata to that account.",
+      "last_modified": "2026-12-20T08:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115240"
     },
     {
-      "cve_id": "CVE-2026-117592",
-      "asset_id": "CVE-2026-117592",
+      "cve_id": "CVE-2026-115258",
+      "asset_id": "CVE-2026-115258",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1596,13 +1596,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
-      "last_modified": "2026-12-19T22:18:58Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-117592"
+      "description": "The Chat AI with Dispatcher WordPress plugin before 2.3 does not properly validate a user-supplied file path before deleting the referenced file, allowing unauthenticated users to delete arbitrary files on the server, which can lead to denial of service or, by removing core configuration files, a full site takeover. This requires the Chat AI with Dispatcher WordPress plugin before 2.3's public chat widget to be active.",
+      "last_modified": "2026-12-20T08:00:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115258"
     },
     {
-      "cve_id": "CVE-2026-103477",
-      "asset_id": "CVE-2026-103477",
+      "cve_id": "CVE-2026-155984",
+      "asset_id": "CVE-2026-155984",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1615,13 +1615,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
-      "last_modified": "2026-12-19T22:18:58Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103477"
+      "description": "A security vulnerability has been detected in TRENDnet TEW-921DAP 2.18B03. This vulnerability affects unknown code of the file /www/cgi/ssi. The manipulation leads to missing authentication. The attack can be initiated remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "last_modified": "2026-12-20T07:45:07Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155984"
     },
     {
-      "cve_id": "CVE-2026-147710",
-      "asset_id": "CVE-2026-147710",
+      "cve_id": "CVE-2026-114411",
+      "asset_id": "CVE-2026-114411",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1634,13 +1634,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
-      "last_modified": "2026-12-19T22:18:58Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147710"
+      "description": "The ShortPixel Image Optimizer  WordPress plugin before 6.6.2 does not properly escape values when rewriting page output for its CDN delivery feature, allowing an unauthenticated user to store a comment author URL and name that is turned into executing JavaScript on any front-end page that renders the stored comment, running in the session of whoever views it, including an administrator.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114411"
     },
     {
-      "cve_id": "CVE-2026-81070",
-      "asset_id": "CVE-2026-81070",
+      "cve_id": "CVE-2026-115234",
+      "asset_id": "CVE-2026-115234",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1653,13 +1653,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Authentication vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Elevation of privileges and Information exposure.",
-      "last_modified": "2026-12-19T22:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81070"
+      "description": "The User Forms WordPress plugin before 1.3 does not properly restrict which account data can be set during its unauthenticated registration process, allowing an attacker to register an account and simultaneously grant it the administrator role, leading to a full site takeover.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115234"
     },
     {
-      "cve_id": "CVE-2026-81072",
-      "asset_id": "CVE-2026-81072",
+      "cve_id": "CVE-2026-121634",
+      "asset_id": "CVE-2026-121634",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1672,13 +1672,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Denial of service and Information exposure.",
-      "last_modified": "2026-12-19T22:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81072"
+      "description": "The Send PDF for Contact Form 7 WordPress plugin before 1.0.3.12 does not sanitise a value submitted with Contact Form 7 forms before using it to build the path of the PDF and CSV files it generates, which could allow unauthenticated attackers to write or overwrite PDF and CSV files in any directory the web server can write to.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121634"
     },
     {
-      "cve_id": "CVE-2026-81073",
-      "asset_id": "CVE-2026-81073",
+      "cve_id": "CVE-2026-121859",
+      "asset_id": "CVE-2026-121859",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1691,13 +1691,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Formula Elements in a CSV File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Command execution.",
-      "last_modified": "2026-12-19T22:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81073"
+      "description": "The Event Tickets with Ticket Scanner WordPress plugin before 3.5.0 does not sanitise and escape per-ticket attendee details supplied during checkout before displaying them on the public ticket page, the ticket scanner and the admin ticket view, allowing unauthenticated users to perform Stored Cross-Site Scripting attacks against administrators and ticket holders.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121859"
     },
     {
-      "cve_id": "CVE-2026-81074",
-      "asset_id": "CVE-2026-81074",
+      "cve_id": "CVE-2026-121867",
+      "asset_id": "CVE-2026-121867",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1710,13 +1710,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Use After Free vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Denial of service.",
-      "last_modified": "2026-12-19T22:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81074"
+      "description": "The GIGA Slider WordPress plugin before 1.0.1 does not check authorization on, sanitise, or escape the video slide thumbnail URLs it accepts from any visitor, allowing unauthenticated attackers to store arbitrary JavaScript in a slider that executes for every visitor viewing it, including administrators.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121867"
     },
     {
-      "cve_id": "CVE-2026-156120",
-      "asset_id": "CVE-2026-156120",
+      "cve_id": "CVE-2026-123048",
+      "asset_id": "CVE-2026-123048",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1729,13 +1729,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Snipe-IT before 8.8.1 contains a mass assignment vulnerability that allows users with assets.edit permission to forge the completed_by audit field on maintenance records. Attackers can supply any user id in the PATCH request body to falsely attribute maintenance completion to other users, such as administrators, undermining audit trail integrity.",
-      "last_modified": "2026-12-19T22:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156120"
+      "description": "The Webcake  WordPress plugin before 1.3 does not properly restrict access to one of its page-management endpoints, relying only on a loose comparison of an attacker-supplied API key, allowing unauthenticated users to create, delete and replace published pages and to store arbitrary JavaScript that executes in the sessions of visitors and administrators.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123048"
     },
     {
-      "cve_id": "CVE-2026-156077",
-      "asset_id": "CVE-2026-156077",
+      "cve_id": "CVE-2026-123137",
+      "asset_id": "CVE-2026-123137",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1748,13 +1748,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "SiYuan before 3.9.0 contains an information disclosure vulnerability in the Publish Service where attribute view backlink results include IDs of database mirrors without checking each mirror's publish access. Publish readers can query attribute view backlinks to obtain the IDs of database mirrors they are not permitted to access.",
-      "last_modified": "2026-12-19T22:15:03Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156077"
+      "description": "The GemBooking  WordPress plugin before 2.0.0 does not restrict which user accounts a team member can edit when its Staff & Permissions add-on is enabled, allowing staff users to change the email address of any user, including administrators, and take over their account through a password reset.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123137"
     },
     {
-      "cve_id": "CVE-2026-125962",
-      "asset_id": "CVE-2026-125962",
+      "cve_id": "CVE-2026-124641",
+      "asset_id": "CVE-2026-124641",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1767,13 +1767,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw was found in the OAuth consent page of Red Hat Quay. Application names are rendered into a page that bootstraps AngularJS without being marked non-bindable, so a crafted application name is evaluated as an AngularJS expression. An organization administrator can store a name that executes script in the session of any user who opens the consent page, including co-administrators and superusers, which can lead to session compromise.",
-      "last_modified": "2026-12-19T22:12:57Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125962"
+      "description": "The Backup and Staging by WP Time Capsule WordPress plugin before 1.22.30 does not perform authorization and CSRF checks on one of its AJAX actions, allowing any authenticated user, such as a subscriber, to cancel an update that an administrator has queued to run after a backup.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124641"
     },
     {
-      "cve_id": "CVE-2026-125931",
-      "asset_id": "CVE-2026-125931",
+      "cve_id": "CVE-2026-124826",
+      "asset_id": "CVE-2026-124826",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1786,13 +1786,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw was found in Red Hat Quay. The OAuth application authorization endpoint does not compare the scope requested for a new token with the scopes of the credential used to authorize the application. An attacker holding a token of limited scope can obtain a token with any scope its user can approve, escalating a read only credential to repository, organization or user administration.",
-      "last_modified": "2026-12-19T22:12:50Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125931"
+      "description": "The GoUrl Bitcoin Payment Gateway & Paid Downloads & Membership WordPress plugin before 1.6.7 does not properly sanitise and escape parameters before using them in SQL queries on several of its admin list pages, allowing users with the administrator role, including administrators of individual sites on a multisite network, to perform SQL injection attacks and read network-wide data such as the super admin's password hash.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124826"
     },
     {
-      "cve_id": "CVE-2026-125930",
-      "asset_id": "CVE-2026-125930",
+      "cve_id": "CVE-2026-127001",
+      "asset_id": "CVE-2026-127001",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1805,13 +1805,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw was found in the legacy v1 API of Red Hat Quay. A signed grant issued by the v1 API carries the full rights of the account named in it, regardless of the scope of the credential used to obtain it. A credential of any scope, such as an OAuth token with read only access, can therefore be used to read private repository metadata and to set the account password, leading to account takeover.",
-      "last_modified": "2026-12-19T22:12:42Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125930"
+      "description": "The Court Reservation  WordPress plugin before 1.12.5 does not properly sanitize and escape a parameter before using it in a SQL statement, allowing unauthenticated users to perform SQL injection attacks and read arbitrary data from the database.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127001"
     },
     {
-      "cve_id": "CVE-2026-125929",
-      "asset_id": "CVE-2026-125929",
+      "cve_id": "CVE-2026-127049",
+      "asset_id": "CVE-2026-127049",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1824,13 +1824,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw was found in the upstream proxy of Red Hat Quay. When proxy cache is enabled, the proxy forwards the browsing user's cookies, including the session cookie, to the upstream configured by an organization administrator, and returns the upstream's response headers and body on the registry origin. An attacker who controls an upstream can obtain a user's session, or run script in that user's session, when the user opens a crafted link.",
-      "last_modified": "2026-12-19T22:12:35Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125929"
+      "description": "The Library Viewer WordPress plugin before 3.3.2 does not prevent path traversal in its front-end file viewer, allowing unauthenticated users to download arbitrary files from the server, including files outside the WordPress directory, when the viewer is in use on a page. Files whose names contain .php or .ini are refused by default.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127049"
     },
     {
-      "cve_id": "CVE-2026-125928",
-      "asset_id": "CVE-2026-125928",
+      "cve_id": "CVE-2026-128900",
+      "asset_id": "CVE-2026-128900",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1843,13 +1843,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw was found in the legacy v1 API of Red Hat Quay. Image identifiers supplied in a request body are resolved to a manifest without checking that the manifest belongs to the repository named in the request. A user with write access to any repository can create or move tags in another repository, and a user with read access to any repository can read another repository's v1 image metadata.",
-      "last_modified": "2026-12-19T22:12:29Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125928"
+      "description": "The Photo & Video Reviews for WooCommerce \u2014 PVR Media Reviews WordPress plugin before 1.3.8 does not properly validate the type of files uploaded with reviews, allowing unauthenticated users to upload arbitrary files, including PHP files, and achieve remote code execution.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128900"
     },
     {
-      "cve_id": "CVE-2026-85472",
-      "asset_id": "CVE-2026-85472",
+      "cve_id": "CVE-2026-129439",
+      "asset_id": "CVE-2026-129439",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1862,13 +1862,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw was found in Quay. The proxy-cache client and repository mirror worker do not properly validate the WWW-Authenticate realm Uniform Resource Locator (URL) provided by an upstream registry. A remote attacker, by controlling or compromising an upstream registry, could redirect token requests to arbitrary internal network endpoints. This could lead to Server-Side Request Forgery (SSRF), allowing the attacker to bypass network restrictions and disclose user-stored registry credentials.",
-      "last_modified": "2026-12-19T22:11:49Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85472"
+      "description": "The WP SAML Auth WordPress plugin before 2.3.5 does not ensure the signature validated on a SAML response covers the element the user identity is read from, allowing unauthenticated attackers to forge a response via signature wrapping and log in as any user, including administrators, when they can supply a single artifact signed by the configured identity provider.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129439"
     },
     {
-      "cve_id": "CVE-2026-85470",
-      "asset_id": "CVE-2026-85470",
+      "cve_id": "CVE-2026-130887",
+      "asset_id": "CVE-2026-130887",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1881,13 +1881,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw was found in quay/quay-builder-qemu. The entrypoint script incorrectly enables shell xtrace (`set -x`), which causes sensitive user data, including SSH keys and registry pull secrets, to be written to container logs. A local attacker with `pods/log` or node filesystem access could obtain this information. This vulnerability leads to unauthorized information disclosure.",
-      "last_modified": "2026-12-19T22:11:44Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85470"
+      "description": "The Redirection for Contact Form 7 WordPress plugin before 3.2.19 does not verify that a post being deleted through one of its action-management requests belongs to the Redirection for Contact Form 7 WordPress plugin before 3.2.19, allowing users with the Editor role and above to trash any post on the site, including content types they are not otherwise permitted to delete such as navigation menus and global styles.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130887"
     },
     {
-      "cve_id": "CVE-2026-85466",
-      "asset_id": "CVE-2026-85466",
+      "cve_id": "CVE-2026-132076",
+      "asset_id": "CVE-2026-132076",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1900,9 +1900,9 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A flaw was found in quay-bridge-operator. A low-privileged tenant can exploit this by manipulating a Build object's annotation. This manipulation allows the operator to create an ImageStreamImport in a victim namespace, overwriting the victim's ImageStreamTag with an attacker-controlled image. This leads to a cross-tenant supply-chain compromise, where other deployments or builds referencing the overwritten tag will pull and run the malicious image.",
-      "last_modified": "2026-12-19T22:11:34Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85466"
+      "description": "The JetHost Total Care  WordPress plugin before 2.5.2 does not properly sanitise and escape some of its settings before writing them to the wp-config.php file, allowing users with the administrator role on a site of a multisite network to inject arbitrary PHP code that is executed across the whole network.",
+      "last_modified": "2026-12-20T07:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132076"
     }
   ]
 }
