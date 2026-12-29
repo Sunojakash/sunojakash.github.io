@@ -1,12 +1,12 @@
 {
-  "last_updated": "2026-12-28T22:51:22.057517+00:00",
+  "last_updated": "2026-12-29T07:32:50.314870+00:00",
   "source": "OpenCVE API v2",
   "asset_count": 100,
   "vulnerable_asset_count": 100,
   "findings": [
     {
-      "cve_id": "CVE-2026-155544",
-      "asset_id": "CVE-2026-155544",
+      "cve_id": "CVE-2026-161408",
+      "asset_id": "CVE-2026-161408",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -19,13 +19,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Provider versions before 3.107 for Perl allow reading files outside INCLUDE_PATH on Windows and Cygwin via backslash parent-directory elements in a template name.\n\nTemplate::Provider loads and compiles templates for Template Toolkit.\n\nWith the RELATIVE option off, the default, fetch() and load() refuse a template name containing ../ but treat a backslash as an ordinary character. On Windows and Cygwin a name such as ..\\secret.txt passes that check and is joined to an INCLUDE_PATH directory as a path to its parent.\n\nAn attacker who controls a template name can read files outside INCLUDE_PATH through INSERT, or have them processed as templates through process(), INCLUDE, PROCESS or WRAPPER.",
-      "last_modified": "2026-12-28T21:41:38Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155544"
+      "description": "Koillection before 1.9.0 allows stored cross-site scripting (XSS) in lightbox captions on shared item and signature pages. An authenticated user can store HTML in a datum label or an item name. Koillection writes that value into the data-sub-html attribute of lightbox anchors, which Twig escapes for the attribute context, but lightGallery reads the decoded attribute value and inserts the caption as HTML with .html(subHtml). When a visitor opens the gallery on the shared page, including an anonymous visitor or an administrator, attacker-controlled JavaScript executes in the Koillection origin. With an authenticated victim, the script can read CSRF tokens, change the victim's password, and, for an administrator, take over the instance. No CSP is set on application pages. This is fixed in Koillection 1.9.0 by escaping the caption values.",
+      "last_modified": "2026-12-29T06:30:17Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161408"
     },
     {
-      "cve_id": "CVE-2026-155543",
-      "asset_id": "CVE-2026-155543",
+      "cve_id": "CVE-2026-161409",
+      "asset_id": "CVE-2026-161409",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -38,13 +38,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Stash::Context versions before 3.107 for Perl allow request data to call class methods and run Perl by assigning to a member of a string.\n\nTemplate::Stash::Context is an experimental stash, selected with the STASH option, that lets templates choose list or scalar context.\n\n_assign() treats any value that is not a hash or a list as an object, a plain string included. An assignment to a member of a string therefore calls that member as a class method of the package the string names, with the assigned value as its argument. Where request data supplies the string, the member name and the assigned value, it chooses the class, the method and the argument.\n\nA remote user can call Template::Document->new() and run arbitrary Perl with EVAL_PERL disabled.",
-      "last_modified": "2026-12-28T21:41:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155543"
+      "description": "Koillection before 1.9.0 allows server-side request forgery (SSRF) through redirects in the browser-based item scraper. The URL guard validates only the URL submitted by the user. Redirects and navigations are handled by ScrapingBrowser::forward(), which checks only the URL scheme and performs the request with the container-injected HTTP client instead of the NoPrivateNetworkHttpClient the class creates by default (the injected client is http_client.uri_template). A public URL returning a 302 redirect to an internal address, such as the http://127.0.0.1:2019/config/ URL, causes the server to fetch the internal service and return its response body in the scraped data. Any authenticated user can read internal HTTP services reachable from the server, including cloud metadata and internal admin APIs, bypassing a redirect patch in 1.8.6. SSRF is fixed in 1.9.0 by wrapping the injected HTTP client in NoPrivateNetworkHttpClient.",
+      "last_modified": "2026-12-29T06:30:17Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161409"
     },
     {
-      "cve_id": "CVE-2026-161273",
-      "asset_id": "CVE-2026-161273",
+      "cve_id": "CVE-2026-149248",
+      "asset_id": "CVE-2026-149248",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -57,13 +57,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.9, self-hosted deployments that do not explicitly configure JavaScript security allowlists permit server-side JavaScript, including user-defined functions, to access files, environment variables, startup options, and outbound network endpoints with the arangod process's permissions. An authenticated user able to register user-defined functions can expose secrets, modify files, or make server-side requests, while managed AMP deployments are not affected. This issue is fixed in version 3.12.9.",
-      "last_modified": "2026-12-28T21:40:53Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161273"
+      "description": "A memory corruption vulnerability in the Qt Framework QIfPagingModel and QIfFilterAndBrowseModel classes of the Qt Interface Framework module",
+      "last_modified": "2026-12-29T06:16:26Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149248"
     },
     {
-      "cve_id": "CVE-2026-155046",
-      "asset_id": "CVE-2026-155046",
+      "cve_id": "CVE-2026-132053",
+      "asset_id": "CVE-2026-132053",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -76,13 +76,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Stash::XS versions before 3.107 for Perl write below the Perl argument stack when method calls fail during a dotted variable lookup.\n\nTemplate::Stash::XS is the default XS implementation of the Template Toolkit variable store.\n\nWhen a method call made during a lookup dies and the stash treats the error as a missing method, it pops a value the failed call never left on the stack. Each such failure lowers the stack pointer by one slot. A long dotted variable over objects whose methods fail this way moves it below the start of the stack, and later pushes write there.\n\nFor long method names the error text the stash compares against is truncated before the package name, so Perl's own missing-method error from an AUTOLOAD that delegates to another object also matches.\n\nA template that looks up such a variable corrupts memory in the rendering process, which can crash it.",
-      "last_modified": "2026-12-28T21:40:37Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155046"
+      "description": "The WCFM  WordPress plugin through 1.6.3 does not verify that a product belongs to the requesting vendor before returning or updating it through its REST API, allowing any user with a vendor account to read non-public data of other vendors' products and to modify any product and reassign it to themselves.",
+      "last_modified": "2026-12-29T06:00:09Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132053"
     },
     {
-      "cve_id": "CVE-2026-155045",
-      "asset_id": "CVE-2026-155045",
+      "cve_id": "CVE-2026-132051",
+      "asset_id": "CVE-2026-132051",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -95,13 +95,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Context versions before 3.107 for Perl let a filter alias defined by one template replace the html filter in later requests.\n\nTemplate::Context is the runtime context in which templates are processed.\n\nA FILTER directive with an alias, such as FILTER html = trim, stores the alias in the context's filter cache. The cache lives as long as the Template object and is not reset between process() calls, so every later template rendered by that object gets trim wherever it uses the html filter.\n\nA template author can turn off HTML escaping in pages later rendered by the same Template object, including other users' pages, causing cross-site scripting.",
-      "last_modified": "2026-12-28T21:40:23Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155045"
+      "description": "The WCFM  WordPress plugin through 1.6.3 does not check that the user requesting a product enquiry through its REST API is the customer who submitted it or the vendor it was sent to, allowing any authenticated user, such as subscriber, to read every customer's enquiries, including private ones, along with the customer's name, email address and the reply thread.",
+      "last_modified": "2026-12-29T06:00:08Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132051"
     },
     {
-      "cve_id": "CVE-2026-118597",
-      "asset_id": "CVE-2026-118597",
+      "cve_id": "CVE-2026-132050",
+      "asset_id": "CVE-2026-132050",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -114,13 +114,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Akaunting versions 3.3.0 through 3.3.2 contain a stored cross-site scripting vulnerability in custom invoice payment terms. An authenticated Manager can save a crafted custom payment-term value. When an authorized user opens Invoice Settings for the same company, Akaunting inserts the stored value into a client-side event-handler expression, causing attacker-controlled JavaScript to execute in the victim's authenticated origin. Version 3.3.3 fixes the issue.",
-      "last_modified": "2026-12-28T21:40:14Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118597"
+      "description": "The WCFM  WordPress plugin through 1.6.3 does not check that a user is a vendor who owns the product before letting them create, modify or delete product data through its REST API, allowing any authenticated user, such as subscriber, to add or reprice variations on any vendor's products and to permanently delete arbitrary products.",
+      "last_modified": "2026-12-29T06:00:08Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132050"
     },
     {
-      "cve_id": "CVE-2026-155044",
-      "asset_id": "CVE-2026-155044",
+      "cve_id": "CVE-2026-87982",
+      "asset_id": "CVE-2026-87982",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -133,13 +133,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::VMethods versions before 3.107 for Perl expose private object members to templates via hash virtual methods.\n\nTemplate::VMethods implements the virtual methods that templates call on variables.\n\nTemplate Toolkit refuses template access to members whose names start with an underscore or a dot. The hash virtual methods, including keys, values, each and item, do not apply that rule to an object, and return its private members. Hash slices and import had the same gap.\n\nA template author can read fields an object keeps private by this convention, such as password hashes or tokens.",
-      "last_modified": "2026-12-28T21:40:06Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155044"
+      "description": "The Social Login WordPress plugin through 5.10.0 does not validate that its social login callback was initiated by the browser being logged in, allowing an attacker to force a visitor to authenticate as a WordPress account the attacker controls (Login CSRF), after which personal data the victim enters in that account is readable by the attacker from a separate session.",
+      "last_modified": "2026-12-29T06:00:08Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87982"
     },
     {
-      "cve_id": "CVE-2026-155043",
-      "asset_id": "CVE-2026-155043",
+      "cve_id": "CVE-2026-103103",
+      "asset_id": "CVE-2026-103103",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -152,13 +152,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Document versions before 3.107 for Perl allow templates to run Perl and write files with EVAL_PERL disabled via the template variable.\n\nTemplate::Document is the compiled template object, which templates see as the template variable.\n\nA template can call new() and write_perl_file() on that object. new() compiles the Perl source passed as its BLOCK argument, and write_perl_file() writes a Perl file to any path.\n\nA template author can run arbitrary Perl and write files with the permissions of the rendering process.",
-      "last_modified": "2026-12-28T21:39:48Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155043"
+      "description": "A flaw was found in shim. A local attacker with administrative privileges can exploit this vulnerability to achieve arbitrary code execution or compromise boot integrity during system startup. This issue occurs because MokManager reuses an unreset buffer size value when reading consecutive authentication variables from Unified Extensible Firmware Interface (UEFI) non-volatile storage, triggering a stack-based buffer overflow.",
+      "last_modified": "2026-12-29T05:45:47Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103103"
     },
     {
-      "cve_id": "CVE-2026-155042",
-      "asset_id": "CVE-2026-155042",
+      "cve_id": "CVE-2026-118875",
+      "asset_id": "CVE-2026-118875",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -171,13 +171,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Parser versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a single-quoted string ending in a backslash.\n\nTemplate::Parser compiles templates into Perl code.\n\nA single-quoted string in a template is copied into the generated Perl without escaping a trailing backslash. In a string such as 'a\\' the backslash escapes the closing quote in Perl, so the string runs on and the following template text is compiled as Perl code. BLOCK names, file names and CONSTANTS values were emitted with similarly incomplete escaping.\n\nAnyone who can write a template can run arbitrary Perl in the rendering process.",
-      "last_modified": "2026-12-28T21:39:29Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155042"
+      "description": "The ZTE Z80 Ultra App Center Download Service Module contains an improper access control vulnerability. Successful exploitation may affect integrity.",
+      "last_modified": "2026-12-29T05:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118875"
     },
     {
-      "cve_id": "CVE-2026-155041",
-      "asset_id": "CVE-2026-155041",
+      "cve_id": "CVE-2026-118877",
+      "asset_id": "CVE-2026-118877",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -190,13 +190,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function through package-qualified method names.\n\nTemplate::Stash stores template variables and resolves dotted variable names, calling object methods by name.\n\nBoth the Perl and the XS stash call a variable's item as a method of the object without refusing names that contain \"::\". Perl resolves such a name in the named package, so a method name such as File::Path::remove_tree calls that function with the template's arguments. Calling can() from a template also returns a code reference to a method whose name starts with an underscore, which the template can then call although the stash refuses such methods.\n\nA template author can call any function loaded in the process, such as deleting directories with File::Path.",
-      "last_modified": "2026-12-28T21:39:08Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155041"
+      "description": "ZTE Z80 Ultra has an improper privilege control vulnerability in the App Center detail page component. Successful exploitation of this vulnerability may compromise integrity.",
+      "last_modified": "2026-12-29T05:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118877"
     },
     {
-      "cve_id": "CVE-2026-155040",
-      "asset_id": "CVE-2026-155040",
+      "cve_id": "CVE-2026-156984",
+      "asset_id": "CVE-2026-156984",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -209,13 +209,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Directive versions before 3.107 for Perl allow request data to run Perl through a list value in an interpolated variable name.\n\nTemplate::Directive generates the Perl code for template directives.\n\nThe interpolated form ${name} looks up the value of name and uses it as a variable name. When that value is an array reference, the stash walks it as a variable path of names and arguments instead, so the value chooses which methods are called and with what arguments. A path through the template variable reaches the Template::Document constructor, which compiles Perl from its argument.\n\nAn attacker who can make that value a list, for example through a decoded JSON body, can call methods on template variables with chosen arguments and run Perl with EVAL_PERL disabled.",
-      "last_modified": "2026-12-28T21:38:47Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155040"
+      "description": "The debug server under /debug/ is limited to root-org SERVER_ADMIN users. The server displays a number of debug \"profile\"s.\u00a0The logs profile shows the server\u2019s in-memory log ring. It is possible to inject unsanitized html into the server's log without authenticating, such that when viewed by the user XSS occurs.",
+      "last_modified": "2026-12-29T05:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156984"
     },
     {
-      "cve_id": "CVE-2026-155039",
-      "asset_id": "CVE-2026-155039",
+      "cve_id": "CVE-2026-156986",
+      "asset_id": "CVE-2026-156986",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -228,13 +228,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Plugin::Image versions before 3.107 for Perl allow cross-site scripting via an unescaped image name in tag().\n\nTemplate::Plugin::Image gives templates access to image sizes and builds img tags.\n\ntag() writes the image name into the src attribute without HTML escaping, while other attributes are escaped. A name containing a double quote closes the attribute and can add event handlers.\n\nAn attacker who controls an image name, such as an uploaded file name, can inject script into pages that render the image with tag().",
-      "last_modified": "2026-12-28T21:38:21Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155039"
+      "description": "Velociraptor allows accessing files on the server's file store using the fs accessor. To prevent access to sensitive data\u00a0 (including other org's data), the fs accessor masks part of the filestore with a prefix filter.\u00a0 Due to incosistant case folding application it was possible to bypass this prefix filter using UTF characters. This allows read only access to usually protected areas of the filestore.",
+      "last_modified": "2026-12-29T05:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156986"
     },
     {
-      "cve_id": "CVE-2026-155037",
-      "asset_id": "CVE-2026-155037",
+      "cve_id": "CVE-2026-156987",
+      "asset_id": "CVE-2026-156987",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -247,13 +247,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::App::ttree versions before 3.107 for Perl keep the setuid bit after a failed chown with --preserve and write through destination symlinks with --link.\n\nTemplate::App::ttree is the backend of the ttree command, which processes a directory tree of templates.\n\nWith --preserve, ttree sets each file's mode after calling chown, even when the chown failed. A setuid or setgid source file then becomes a setuid or setgid file owned by the user running ttree.\n\nWith --link, ttree copies the file when the hard link fails, and the copy follows a symbolic link already present at the destination.\n\nA user who can write to the source or destination tree can obtain a setuid program owned by the user running ttree, or overwrite files that user can write.",
-      "last_modified": "2026-12-28T21:38:05Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155037"
+      "description": "Velociraptor allows for managed secrets to be shared with users. Users should not be able to see the content of the secret (e.g. URL parameters, authorization headers etc). However the http_client() plugin echos some of the errors generated by the underlying Golang library which may include the URLs actually used. This leads to leaking of some of the secret fields (like URL, GET parameters).",
+      "last_modified": "2026-12-29T05:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156987"
     },
     {
-      "cve_id": "CVE-2026-155036",
-      "asset_id": "CVE-2026-155036",
+      "cve_id": "CVE-2026-156989",
+      "asset_id": "CVE-2026-156989",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -266,13 +266,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Plugin::String versions before 3.107 for Perl allow request data passed to String() to select output filters that run code.\n\nTemplate::Plugin::String provides an object interface for string manipulation in templates.\n\nWhen the value passed to String() is a hash reference, the plugin reads it as its configuration, including the filter option that sets output filters. Request data shaped as a hash, such as a decoded JSON field, can select the evaltt, perl or redirect filter, which is applied when the string is rendered.\n\nAn attacker can run template code with access to the application's template variables, write files through redirect where OUTPUT_PATH is set, or run Perl where EVAL_PERL is enabled.",
-      "last_modified": "2026-12-28T21:37:46Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155036"
+      "description": "The\u00a0timeline_add() VQL function writes a child timeline into a notebook\u2019s super timeline. It only requires the READ_RESULTS permission, even though it is able to modify the timeline.",
+      "last_modified": "2026-12-29T05:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156989"
     },
     {
-      "cve_id": "CVE-2026-155035",
-      "asset_id": "CVE-2026-155035",
+      "cve_id": "CVE-2026-152654",
+      "asset_id": "CVE-2026-152654",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -285,13 +285,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Provider versions before 3.107 for Perl write and load compiled templates outside COMPILE_DIR via parent-directory elements in a template name.\n\nTemplate::Provider loads and compiles templates.\n\nThe compiled file name is the template's path appended to COMPILE_DIR. With ABSOLUTE or RELATIVE enabled, \"..\" elements in a template name are kept, so the compiled Perl is written to, and later loaded from, a path outside COMPILE_DIR.\n\nOn Windows, the RELATIVE check and the redirect filter's parent-directory check look only for \"/\", so names using \"..\\\" or a drive-relative \"C:x\" are not refused.\n\nAn attacker who controls a template name can make the application write compiled Perl outside COMPILE_DIR, and load and run any compiled template file found at the resulting path.",
-      "last_modified": "2026-12-28T21:37:27Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155035"
+      "description": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system.",
+      "last_modified": "2026-12-29T05:19:53Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
     },
     {
-      "cve_id": "CVE-2026-155034",
-      "asset_id": "CVE-2026-155034",
+      "cve_id": "CVE-2026-161379",
+      "asset_id": "CVE-2026-161379",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -304,13 +304,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Template::Stash::XS versions before 3.107 for Perl read freed memory when code run during a variable lookup frees the value being read.\n\nTemplate::Stash::XS is the default XS implementation of the Template Toolkit variable store.\n\nA lookup can run Perl code, such as an overloaded key object or a code reference in the stash, and that code can free the value being read. The XS stash takes a key's string before its overload code runs, and uses a hash slice's hash, the intermediate values of a dotted variable and the list join separator without holding a reference to them.\n\nReading freed or out-of-bounds memory can crash the rendering process.",
-      "last_modified": "2026-12-28T21:36:53Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155034"
+      "description": "ZTE Z80 Ultra has an improper access control vulnerability in the application center's link redirection entry. Successful exploitation may compromise confidentiality and integrity.",
+      "last_modified": "2026-12-29T05:00:07Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161379"
     },
     {
-      "cve_id": "CVE-2026-161276",
-      "asset_id": "CVE-2026-161276",
+      "cve_id": "CVE-2026-127295",
+      "asset_id": "CVE-2026-127295",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -323,13 +323,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.13, POST /_api/dump/start performs no collection authorization when the client supplies an empty shards list, and the same request accepts an unclamped prefetchCount that sizes an immediate dump-context allocation. An authenticated user with ordinary database access can allocate excessive process memory and cause denial of service without dump permission. This issue is fixed in version 3.12.13.",
-      "last_modified": "2026-12-28T21:33:58Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161276"
+      "description": "Joomla! Core - [20261115] - Core - Improper ACL checks for target categories in webservice endpoints in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - Webservice endpoints do not check the permissions of the target category when creating or editing items.",
+      "last_modified": "2026-12-29T04:54:37Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127295"
     },
     {
-      "cve_id": "CVE-2026-161274",
-      "asset_id": "CVE-2026-161274",
+      "cve_id": "CVE-2026-118873",
+      "asset_id": "CVE-2026-118873",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -342,13 +342,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.13, validation of an unauthenticated application/x-velocypack request body reads the length field of a Binary value or compact array or object before ensuring that the field fits in the supplied buffer. A truncated body can cause an out-of-bounds read of up to eight bytes before the request is rejected, although no information disclosure or crash has been demonstrated. This issue is fixed in version 3.12.13.",
-      "last_modified": "2026-12-28T21:32:54Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161274"
+      "description": "An improper access control vulnerability exists in the Market Service Module of the ZTE Z80 Ultra App Center. Successful exploitation may compromise integrity.",
+      "last_modified": "2026-12-29T04:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118873"
     },
     {
-      "cve_id": "CVE-2026-161212",
-      "asset_id": "CVE-2026-161212",
+      "cve_id": "CVE-2026-118874",
+      "asset_id": "CVE-2026-118874",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -361,13 +361,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshd in OpenSSH before 10.7 sets lower-than-expected penalties in a a certain situation where LoginGraceTime expires.",
-      "last_modified": "2026-12-28T21:30:05Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161212"
+      "description": "ZTE Z80 Ultra has an improper access control vulnerability in the card information acquisition interface. Successful exploitation of this vulnerability may compromise confidentiality.",
+      "last_modified": "2026-12-29T04:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118874"
     },
     {
-      "cve_id": "CVE-2026-161213",
-      "asset_id": "CVE-2026-161213",
+      "cve_id": "CVE-2026-118876",
+      "asset_id": "CVE-2026-118876",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -380,13 +380,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshd in OpenSSH before 10.7, when -i is used, mishandles the LoginGraceTime feature if the process is not a process group leader.",
-      "last_modified": "2026-12-28T21:30:05Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161213"
+      "description": "ZTE Z80 Ultra has an improper access control vulnerability in the application center's app recommendation feature. Successful exploitation may compromise integrity.",
+      "last_modified": "2026-12-29T04:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118876"
     },
     {
-      "cve_id": "CVE-2026-161229",
-      "asset_id": "CVE-2026-161229",
+      "cve_id": "CVE-2026-161378",
+      "asset_id": "CVE-2026-161378",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -399,13 +399,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ssh in OpenSSH before 10.7, in certain ambiguous configurations, can encounter a ControlPath multiplexing collision because of challenges in parsing the ProxyJump data format.",
-      "last_modified": "2026-12-28T21:30:05Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161229"
+      "description": "ZTE Z80 Ultra has an improper access control vulnerability in its location-related interface. Successful exploitation may compromise confidentiality.",
+      "last_modified": "2026-12-29T04:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161378"
     },
     {
-      "cve_id": "CVE-2026-161270",
-      "asset_id": "CVE-2026-161270",
+      "cve_id": "CVE-2026-156985",
+      "asset_id": "CVE-2026-156985",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -418,13 +418,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.13, an MDI or MDI-prefixed index read after a write in the same transaction does not enforce the queried index's RocksDB key range. Entries from a different MDI index on the same collection can fall outside the queried index's key range and be decoded as belonging to it, causing duplicate or incorrect results, or repeatedly seeking the same foreign key and consuming a CPU core in a query that cannot be cancelled. This issue is fixed in version 3.12.13.",
-      "last_modified": "2026-12-28T21:27:31Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161270"
+      "description": "When a child org uses a secret shared from the root org, Velociraptor returns a mutable Secret object itself. secret_modify() in the child org (allowed to the child org\u2019s SERVER_ADMIN) then edits Users and Orgs on that object, modifying the object so other orgs and users get access.",
+      "last_modified": "2026-12-29T04:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156985"
     },
     {
-      "cve_id": "CVE-2026-161269",
-      "asset_id": "CVE-2026-161269",
+      "cve_id": "CVE-2026-156988",
+      "asset_id": "CVE-2026-156988",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -437,13 +437,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. From 3.12.8 until 3.12.11, ES256 JWT folder mode trusts the token's algorithm header and can use an EC public-key PEM as an HS256 HMAC key. The affected implementation is also present on the development and 4.0 branches, while 3.12.7.2 and earlier do not support this path. A remote unauthenticated attacker who knows the public key can create a token accepted as a superuser or existing user, bypassing authentication and gaining database-wide privileges. This issue is fixed in version 3.12.11.",
-      "last_modified": "2026-12-28T21:26:39Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161269"
+      "description": "The VQL query() plugin allows a user to run a query as another user given they have the impersonation permission. By impersonating an Root org admin, a user can run some sensitive plugins like (org_create, org_delete, user_grant etc) and affect orgs outside their control.",
+      "last_modified": "2026-12-29T04:20:18Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156988"
     },
     {
-      "cve_id": "CVE-2026-161268",
-      "asset_id": "CVE-2026-161268",
+      "cve_id": "CVE-2026-161363",
+      "asset_id": "CVE-2026-161363",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -456,13 +456,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.12, Foxx management actions under /_admin/foxx/ lack an authorization check for running service JavaScript in the unrestricted internal context. An authenticated user with database read access can invoke installed service code through the affected actions; installing service code requires database write access. Code invoked in this context can read or write host files with the privileges of the arangod process and make unrestricted outbound requests. This issue is fixed in version 3.12.12.",
-      "last_modified": "2026-12-28T21:25:35Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161268"
+      "description": "Padloc before 4.4.0 contains an authorization bypass vulnerability in Controller.createOrg() and Controller.deleteOrg() that allows authenticated users to delete other accounts' vaults. Attackers can create an organization whose client-supplied vaults list references another account's vault identifier, then delete the organization to make the server delete that vault.",
+      "last_modified": "2026-12-29T04:15:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161363"
     },
     {
-      "cve_id": "CVE-2026-161271",
-      "asset_id": "CVE-2026-161271",
+      "cve_id": "CVE-2026-32187",
+      "asset_id": "CVE-2026-32187",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -475,13 +475,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshd in OpenSSH before 10.7 does not properly set a rate limit for potentially unwanted (aka \"spammy\") log data.",
-      "last_modified": "2026-12-28T21:25:28Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161271"
+      "description": "Microsoft Edge (Chromium-based) Defense in Depth Vulnerability - Rejected",
+      "last_modified": "2026-12-29T04:00:16Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32187"
     },
     {
-      "cve_id": "CVE-2026-160778",
-      "asset_id": "CVE-2026-160778",
+      "cve_id": "CVE-2026-161349",
+      "asset_id": "CVE-2026-161349",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -494,13 +494,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains a missing authorization vulnerability in the anonymous /api/kbarticle/vote endpoint, where the ticket created from negative knowledge base article feedback accepts additional actions supplied in the request and processes them with permission checks skipped. Unauthenticated attackers can exploit this on instances with the required feedback configuration to perform privileged actions without authentication.",
-      "last_modified": "2026-12-28T21:25:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160778"
+      "description": "Cua before 0.36.3 contains a command injection vulnerability in rootfs::build_ext4() that allows attackers to inject debugfs commands through newline characters in OCI tar entry paths. Attackers can publish an OCI image with crafted tar entry names that escape debugfs_quote() and inject commands into fixups.debugfs to execute host commands or read and write host files.",
+      "last_modified": "2026-12-29T03:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161349"
     },
     {
-      "cve_id": "CVE-2026-160777",
-      "asset_id": "CVE-2026-160777",
+      "cve_id": "CVE-2026-161336",
+      "asset_id": "CVE-2026-161336",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -513,13 +513,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importtype to slack causes an anonymous request to be treated as a trusted import. Unauthenticated attackers can submit nested extra_actions, including asset records with caller-defined custom fields whose sqllookup value runs arbitrary SQL as the HaloPSA database login, to create an Administrator API application, reset administrator passwords, and delete tickets.",
-      "last_modified": "2026-12-28T21:24:52Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
+      "description": "MLflow before 3.18.1 contains a server-side request forgery vulnerability that allows attackers to redirect judge requests by injecting api_base or base_url into scorer inference_params, which validation fails to reject. Attackers who can register or invoke scorers or run GenAI evaluations can make the server contact internal hosts and read response bodies returned in error messages.",
+      "last_modified": "2026-12-29T03:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161336"
     },
     {
-      "cve_id": "CVE-2026-161267",
-      "asset_id": "CVE-2026-161267",
+      "cve_id": "CVE-2026-161332",
+      "asset_id": "CVE-2026-161332",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -532,13 +532,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. From 3.10.0 until 3.12.13, a SEARCH query on a search-alias view with failOnWarning: true can reference a string-valued field not covered by an inverted index and trigger an uncaught analyzer exception during execution when the linked collection contains at least one document. A user with read access can trigger the flaw when an eligible view already exists, while creating the required collection, index, and view requires write access. The resulting std::terminate stops the arangod process and takes all hosted databases offline until restart. This issue is fixed in version 3.12.13.",
-      "last_modified": "2026-12-28T21:24:14Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161267"
+      "description": "Pingvin Share through 1.13.0 contains an insufficient session expiration vulnerability in AuthService.resetPassword() that fails to delete existing refresh tokens after a password reset. Attackers holding a victim's refresh token can keep minting access tokens through POST /api/auth/token, retaining account access after the reset.",
+      "last_modified": "2026-12-29T03:45:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161332"
     },
     {
-      "cve_id": "CVE-2026-161265",
-      "asset_id": "CVE-2026-161265",
+      "cve_id": "CVE-2026-160917",
+      "asset_id": "CVE-2026-160917",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -551,13 +551,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. From 3.12.0 until 3.12.13, encoding::lz4Uncompress<T> does not size the arangodb::basics::StringBuffer destination before LZ4_decompress_safe() processes an x-arango-lz4 HTTP response. An attacker who controls an endpoint used by SimpleHttpClient or the network path to that endpoint can cause decompressed data to be written beyond the heap allocation, resulting in process crash or memory corruption. Incoming server requests use a different buffer type and do not reach this path. This issue is fixed in version 3.12.13.",
-      "last_modified": "2026-12-28T21:22:24Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161265"
+      "description": "Net::SAML2 versions from 0.86 before 0.91 for Perl allow SAML authentication bypass via an IdP-signed element nested in a forged Assertion when part of the Response is encrypted.\n\nnew_from_xml trusts an element when a Signature anywhere in the Response references its ID and verification of that element succeeds. Verification succeeds when any signature inside the element is valid, so a forged Assertion carrying an IdP-signed element, such as in its Advice, is trusted through a second Signature the IdP never made.\n\nThe check before decryption rejects that second Signature unless it or the forged Assertion is encrypted. Decryption requires key_file, so calls without key_file are not affected.\n\nAn attacker holding any element signed by the IdP, such as their own Assertion or the IdP's signed metadata, can authenticate as any user.",
+      "last_modified": "2026-12-29T03:18:04Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160917"
     },
     {
-      "cve_id": "CVE-2026-161264",
-      "asset_id": "CVE-2026-161264",
+      "cve_id": "CVE-2026-161359",
+      "asset_id": "CVE-2026-161359",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -570,13 +570,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. From 3.12.4 until 3.12.13, when the non-default vector index is enabled, the LIMIT and OFFSET of an AQL query using APPROX_NEAR_COSINE or APPROX_NEAR_L2 directly determine config.topK without a collection-size cap or query resource accounting. A user with ordinary read access can request an excessive result buffer and exhaust memory for the shared server process. This issue is fixed in version 3.12.13.",
-      "last_modified": "2026-12-28T21:21:26Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161264"
+      "description": "Papercut SMTP 8.0.0 before 8.1.2 contains an information disclosure vulnerability that allows unauthenticated attackers to read stored SMTP passwords by querying the unauthenticated /api/logs endpoint. Attackers can trigger or wait for a Forward or Relay rule send failure, which logs the rule's SmtpPassword in clear text, exposing upstream SMTP credentials.",
+      "last_modified": "2026-12-29T03:15:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161359"
     },
     {
-      "cve_id": "CVE-2026-161262",
-      "asset_id": "CVE-2026-161262",
+      "cve_id": "CVE-2026-161358",
+      "asset_id": "CVE-2026-161358",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -589,13 +589,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. From 3.12.0 until 3.12.10, requests under /_admin/aardvark/ receive an internal superuser context before authorization. An authenticated user can use AQL-capable routes under that prefix to read, modify, or delete data in databases and collections outside the user's granted permissions. ArangoDB also identifies affected releases in the end-of-life 3.10 and 3.11 lines without specifying exact version ranges. Version 3.12.10 fixes the 3.12 release line; the affected 3.10 and 3.11 releases will not receive fixes.",
-      "last_modified": "2026-12-28T21:20:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161262"
+      "description": "DRYTRIX TimeTracker 4.21.0 before 5.23.0 contains an authorization bypass vulnerability in GPSTrackingService that loads mileage tracks by track_id without checking ownership. Authenticated attackers can call the GPS mileage point, stop, and expense routes to modify another user's track and create expenses with attacker-chosen rate_per_km.",
+      "last_modified": "2026-12-29T03:15:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161358"
     },
     {
-      "cve_id": "CVE-2026-161266",
-      "asset_id": "CVE-2026-161266",
+      "cve_id": "CVE-2026-161357",
+      "asset_id": "CVE-2026-161357",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -608,13 +608,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshd in OpenSSH before 10.7, when comparing a count value to the MaxAuthTries setting, does not consider malformed GSSAPI OIDs.",
-      "last_modified": "2026-12-28T21:20:07Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161266"
+      "description": "DRYTRIX TimeTracker 5.11.1 before 5.23.0 contains an authorization bypass vulnerability in update_client_api() that allows authenticated users to modify clients they cannot access. Attackers can send PUT or PATCH requests to /api/v1/clients/<client_id> with default write:* tokens to change client names, emails, hourly rates, and Peppol identifiers.",
+      "last_modified": "2026-12-29T03:15:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161357"
     },
     {
-      "cve_id": "CVE-2026-161259",
-      "asset_id": "CVE-2026-161259",
+      "cve_id": "CVE-2026-161356",
+      "asset_id": "CVE-2026-161356",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -627,13 +627,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. From 3.12.0 until 3.12.14, x-arango-lz4 request-body decompression can exhaust server memory before request dispatch. Releases before 3.12.13 lack a per-request decompressed-size limit, and 3.12.13 limits individual requests but not their combined decompressed memory use. Authentication is required by default; deployments that explicitly enable decompression of unauthenticated request bodies are also affected without authentication. This issue is fixed in version 3.12.14.",
-      "last_modified": "2026-12-28T21:18:38Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161259"
+      "description": "DRYTRIX TimeTracker 5.20.0 before 5.23.0 contains an authentication bypass vulnerability in the login() view of app/routes/auth.py when AUTH_METHOD is saml. Unauthenticated attackers can send POST /login with a valid username such as admin and no password to obtain an authenticated session for accounts without two-factor authentication.",
+      "last_modified": "2026-12-29T03:15:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161356"
     },
     {
-      "cve_id": "CVE-2026-161253",
-      "asset_id": "CVE-2026-161253",
+      "cve_id": "CVE-2026-161355",
+      "asset_id": "CVE-2026-161355",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -646,13 +646,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ssh-keygen in OpenSSH before 10.7 mishandles principal data in certain situations involving a comma, control character, or negated pattern.",
-      "last_modified": "2026-12-28T21:18:31Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161253"
+      "description": "Tunarr before 2026.12.1 contains an insufficiently protected credentials vulnerability that allows unauthenticated attackers to change a media source uri without supplying a new accessToken. Attackers can send PUT requests to /api/media-sources/:id to rebind Plex, Jellyfin or Emby sources to their server, capturing the stored access token.",
+      "last_modified": "2026-12-29T03:15:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161355"
     },
     {
-      "cve_id": "CVE-2026-161250",
-      "asset_id": "CVE-2026-161250",
+      "cve_id": "CVE-2026-161354",
+      "asset_id": "CVE-2026-161354",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -665,13 +665,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ssh-agent in OpenSSH before 10.7 incorrectly allows destination constraints to remain intact after a failed session-bind@openssh.com request.",
-      "last_modified": "2026-12-28T21:18:31Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161250"
+      "description": "NewsBlur before commit d11247aad9bdb1c5cf07ce0ddf1ed76863e66537 contains an authorization bypass vulnerability in starred_stories_rss_feed_tag() and folder_rss_feed() that never validates secret_token against Profile.secret_token. Unauthenticated attackers can enumerate sequential user_id values with any token to read private saved stories and folder feeds, and cached responses leak owners' secret_token values.",
+      "last_modified": "2026-12-29T03:15:02Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161354"
     },
     {
-      "cve_id": "CVE-2026-161247",
-      "asset_id": "CVE-2026-161247",
+      "cve_id": "CVE-2026-82274",
+      "asset_id": "CVE-2026-82274",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -684,13 +684,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In OpenSSH before 10.7, a recursive upload (with scp or sftp) can experience a race condition in which \"stat\" file metadata is mishandled. This occurs because LSETSTAT is not used.",
-      "last_modified": "2026-12-28T21:18:30Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161247"
+      "description": "Twenty before 2.73.0 contains an open redirect vulnerability in the OAuthPropagatorController.propagateOAuthCallback endpoint that treats the state query parameter as a redirect URL. Attackers can craft malicious requests to redirect users to arbitrary hosts while forwarding OAuth authorization codes, bypassing domain validation when IS_MULTIWORKSPACE_ENABLED is disabled.",
+      "last_modified": "2026-12-29T03:05:44Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82274"
     },
     {
-      "cve_id": "CVE-2026-161244",
-      "asset_id": "CVE-2026-161244",
+      "cve_id": "CVE-2026-160957",
+      "asset_id": "CVE-2026-160957",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -703,13 +703,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "In sftp in OpenSSH before 10.7, process_get is passed the server-expanded pathname instead of the client filename.",
-      "last_modified": "2026-12-28T21:18:30Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161244"
+      "description": "SOGo 2.0.0 before 5.12.13 contains an LDAP injection vulnerability in SoObjects/SOGo/LDAPSource.m because the SafeLDAPCriteria macro leaves filter metacharacters (, ) and * unescaped. Attackers can inject filter syntax into LDAP directory searches, including unauthenticated via password recovery regardless of the SOGoPasswordRecoveryEnabled setting, to obtain attribute information about chosen directory entries.",
+      "last_modified": "2026-12-29T03:05:43Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160957"
     },
     {
-      "cve_id": "CVE-2026-161241",
-      "asset_id": "CVE-2026-161241",
+      "cve_id": "CVE-2026-161353",
+      "asset_id": "CVE-2026-161353",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -722,13 +722,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "scp in OpenSSH before 10.7 on the Cygwin platform mishandles a backslash character in a received filename.",
-      "last_modified": "2026-12-28T21:18:30Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161241"
+      "description": "langchain4j-aideepin before 3.34.0 contains a server-side request forgery vulnerability in HttpRequestNode.onProcess() that allows authenticated users to reach internal hosts via unvalidated node URLs. Attackers can create a workflow with an HTTP Request node targeting loopback, private or link-local addresses, run it via POST /workflow/run/{wfUuid}, and read responses exposing internal services and cloud metadata.",
+      "last_modified": "2026-12-29T02:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161353"
     },
     {
-      "cve_id": "CVE-2026-161239",
-      "asset_id": "CVE-2026-161239",
+      "cve_id": "CVE-2026-161351",
+      "asset_id": "CVE-2026-161351",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -741,13 +741,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "scp in OpenSSH before 10.7, when -O is used, sometimes does not keep protocol control records intact in the case of a newline or long error message.",
-      "last_modified": "2026-12-28T21:18:30Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161239"
+      "description": "Cua before 0.36.8 contains an authorization bypass vulnerability in child_env_passthrough() of the cua-daemon crate that allows parent Spaces to evade the CHILD_ENV_DENIED denylist using percent-encoded paths. Attackers can append %3F to the method path on the /v1/spaces/{key}/env route to dispatch host-only StartSpawn or StopSpawn RPCs to descendant Spaces.",
+      "last_modified": "2026-12-29T02:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161351"
     },
     {
-      "cve_id": "CVE-2026-161238",
-      "asset_id": "CVE-2026-161238",
+      "cve_id": "CVE-2026-161350",
+      "asset_id": "CVE-2026-161350",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -760,13 +760,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "scp in OpenSSH before 10.7 mishandles ~user expansion and related escaping.",
-      "last_modified": "2026-12-28T21:18:29Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161238"
+      "description": "Cua before 0.36.5 contains a path traversal vulnerability in Vfs::rename() of the cua-volume crate that allows guest principals to move host files by supplying unvalidated source names. Attackers can send a volume RPC rename request with '..' segments in the source and a .DS_Store target to move host files into spool storage and read them.",
+      "last_modified": "2026-12-29T02:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161350"
     },
     {
-      "cve_id": "CVE-2026-161236",
-      "asset_id": "CVE-2026-161236",
+      "cve_id": "CVE-2026-161344",
+      "asset_id": "CVE-2026-161344",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -779,13 +779,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "OpenSSH before 10.7 can insert unexpected characters, for example newlines, into certain string data such as log entries.",
-      "last_modified": "2026-12-28T21:18:29Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161236"
+      "description": "CloudTAK 13.71.0 before 14.20.1 contains an inefficient regular expression complexity vulnerability in FormControl.ensureValidSchema() and FormControl.validateResponse() that allows authenticated non-admin users to supply catastrophic regex patterns. Attackers can create a Core Form whose JSON Schema pattern triggers backtracking, then submit a non-matching response to block the Node.js API event loop for minutes.",
+      "last_modified": "2026-12-29T02:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161344"
     },
     {
-      "cve_id": "CVE-2026-161235",
-      "asset_id": "CVE-2026-161235",
+      "cve_id": "CVE-2026-161337",
+      "asset_id": "CVE-2026-161337",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -798,13 +798,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshd in OpenSSH before 10.7 allows use of unexpected hostname case to evade a CNAME pattern that should have denied a hostname.",
-      "last_modified": "2026-12-28T21:18:29Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161235"
+      "description": "OSGeo libgeotiff through 1.7.4 contains a heap-based out-of-bounds write in GTIFKeySet() that appends TYPE_DOUBLE GeoKey values without checking gt_double array capacity. Attackers can supply crafted .geo metadata processed through GTIFImport(), such as via applygeo, to overflow the buffer and corrupt memory or crash the process.",
+      "last_modified": "2026-12-29T02:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161337"
     },
     {
-      "cve_id": "CVE-2026-161234",
-      "asset_id": "CVE-2026-161234",
+      "cve_id": "CVE-2026-161335",
+      "asset_id": "CVE-2026-161335",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -817,13 +817,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "xauth in ssh in OpenSSH before 10.7 can sometimes exhibit fail-open behavior because ForwardX11Timeout=0 is mishandled.",
-      "last_modified": "2026-12-28T21:18:29Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161234"
+      "description": "protoc-gen-validate before 1.3.4 contains an improper null byte neutralization vulnerability in the C++ runtime helpers IsIpv4() and IsIpv6() that allows remote attackers to bypass IP address validation. Attackers can submit a valid address followed by a NUL byte and arbitrary data in ip, ipv4, ipv6 or address fields, causing applications to accept unvalidated values.",
+      "last_modified": "2026-12-29T02:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161335"
     },
     {
-      "cve_id": "CVE-2026-161230",
-      "asset_id": "CVE-2026-161230",
+      "cve_id": "CVE-2026-161334",
+      "asset_id": "CVE-2026-161334",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -836,13 +836,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshd in OpenSSH before 10.7 allows forwarding permissions to persist after a failed dynamic remote forward (with -R).",
-      "last_modified": "2026-12-28T21:18:29Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161230"
+      "description": "Sharkey through 2025.4.8 contains a server-side request forgery vulnerability in UrlPreviewService.fetchSummary() that skips private network blocking agents when no outbound proxy is configured. Unauthenticated attackers can send GET requests to the /url endpoint, directly or via public redirects, to reach loopback, link-local and private addresses and read returned metadata.",
+      "last_modified": "2026-12-29T02:45:03Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161334"
     },
     {
-      "cve_id": "CVE-2026-161218",
-      "asset_id": "CVE-2026-161218",
+      "cve_id": "CVE-2026-154397",
+      "asset_id": "CVE-2026-154397",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -855,13 +855,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sh in OpenSSH before 10.7 proceeds unsafely in certain StrictHostKeyChecking=no scenarios such as -O proxy.",
-      "last_modified": "2026-12-28T21:18:29Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161218"
+      "description": "Arbitrary shell command execution vulnerability in Apache Perl.\n\n\n\nThis issue affects Apache Perl: from 1.99_09 through 2.0.14.\n\n\n\nUsers are recommended to upgrade to version 2.0.15, which fixes the issue.",
+      "last_modified": "2026-12-29T02:00:10Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154397"
     },
     {
-      "cve_id": "CVE-2026-161217",
-      "asset_id": "CVE-2026-161217",
+      "cve_id": "CVE-2026-44804",
+      "asset_id": "CVE-2026-44804",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -874,13 +874,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ssh in OpenSSH before 10.7 mishandles SSHFP lookup when a key type lacks an SSHFP algorithm number.",
-      "last_modified": "2026-12-28T21:18:28Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161217"
+      "description": "Use after free in Windows DWM Core Library allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:52Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44804"
     },
     {
-      "cve_id": "CVE-2026-161215",
-      "asset_id": "CVE-2026-161215",
+      "cve_id": "CVE-2026-44813",
+      "asset_id": "CVE-2026-44813",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -893,13 +893,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "ssh in OpenSSH before 10.7 allows use of UpdateHostKeys to update a compound name,name known_hosts entry.",
-      "last_modified": "2026-12-28T21:18:28Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161215"
+      "description": "Use after free in Windows DWM Core Library allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:52Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44813"
     },
     {
-      "cve_id": "CVE-2026-161209",
-      "asset_id": "CVE-2026-161209",
+      "cve_id": "CVE-2026-42993",
+      "asset_id": "CVE-2026-42993",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -912,13 +912,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshd in OpenSSH before 10.7, when PAM is not used and the password database is bcrypt-only, offers a username timing oracle because xcrypt fake-salt generation does not consider bcrypt hashes.",
-      "last_modified": "2026-12-28T21:18:28Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161209"
+      "description": "Heap-based buffer overflow in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+      "last_modified": "2026-12-29T01:52:51Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42993"
     },
     {
-      "cve_id": "CVE-2026-161208",
-      "asset_id": "CVE-2026-161208",
+      "cve_id": "CVE-2026-44812",
+      "asset_id": "CVE-2026-44812",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -931,13 +931,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshd in OpenSSH before 10.7 can write bsdauth keyboard-interactive responses to a log file. A mitigating factor is that this only occurs at the DEBUG3 log level.",
-      "last_modified": "2026-12-28T21:18:28Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161208"
+      "description": "Integer overflow or wraparound in Windows Win32K - GRFX allows an unauthorized attacker to execute code locally.",
+      "last_modified": "2026-12-29T01:52:51Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44812"
     },
     {
-      "cve_id": "CVE-2026-161202",
-      "asset_id": "CVE-2026-161202",
+      "cve_id": "CVE-2026-44803",
+      "asset_id": "CVE-2026-44803",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -950,13 +950,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshd in OpenSSH before 10.7 facilitates user enumeration because of mishandling of reverse DNS queries for a domain with a trailing dot character.",
-      "last_modified": "2026-12-28T21:18:27Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161202"
+      "description": "Integer overflow or wraparound in Windows Win32K - GRFX allows an unauthorized attacker to execute code locally.",
+      "last_modified": "2026-12-29T01:52:50Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44803"
     },
     {
-      "cve_id": "CVE-2026-161199",
-      "asset_id": "CVE-2026-161199",
+      "cve_id": "CVE-2026-42987",
+      "asset_id": "CVE-2026-42987",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -969,13 +969,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshd in OpenSSH before 10.7 may use stale state for a session because subsystem state can persist after subsystem execution failure.",
-      "last_modified": "2026-12-28T21:18:27Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161199"
+      "description": "Use after free in Windows Deployment Services allows an unauthorized attacker to execute code over a network.",
+      "last_modified": "2026-12-29T01:52:50Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42987"
     },
     {
-      "cve_id": "CVE-2026-161198",
-      "asset_id": "CVE-2026-161198",
+      "cve_id": "CVE-2026-42985",
+      "asset_id": "CVE-2026-42985",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -988,13 +988,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Cube is a semantic layer for building data applications. Prior to 1.4.4, 1.6.70, and 1.7.12 on their respective release lines, the Cube Pinot, Dremio, and JDBC driver packages use parameter escaping that does not match the target SQL dialects. An authenticated user can submit a crafted request to a Cube deployment using Pinot, Dremio, or Amazon Athena through JDBC, causing parameter data to terminate a SQL literal in either the legacy planner or Tesseract. Depending on the data source and configuration, the altered statement may bypass row-level security and disclose data belonging to other users or tenants. Data modification and availability impact have not been established. This issue is fixed in versions 1.4.4, 1.6.70, and 1.7.12.",
-      "last_modified": "2026-12-28T21:18:27Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161198"
+      "description": "Use after free in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+      "last_modified": "2026-12-29T01:52:50Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42985"
     },
     {
-      "cve_id": "CVE-2026-161197",
-      "asset_id": "CVE-2026-161197",
+      "cve_id": "CVE-2026-44801",
+      "asset_id": "CVE-2026-44801",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1007,13 +1007,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshauthopt_merge in sshd in OpenSSH before 10.7 mishandles expiry in a configuration where only a secondary authorization option has an expiry, and its valid_before is applicable.",
-      "last_modified": "2026-12-28T21:18:27Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161197"
+      "description": "Use after free in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+      "last_modified": "2026-12-29T01:52:49Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44801"
     },
     {
-      "cve_id": "CVE-2026-161190",
-      "asset_id": "CVE-2026-161190",
+      "cve_id": "CVE-2026-44814",
+      "asset_id": "CVE-2026-44814",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1026,13 +1026,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "python-arango is the official Python driver for ArangoDB. From 7.6.1 until 8.3.4, build_filter_conditions() in arango/utils.py inserts caller-controlled filter field names into AQL query text rather than passing the names as bind parameters. Applications that pass untrusted dictionary keys to Collection.find(), Collection.update_match(), Collection.replace_match(), or Collection.delete_match() can have their intended query filters altered. Depending on the operation, this can expose, modify, replace, or delete documents outside the intended match. This issue is fixed in version 8.3.4.",
-      "last_modified": "2026-12-28T21:18:27Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161190"
+      "description": "Out-of-bounds read in Windows DWM Core Library allows an authorized attacker to disclose information locally.",
+      "last_modified": "2026-12-29T01:52:49Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44814"
     },
     {
-      "cve_id": "CVE-2026-161178",
-      "asset_id": "CVE-2026-161178",
+      "cve_id": "CVE-2026-44802",
+      "asset_id": "CVE-2026-44802",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1045,13 +1045,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Arkeep is a self-hosted backup management tool for multiple servers built on Restic and Rclone. Prior to 0.6.0, an authenticated user with the non-admin user role can execute arbitrary shell commands on any agent host by placing a restic command-line flag in a backup policy's sources list. The agent passed source paths to restic in buildBackupArgs in agent/internal/restic/wrapper.go without an end-of-options delimiter, so an entry such as --password-command was parsed by restic as a flag and its value was run through a shell, bypassing the restriction that only admins may configure pre/post-backup hooks. Both the server and every agent must be upgraded. This issue is fixed in version 0.6.0.",
-      "last_modified": "2026-12-28T21:18:27Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161178"
+      "description": "Use after free in Windows DWM Core Library allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:48Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44802"
     },
     {
-      "cve_id": "CVE-2026-161176",
-      "asset_id": "CVE-2026-161176",
+      "cve_id": "CVE-2026-42983",
+      "asset_id": "CVE-2026-42983",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1064,13 +1064,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Tapflow is a self-hosted platform for streaming iOS and Android simulators. Prior to 0.33.0, the relay's POST /api/v1/auth/login calls readJson() before checking credentials, and readJson() buffers the complete request body without a byte limit. A remote unauthenticated client can therefore cause memory consumption proportional to the body size and terminate a memory-constrained relay when an intermediary does not enforce a smaller request-body limit, leaving the HTTP service unavailable until the process restarts. The password-reset handler uses the same unbounded reader before validating its reset token, but the advisory did not confirm an out-of-memory failure on that route. This issue is fixed in version 0.33.0.",
-      "last_modified": "2026-12-28T21:18:26Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161176"
+      "description": "Use after free in Windows DWM Core Library allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:48Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42983"
     },
     {
-      "cve_id": "CVE-2026-161173",
-      "asset_id": "CVE-2026-161173",
+      "cve_id": "CVE-2026-44815",
+      "asset_id": "CVE-2026-44815",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1083,13 +1083,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "MantisBT is an open source bug tracker. Prior to 2.29.0, mc_issue_note_update() contains an integer-to-boolean coercion flaw: it retrieves bugnote_user_edit_threshold as an integer but evaluates it through boolean negation, so the intended authorization denial does not run and any authenticated user can edit their own bugnotes regardless of the configured threshold. The affected surface is the mc_issue_note_update() SOAP API path. This issue is fixed in version 2.29.0.",
-      "last_modified": "2026-12-28T21:18:26Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161173"
+      "description": "Stack-based buffer overflow in Windows DHCP Client allows an unauthorized attacker to elevate privileges over a network.",
+      "last_modified": "2026-12-29T01:52:47Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44815"
     },
     {
-      "cve_id": "CVE-2026-161168",
-      "asset_id": "CVE-2026-161168",
+      "cve_id": "CVE-2026-44799",
+      "asset_id": "CVE-2026-44799",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1102,13 +1102,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "MantisBT is an open source bug tracker. From 1.0.0 until 2.29.0, the CUSTOM action in bug_actiongroup.php processes custom-field updates without checking whether the authenticated user has write access to the targeted field. A user who can read an issue can therefore overwrite a custom field restricted to a higher access level, causing unauthorized modification whose impact depends on how the field is used. This issue is fixed in version 2.29.0.",
-      "last_modified": "2026-12-28T21:18:26Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161168"
+      "description": "Heap-based buffer overflow in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+      "last_modified": "2026-12-29T01:52:47Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44799"
     },
     {
-      "cve_id": "CVE-2026-160967",
-      "asset_id": "CVE-2026-160967",
+      "cve_id": "CVE-2026-44807",
+      "asset_id": "CVE-2026-44807",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1121,13 +1121,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "TestLink version 1.9.20 and prior contains an unauthenticated code injection vulnerability in install/installNewDB.php that allows remote attackers to execute arbitrary PHP code. The installer remains reachable after installation and writes the tl_loginpassword value unescaped into the DB_PASS definition in config_db.inc.php, which is included on every page. Attackers can point the installer at a database server they control and supply a password containing a single quote to inject PHP code. This is an incomplete fix of CVE-2018-7466.",
-      "last_modified": "2026-12-28T21:18:26Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160967"
+      "description": "Use after free in Windows DWM Core Library allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:47Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44807"
     },
     {
-      "cve_id": "CVE-2026-160961",
-      "asset_id": "CVE-2026-160961",
+      "cve_id": "CVE-2026-44808",
+      "asset_id": "CVE-2026-44808",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1140,13 +1140,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "LiveHelperChat before 5.09v contains an authorization bypass vulnerability in translatevisitormessage.php that allows authenticated operators to modify messages in unauthorized chats via the msg_id parameter. Attackers with translation permission and access to one chat can supply a foreign msg_id to append translations to and alter stored messages in other departments' chats.",
-      "last_modified": "2026-12-28T21:18:26Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160961"
+      "description": "Heap-based buffer overflow in Windows DWM Core Library allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:46Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44808"
     },
     {
-      "cve_id": "CVE-2026-160958",
-      "asset_id": "CVE-2026-160958",
+      "cve_id": "CVE-2026-44811",
+      "asset_id": "CVE-2026-44811",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1159,13 +1159,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Measure before 0.16.0 contains a mass assignment vulnerability in the CreateApp handler that allows authenticated users to create apps in other teams by supplying a team_id in the request body. Attackers who own any team can POST to /teams/:id/apps with a victim team_id to obtain a working API key, injecting events and builds into the victim team and consuming its quota.",
-      "last_modified": "2026-12-28T21:18:26Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160958"
+      "description": "Heap-based buffer overflow in Windows DWM Core Library allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:46Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44811"
     },
     {
-      "cve_id": "CVE-2026-160955",
-      "asset_id": "CVE-2026-160955",
+      "cve_id": "CVE-2026-42992",
+      "asset_id": "CVE-2026-42992",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1178,13 +1178,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Alinto SOGo 2.0.1 before 5.12.13 contains a path traversal vulnerability in draftFolderPath in SOGoDraftObject.m that appends unsanitized draft names to the mail spool path. Authenticated attackers can supply draft names containing ../ sequences to read, write, and delete files accessible to the SOGo service account, including the main configuration file.",
-      "last_modified": "2026-12-28T21:18:25Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160955"
+      "description": "Heap-based buffer overflow in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+      "last_modified": "2026-12-29T01:52:45Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42992"
     },
     {
-      "cve_id": "CVE-2026-160952",
-      "asset_id": "CVE-2026-160952",
+      "cve_id": "CVE-2026-44810",
+      "asset_id": "CVE-2026-44810",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1197,13 +1197,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "APSW through 3.55.0.0 contains a command injection vulnerability in the shell's .dump command in apsw/shell.py, which writes sqlite_sequence seq values as raw unquoted text. Attackers can supply a crafted database with a multi-line seq value that injects SQL and .shell dot-commands, executing OS commands when the victim restores the dump with .read or sqlite3.",
-      "last_modified": "2026-12-28T21:18:25Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160952"
+      "description": "Improper authentication in Windows Cryptographic Services allows an unauthorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:44Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44810"
     },
     {
-      "cve_id": "CVE-2026-160949",
-      "asset_id": "CVE-2026-160949",
+      "cve_id": "CVE-2026-44809",
+      "asset_id": "CVE-2026-44809",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1216,13 +1216,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "DRYTRIX TimeTracker 4.1.0 before 5.25.1 contains a missing authorization vulnerability in app/services/workflow_engine.py that executes workflow rule actions against any project or task ID without access checks. Authenticated low-privileged users can create rules via POST /api/workflows and run them through the test endpoint to modify projects, gain restricted project access, change task statuses, and log time as others.",
-      "last_modified": "2026-12-28T21:18:25Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160949"
+      "description": "Use after free in Windows Common Log File System Driver allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:44Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44809"
     },
     {
-      "cve_id": "CVE-2026-160946",
-      "asset_id": "CVE-2026-160946",
+      "cve_id": "CVE-2026-42989",
+      "asset_id": "CVE-2026-42989",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1235,13 +1235,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "msgpack-java jackson-dataformat-msgpack before 0.9.14 contains a resource exhaustion vulnerability in MessagePackParser.nextToken() that skips checking nesting depth against StreamReadConstraints maxNestingDepth. Remote attackers can supply MessagePack payloads with deeply nested arrays or maps to MessagePackMapper to exhaust heap memory, CPU, or cause unbounded databind recursion.",
-      "last_modified": "2026-12-28T21:18:25Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160946"
+      "description": "Improper link resolution before file access ('link following') in Winlogon allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:44Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42989"
     },
     {
-      "cve_id": "CVE-2026-160943",
-      "asset_id": "CVE-2026-160943",
+      "cve_id": "CVE-2026-42991",
+      "asset_id": "CVE-2026-42991",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1254,13 +1254,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "markdown-to-jsx 9.3.2 before 9.12.1 contains a cross-site scripting vulnerability in isDangerousAttr() in lib/src/parse.ts that checks attribute names before renderers map them to different properties. Attackers supplying markdown can use inner-h-t-m-l in Solid output, xlink::href in React SSR, or protocol=\"javascript:\" in Vue output to execute JavaScript in other users' browsers.",
-      "last_modified": "2026-12-28T21:18:25Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160943"
+      "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Push Notifications allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:43Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42991"
     },
     {
-      "cve_id": "CVE-2026-160897",
-      "asset_id": "CVE-2026-160897",
+      "cve_id": "CVE-2026-42979",
+      "asset_id": "CVE-2026-42979",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1273,13 +1273,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Authorizer 2.0.0-rc.1 before 2.5.4 contains an MFA bypass vulnerability that lets attackers obtain challenge sessions from ResendOTP by supplying only an e-mail or phone number. Attackers who can read a victim's e-mail or SMS can submit the code to VerifyOTP for full access tokens, bypassing TOTP, passkeys, and lock_mfa.",
-      "last_modified": "2026-12-28T21:18:25Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160897"
+      "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Push Notifications allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:43Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42979"
     },
     {
-      "cve_id": "CVE-2026-160894",
-      "asset_id": "CVE-2026-160894",
+      "cve_id": "CVE-2026-42977",
+      "asset_id": "CVE-2026-42977",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1292,13 +1292,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "DRYTRIX TimeTracker 4.20.0 before 5.25.1 contains a missing authorization vulnerability in list_comments() and create_comment() in app/routes/api_v1.py that skips user_can_access_project() checks. Authenticated users with comment-scoped API tokens can send GET and POST requests to /api/v1/comments to read and add comments on unauthorized projects.",
-      "last_modified": "2026-12-28T21:18:24Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160894"
+      "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Push Notifications allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:42Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42977"
     },
     {
-      "cve_id": "CVE-2026-160891",
-      "asset_id": "CVE-2026-160891",
+      "cve_id": "CVE-2026-42978",
+      "asset_id": "CVE-2026-42978",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1311,13 +1311,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "RouteDNS before 1.0.6 contains an improper certificate hostname verification vulnerability in NewDTLSClient() in dtlsclient.go that sets the DTLS ServerName only when a bootstrap address is configured. Man-in-the-middle attackers holding any trusted CA-signed certificate can impersonate DNS-over-DTLS resolvers lacking bootstrap-address to read DNS queries and forge responses.",
-      "last_modified": "2026-12-28T21:18:24Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160891"
+      "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Push Notifications allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:42Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42978"
     },
     {
-      "cve_id": "CVE-2026-160888",
-      "asset_id": "CVE-2026-160888",
+      "cve_id": "CVE-2026-42986",
+      "asset_id": "CVE-2026-42986",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1330,13 +1330,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Jarvis Registry before asc0.6.0 contains a server-side request forgery vulnerability that allows authenticated low-privileged users to make the registry request caller-supplied URLs through pre-registration probe routes. Attackers holding jarvis-registry-read-only scopes can target internal endpoints like cloud instance metadata services and read their responses leaked in HTTP 502 error details.",
-      "last_modified": "2026-12-28T21:18:24Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160888"
+      "description": "Use after free in Microsoft Graphics Component allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:41Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42986"
     },
     {
-      "cve_id": "CVE-2026-160885",
-      "asset_id": "CVE-2026-160885",
+      "cve_id": "CVE-2026-42974",
+      "asset_id": "CVE-2026-42974",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1349,13 +1349,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "@torrent-tv/proxy 2.87.0 before 2.108.74 contains a regular expression denial of service vulnerability in container metadata readers that strip trailing NUL padding using an inefficient regex. Attackers can get a user to open a crafted torrent whose Matroska, MP4, AVI, or ASF metadata string contains long NUL runs, blocking the proxy's main thread and delaying other requests.",
-      "last_modified": "2026-12-28T21:18:24Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160885"
+      "description": "Integer overflow or wraparound in Windows Performance Monitor allows an unauthorized attacker to execute code over a network.",
+      "last_modified": "2026-12-29T01:52:41Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42974"
     },
     {
-      "cve_id": "CVE-2026-160882",
-      "asset_id": "CVE-2026-160882",
+      "cve_id": "CVE-2026-42981",
+      "asset_id": "CVE-2026-42981",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1368,13 +1368,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "m3u-editor before 0.14.15 contains a local file read vulnerability that allows authenticated non-admin users to read server files by setting a file:// playlist URL via PATCH /playlist/{uuid}. Attackers can resync the playlist so lines of files such as .env containing APP_KEY are stored as channel URLs readable through GET /channel/get.",
-      "last_modified": "2026-12-28T21:18:24Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160882"
+      "description": "Integer underflow (wrap or wraparound) in Windows Performance Monitor allows an unauthorized attacker to execute code over a network.",
+      "last_modified": "2026-12-29T01:52:40Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42981"
     },
     {
-      "cve_id": "CVE-2026-160879",
-      "asset_id": "CVE-2026-160879",
+      "cve_id": "CVE-2026-42984",
+      "asset_id": "CVE-2026-42984",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1387,13 +1387,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "RTKLIB through 2.4.3 contains an out-of-bounds write vulnerability in decode_type1007() and decode_type1008() in src/rtcm3.c that uses unchecked 8-bit descriptor and serial number lengths. Attackers who inject crafted RTCM3 type 1007 or 1008 messages over NTRIP, TCP, or serial links can write up to 191 bytes past the 64-byte antdes and antsno fields, corrupting adjacent rtcm_t station metadata.",
-      "last_modified": "2026-12-28T21:18:24Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160879"
+      "description": "Use after free in Windows Kernel allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:40Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42984"
     },
     {
-      "cve_id": "CVE-2026-160876",
-      "asset_id": "CVE-2026-160876",
+      "cve_id": "CVE-2026-42973",
+      "asset_id": "CVE-2026-42973",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1406,13 +1406,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Thunderdome Planning Poker 2.28.0 before 5.36.0 contains an information exposure vulnerability in GetStories() and attachPreviousRounds() that ignores the hide_voter_identity setting, enforcing it only in the browser. Any game participant, including guests, can read votes from the voting_ended websocket event or GET /api/battles/{id} and map each vote and reason to voter names.",
-      "last_modified": "2026-12-28T21:18:23Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160876"
+      "description": "Exposure of sensitive information to an unauthorized actor in Windows Push Notifications allows an authorized attacker to disclose information locally.",
+      "last_modified": "2026-12-29T01:52:40Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42973"
     },
     {
-      "cve_id": "CVE-2026-160873",
-      "asset_id": "CVE-2026-160873",
+      "cve_id": "CVE-2026-42970",
+      "asset_id": "CVE-2026-42970",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1425,13 +1425,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "PCLink before 5.2.1 contains a missing authentication vulnerability in the /ui/pairing routes that allows unauthenticated attackers to approve their own pairing requests. Attackers who can reach the PCLink port can obtain a valid API key and abuse default macros permission with command-type macro steps to execute shell commands on the host.",
-      "last_modified": "2026-12-28T21:18:23Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160873"
+      "description": "Exposure of sensitive information to an unauthorized actor in Windows Push Notifications allows an authorized attacker to disclose information locally.",
+      "last_modified": "2026-12-29T01:52:39Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42970"
     },
     {
-      "cve_id": "CVE-2026-160872",
-      "asset_id": "CVE-2026-160872",
+      "cve_id": "CVE-2026-42971",
+      "asset_id": "CVE-2026-42971",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1444,13 +1444,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Little Backup Box through 1.0.0 contains an OS command injection vulnerability in exec_command() in scripts/cmd.php that allows unauthenticated attackers to run commands via PARAM2. Attackers can inject $() or backtick substitution that survives quoting inside sh -c, executing commands as root through www-data's passwordless sudo.",
-      "last_modified": "2026-12-28T21:18:23Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160872"
+      "description": "Exposure of sensitive information to an unauthorized actor in Windows Push Notifications allows an authorized attacker to disclose information locally.",
+      "last_modified": "2026-12-29T01:52:38Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42971"
     },
     {
-      "cve_id": "CVE-2026-160870",
-      "asset_id": "CVE-2026-160870",
+      "cve_id": "CVE-2026-42969",
+      "asset_id": "CVE-2026-42969",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1463,13 +1463,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Fusio fusio/impl before 8.10.8 contains an open redirect vulnerability in Identity::redirect() that allows unauthenticated attackers to bypass redirect_uri host validation using a backslash. Attackers can send a crafted identity login link so that access_token and refresh_token values are appended and redirected to an attacker-controlled host after the victim logs in.",
-      "last_modified": "2026-12-28T21:18:23Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160870"
+      "description": "Use of uninitialized resource in Windows Push Notifications allows an authorized attacker to disclose information locally.",
+      "last_modified": "2026-12-29T01:52:38Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42969"
     },
     {
-      "cve_id": "CVE-2026-160867",
-      "asset_id": "CVE-2026-160867",
+      "cve_id": "CVE-2026-42972",
+      "asset_id": "CVE-2026-42972",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1482,13 +1482,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "django-photologue before 3.21.1 contains a missing authorization vulnerability in PhotoAdmin.upload_zip() that allows staff users to bypass photologue permission checks. Staff users lacking add_photo, add_gallery or change_gallery permissions can list private gallery titles, add photos to any gallery, and create new public galleries.",
-      "last_modified": "2026-12-28T21:18:23Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160867"
+      "description": "Exposure of sensitive information to an unauthorized actor in Windows Hyper-V allows an authorized attacker to disclose information locally.",
+      "last_modified": "2026-12-29T01:52:38Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42972"
     },
     {
-      "cve_id": "CVE-2026-160864",
-      "asset_id": "CVE-2026-160864",
+      "cve_id": "CVE-2026-42968",
+      "asset_id": "CVE-2026-42968",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1501,13 +1501,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "BookOrbit before 3.14.0 contains an incorrect authorization vulnerability in EpubService.resolveEpubFile() that skips administrator-set tag and genre content filters when serving EPUB reader routes. Authenticated users who guess the sequential ID of a hidden EPUB book in an accessible library can read its table of contents and chapters.",
-      "last_modified": "2026-12-28T21:18:23Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160864"
+      "description": "Out-of-bounds read in Windows Telephony Service allows an authorized attacker to disclose information locally.",
+      "last_modified": "2026-12-29T01:52:37Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42968"
     },
     {
-      "cve_id": "CVE-2026-160861",
-      "asset_id": "CVE-2026-160861",
+      "cve_id": "CVE-2026-42915",
+      "asset_id": "CVE-2026-42915",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1520,13 +1520,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Baihu Panel 1.1.17 before 1.8.2 contains a missing authentication vulnerability in TravelProxyMiddleware that allows unauthenticated attackers to proxy requests to child nodes with stored admin tokens. Attackers can set the active_interconnect_node_id cookie to a known child node ID to act as administrator, managing and running its scripts and tasks.",
-      "last_modified": "2026-12-28T21:18:23Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160861"
+      "description": "Incorrect calculation of buffer size in Windows VMSwitch allows an authorized attacker to deny service locally.",
+      "last_modified": "2026-12-29T01:52:37Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42915"
     },
     {
-      "cve_id": "CVE-2026-160858",
-      "asset_id": "CVE-2026-160858",
+      "cve_id": "CVE-2026-42914",
+      "asset_id": "CVE-2026-42914",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1539,13 +1539,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "webtrees before 2.1.28 and 2.2.x before 2.2.8 contains an incorrect authorization vulnerability in GedcomRecord::canEdit() that allows Editors to modify locked records by bypassing RESN restriction checks. Because canEdit() reads the RESN locked restriction through access-filtered facts() instead of the raw record, an authenticated Editor can create and delete facts on manager-only records when privacy rules hide the restriction.",
-      "last_modified": "2026-12-28T21:18:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160858"
+      "description": "Out-of-bounds read in Windows Kerberos allows an authorized attacker to deny service over a network.",
+      "last_modified": "2026-12-29T01:52:36Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42914"
     },
     {
-      "cve_id": "CVE-2026-160855",
-      "asset_id": "CVE-2026-160855",
+      "cve_id": "CVE-2026-42912",
+      "asset_id": "CVE-2026-42912",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1558,13 +1558,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Screwdriver through 8.0.214 contains a missing authorization vulnerability in the collections plugin that allows authenticated non-guest users to add private pipeline ids without the canAccessPipeline SCM permission check. Attackers can add a private pipeline id to their own collection and read it via GET /collections/{id} to obtain SCM repository names, URIs, admins and other metadata.",
-      "last_modified": "2026-12-28T21:18:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160855"
+      "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Telephony Service allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:36Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42912"
     },
     {
-      "cve_id": "CVE-2026-160852",
-      "asset_id": "CVE-2026-160852",
+      "cve_id": "CVE-2026-42913",
+      "asset_id": "CVE-2026-42913",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1577,13 +1577,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "An Otter Wiki before 2.28.2 contains a stored cross-site scripting vulnerability in clean_html() in otterwiki/renderer.py that allows attackers with edit access to bypass attribute sanitization using an HTML tag missing its closing bracket. Attackers, including anonymous users under the default WRITE_ACCESS setting, can store pages whose event handlers execute script in the browsers of viewers, including administrators.",
-      "last_modified": "2026-12-28T21:18:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160852"
+      "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+      "last_modified": "2026-12-29T01:52:35Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42913"
     },
     {
-      "cve_id": "CVE-2026-160849",
-      "asset_id": "CVE-2026-160849",
+      "cve_id": "CVE-2026-42911",
+      "asset_id": "CVE-2026-42911",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1596,13 +1596,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "browser-use through 1.0.12 contains an allowlist bypass vulnerability in the wildcard host matching of allowed_domains and prohibited_domains, where fnmatch-based patterns let * cross domain-label boundaries. Attackers who steer agent navigation via prompt injection, links, or redirects can reach attacker-controlled hosts like good.com.evil.com that the allowlist accepts.",
-      "last_modified": "2026-12-28T21:18:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160849"
+      "description": "Use after free in Windows Ancillary Function Driver for WinSock allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:35Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42911"
     },
     {
-      "cve_id": "CVE-2026-160846",
-      "asset_id": "CVE-2026-160846",
+      "cve_id": "CVE-2026-42916",
+      "asset_id": "CVE-2026-42916",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1615,13 +1615,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "CellProfiler through 4.2.9 contains an unsafe deserialization vulnerability in FilterObjects.load_classifier() that passes non-.txt classifier files to joblib.load() without verifying their format. Attackers can supply a crafted pipeline or classifier model file that, when validated or run in Classifiers mode, executes arbitrary Python code as the loading user.",
-      "last_modified": "2026-12-28T21:18:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160846"
+      "description": "Integer overflow or wraparound in Windows NT OS Kernel allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:35Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42916"
     },
     {
-      "cve_id": "CVE-2026-160843",
-      "asset_id": "CVE-2026-160843",
+      "cve_id": "CVE-2026-42909",
+      "asset_id": "CVE-2026-42909",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1634,13 +1634,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "radare2 through 6.2.6 contains a heap-based out-of-bounds read vulnerability in grub_ntfs_read_run_list() in libr/fs/p/grub/fs/ntfs.c because it does not check non-resident attribute run list mapping pairs against the attribute end. Attackers can supply a crafted NTFS image that causes reads past the MFT record heap buffer, crashing radare2 when users mount, list, or read files.",
-      "last_modified": "2026-12-28T21:18:22Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160843"
+      "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+      "last_modified": "2026-12-29T01:52:34Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42909"
     },
     {
-      "cve_id": "CVE-2026-160840",
-      "asset_id": "CVE-2026-160840",
+      "cve_id": "CVE-2026-42980",
+      "asset_id": "CVE-2026-42980",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1653,13 +1653,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "FS PBX before 2.4.0 contains a missing authorization vulnerability in DomainController::bulkDelete() that allows authenticated users to delete arbitrary domains without the domain_delete permission. Attackers can send POST requests to /api/domains/bulk-delete with an items array of domain UUIDs to delete other tenants' domains, destroying their PBX configuration and service.",
-      "last_modified": "2026-12-28T21:18:21Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160840"
+      "description": "Integer underflow (wrap or wraparound) in Windows NT OS Kernel allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:34Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42980"
     },
     {
-      "cve_id": "CVE-2026-160837",
-      "asset_id": "CVE-2026-160837",
+      "cve_id": "CVE-2026-42908",
+      "asset_id": "CVE-2026-42908",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1672,13 +1672,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "DzzOffice through 2.4.2 contains an authorization bypass vulnerability in dzz/shares/ajax.php that allows share link holders to write outside the shared folder via the unvalidated bz parameter. Attackers with create permission on a share can set bz in newFolder or newIco actions to another folder id, creating folders and files in any user's folder.",
-      "last_modified": "2026-12-28T21:18:21Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160837"
+      "description": "Out-of-bounds read in Windows RDP allows an unauthorized attacker to disclose information over a network.",
+      "last_modified": "2026-12-29T01:52:33Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42908"
     },
     {
-      "cve_id": "CVE-2026-160834",
-      "asset_id": "CVE-2026-160834",
+      "cve_id": "CVE-2026-42907",
+      "asset_id": "CVE-2026-42907",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1691,13 +1691,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Aimeos ai-admin-jqadm through 2026.10.4 contains an incorrect authorization vulnerability in the review panel batch() action that lets authenticated editors modify restricted review fields. Editors can submit a review batch request, which strips only review.status, to rewrite ratings, comments and other stored fields of customer-written product reviews.",
-      "last_modified": "2026-12-28T21:18:21Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160834"
+      "description": "Exposure of sensitive information to an unauthorized actor in Windows Shell allows an authorized attacker to disclose information over a network.",
+      "last_modified": "2026-12-29T01:52:33Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42907"
     },
     {
-      "cve_id": "CVE-2026-160831",
-      "asset_id": "CVE-2026-160831",
+      "cve_id": "CVE-2026-42906",
+      "asset_id": "CVE-2026-42906",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1710,13 +1710,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Hosteroid Domain Monitor through 1.2.0 contains a server-side request forgery vulnerability in NotificationGroupController::buildChannelConfig() that allows authenticated users to target arbitrary hosts by supplying unrestricted webhook or Discord URLs. Attackers with the ordinary user role can add or test channels via the channels/test endpoint, causing WebhookChannel and DiscordChannel to POST to internal or loopback addresses.",
-      "last_modified": "2026-12-28T21:18:21Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160831"
+      "description": "Exposure of sensitive information to an unauthorized actor in Windows Shell allows an authorized attacker to disclose information locally.",
+      "last_modified": "2026-12-29T01:52:28Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42906"
     },
     {
-      "cve_id": "CVE-2026-160828",
-      "asset_id": "CVE-2026-160828",
+      "cve_id": "CVE-2026-42905",
+      "asset_id": "CVE-2026-42905",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1729,13 +1729,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Nushell through 0.118.0 contains an sql injection vulnerability in the stor update command that allows attackers to rewrite UPDATE statements by supplying unquoted record keys in the SET clause. Attackers who control keys of a record piped into stor update, such as a remotely fetched JSON patch, can set arbitrary columns and widen the WHERE condition to modify every row of the in-memory stor table.",
-      "last_modified": "2026-12-28T21:18:21Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160828"
+      "description": "Use after free in Windows DWM Core Library allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:28Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42905"
     },
     {
-      "cve_id": "CVE-2026-160825",
-      "asset_id": "CVE-2026-160825",
+      "cve_id": "CVE-2026-42904",
+      "asset_id": "CVE-2026-42904",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1748,13 +1748,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "pdf-reader before 2.17.0 contains an improper handling of highly compressed data vulnerability in PDF::Reader::LZW.decode that lacks any output size limit. Attackers can supply a crafted PDF whose small LZWDecode stream expands about 2,400 times, exhausting memory in applications decoding the stream.",
-      "last_modified": "2026-12-28T21:18:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160825"
+      "description": "Heap-based buffer overflow in Windows TCP/IP allows an unauthorized attacker to elevate privileges over an adjacent network.",
+      "last_modified": "2026-12-29T01:52:27Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42904"
     },
     {
-      "cve_id": "CVE-2026-160784",
-      "asset_id": "CVE-2026-160784",
+      "cve_id": "CVE-2026-42903",
+      "asset_id": "CVE-2026-42903",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1767,13 +1767,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "NXDNGateway prior to commit 8923086, including 1.0, contains a stack-based buffer overflow vulnerability in CGPSHandler::processIcom(), which formats the position from a received $GPRMC sentence with sprintf() into a 300-byte stack buffer without bounding the output length. Unauthenticated attackers within radio range of the repeater can transmit an NXDN data call carrying a GPRMC sentence with out-of-range latitude and longitude values to overflow the buffer and crash NXDNGateway, causing a denial of service. Only deployments with [APRS] Enable=1 are affected.",
-      "last_modified": "2026-12-28T21:18:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160784"
+      "description": "Null pointer dereference in Windows Kerberos allows an authorized attacker to deny service over a network.",
+      "last_modified": "2026-12-29T01:52:27Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42903"
     },
     {
-      "cve_id": "CVE-2026-160781",
-      "asset_id": "CVE-2026-160781",
+      "cve_id": "CVE-2026-42837",
+      "asset_id": "CVE-2026-42837",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1786,13 +1786,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Osmocom osmo-pcu 0.4.0 through 1.5.3 contains an out-of-bounds write vulnerability in gprs_rlcmac_ul_tbf::handle_egprs_ul_second_seg() in src/tbf_ul.cpp, which merges the two halves of an EGPRS uplink split block into the 74-byte RLC block buffer without checking that their combined length fits. Unauthenticated attackers within radio range of a cell served by osmo-pcu with EGPRS enabled can send two MCS-4 split-block halves for the same block sequence number to write 14 attacker-controlled bytes past the buffer, overwriting the stored block's length and block-info fields.",
-      "last_modified": "2026-12-28T21:18:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160781"
+      "description": "Out-of-bounds read in Windows Projected File System Filter Driver allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:27Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42837"
     },
     {
-      "cve_id": "CVE-2026-160700",
-      "asset_id": "CVE-2026-160700",
+      "cve_id": "CVE-2026-42836",
+      "asset_id": "CVE-2026-42836",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1805,13 +1805,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "David-Crty Databasement 1.0.0 before 1.7.8 passes Redis/Valkey passwords via the redis-cli -a command-line flag and persists the command string in backup job logs, which allows authenticated low-privilege users (such as viewer or demo-mode users) to obtain cleartext production Redis/Valkey credentials.",
-      "last_modified": "2026-12-28T21:18:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160700"
+      "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Function Discovery Service (fdwsd.dll) allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:26Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42836"
     },
     {
-      "cve_id": "CVE-2026-160675",
-      "asset_id": "CVE-2026-160675",
+      "cve_id": "CVE-2026-50507",
+      "asset_id": "CVE-2026-50507",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1824,13 +1824,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Magic before 24.5.19 contains an unverified password change vulnerability in the magic.auth.change-password slot that allows attackers to reset passwords without the old password or role verification. Attackers can register as root through a self-registration flow issuing server-signed tokens, then call PUT /magic/system/auth/change-password to take over the real root account.",
-      "last_modified": "2026-12-28T21:18:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160675"
+      "description": "Missing authentication for critical function in Windows BitLocker allows an unauthorized attacker to bypass a security feature with a physical attack.",
+      "last_modified": "2026-12-29T01:52:24Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-50507"
     },
     {
-      "cve_id": "CVE-2026-160672",
-      "asset_id": "CVE-2026-160672",
+      "cve_id": "CVE-2026-49160",
+      "asset_id": "CVE-2026-49160",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1843,13 +1843,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Magic before 24.5.19 contains a credential disclosure vulnerability that allows sandboxed Hyperlambda to set arbitrary response headers through the response.headers.set slot in SetHeader.cs. Remote attackers can post a form to a public sandbox endpoint to plant Report-To and NEL policies in an administrator's Chromium-based browser. The browser then reports later request URLs to the attacker, exposing the administrator's username and password from the /magic/system/auth/authenticate query string.",
-      "last_modified": "2026-12-28T21:18:20Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160672"
+      "description": "Uncontrolled resource consumption in HTTP/2 allows an unauthorized attacker to deny service over a network.",
+      "last_modified": "2026-12-29T01:52:24Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-49160"
     },
     {
-      "cve_id": "CVE-2026-160657",
-      "asset_id": "CVE-2026-160657",
+      "cve_id": "CVE-2026-48574",
+      "asset_id": "CVE-2026-48574",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1862,13 +1862,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "Papercut SMTP 8.0.0 before 8.1.1 contains a missing authentication vulnerability in the PUT /api/rules handler that allows unauthenticated attackers to store Invoke Process rules. Attackers can set ProcessToRun and ProcessCommandLine values, then send one SMTP message to execute an arbitrary program as the service user.",
-      "last_modified": "2026-12-28T21:18:19Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160657"
+      "description": "Heap-based buffer overflow in Windows Media allows an unauthorized attacker to execute code locally.",
+      "last_modified": "2026-12-29T01:52:23Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48574"
     },
     {
-      "cve_id": "CVE-2026-160651",
-      "asset_id": "CVE-2026-160651",
+      "cve_id": "CVE-2026-47656",
+      "asset_id": "CVE-2026-47656",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1881,13 +1881,13 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml plugins, whose TestPassword() functions return true without configured htpasswd or authorized_keys. Unauthenticated remote attackers connecting with a matching username can log in with any password and reach upstream hosts or pods using stored keys, secrets or pods/exec access.",
-      "last_modified": "2026-12-28T21:18:19Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160651"
+      "description": "Protection mechanism failure in Windows Boot Manager allows an authorized attacker to bypass a security feature locally.",
+      "last_modified": "2026-12-29T01:52:21Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-47656"
     },
     {
-      "cve_id": "CVE-2026-160603",
-      "asset_id": "CVE-2026-160603",
+      "cve_id": "CVE-2026-42910",
+      "asset_id": "CVE-2026-42910",
       "asset_name": "OpenCVE catalog",
       "vendor": "",
       "product": "",
@@ -1900,9 +1900,9 @@
       "patch_available": false,
       "vendor_url": "",
       "source": "OpenCVE",
-      "description": "A vulnerability was detected in Mercury MAX1500G 1.0_1.0.3_Build_20240624_Rel.41062. This vulnerability affects unknown code of the file /bin/dms of the component dms. The manipulation of the argument cmd with the input JSON results in os command injection. The attack may be launched remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "last_modified": "2026-12-28T21:18:19Z",
-      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160603"
+      "description": "Out-of-bounds write in Windows Hotpatch Monitoring Service allows an authorized attacker to elevate privileges locally.",
+      "last_modified": "2026-12-29T01:52:19Z",
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42910"
     }
   ]
 }
